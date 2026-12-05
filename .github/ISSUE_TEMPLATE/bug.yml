@@ -1,0 +1,42 @@
+name: Błąd / Bug
+description: Coś działa inaczej, niż powinno. / Something does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nie wklejaj danych osobowych, kluczy, haseł ani zrzutów z prawdziwymi danymi. Podatności zgłaszaj prywatnie (SECURITY.md).
+        Do not paste personal data, keys, passwords or screenshots with real data. Report vulnerabilities privately (SECURITY.md).
+  - type: textarea
+    id: steps
+    attributes:
+      label: Kroki / Steps to reproduce
+      description: Co zrobiłeś, krok po kroku, i w jakiej roli. / What you did, step by step, and in which role.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Oczekiwany wynik / Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Faktyczny wynik / Actual result
+      description: Komunikat błędu, odpowiedź API, fragment logu (bez danych). / Error message, API response, log excerpt (no data).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Wersja kodu / Code version
+      description: Commit z gałęzi main albo data pobrania. / Commit on main or download date.
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Sposób uruchomienia / How you run it
+      options:
+        - ./start.sh (lokalnie / local)
+        - Własne wdrożenie produkcyjne / Own production deployment
+        - Inne / Other

@@ -1,0 +1,138 @@
+# VAGLIO: lokalne środowisko deweloperskie (pusta aplikacja, pierwszy administrator: ./start.sh admin).
+# Uruchomienie: ./start.sh   (szczegóły w README.md)
+# Wszystkie porty są wystawione tylko na 127.0.0.1.
+
+name: vaglio
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: vaglio
+      POSTGRES_USER: vaglio_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:-vaglio_owner_local}
+      VAGLIO_APP_PASSWORD: ${DB_APP_PASSWORD:-vaglio_app_local}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${DB_PORT:-5440}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vaglio_owner -d vaglio"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  auth:
+    build: ./auth-emulator
+    volumes:
+      - auth-data:/data
+    ports:
+      - "127.0.0.1:9099:9099"   # Firebase Auth emulator (używany przez przeglądarkę)
+      - "127.0.0.1:4000:4000"   # Emulator UI: podgląd kont
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9099/ >/dev/null 2>&1 || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+    security_opt: ["no-new-privileges:true"]
+
+  # Osobne zadanie migracji: migracje i kotwice łańcuchów. Jako jedyne dostaje poświadczenia właściciela
+  # tabel; kończy się przed startem API. Zakłada też organizacje z wiersza poleceń (./start.sh admin).
+  migrate:
+    build: ./api
+    command: ["migrate"]
+    environment:
+      APP_ENV: local
+      DATABASE_URL: postgresql+psycopg://vaglio_app:${DB_APP_PASSWORD:-vaglio_app_local}@db:5432/vaglio
+      DATABASE_URL_OWNER: postgresql+psycopg://vaglio_owner:${DB_OWNER_PASSWORD:-vaglio_owner_local}@db:5432/vaglio
+      FIREBASE_PROJECT_ID: demo-vaglio
+      FIREBASE_AUTH_EMULATOR_HOST: auth:9099
+    volumes:
+      - ./api/app:/srv/app/app
+      - ./api/alembic:/srv/app/alembic
+      - anchors:/var/lib/vaglio/anchors
+    depends_on:
+      db:
+        condition: service_healthy
+      auth:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+
+  api:
+    build: ./api
+    environment:
+      # Środowisko lokalne: emulator Auth i dokumentacja API są dozwolone tylko przy local/test;
+      # bez RESEND_API_KEY treść wiadomości (z linkami zaproszeń) trafia do logu
+      APP_ENV: local
+      # API słucha tylko w sieci Compose i na 127.0.0.1; w produkcji podaj adres/podsieć nginx
+      FORWARDED_ALLOW_IPS: "*"
+      # Tylko rola aplikacji (bez BYPASSRLS); poświadczeń właściciela tabel API nie dostaje
+      DATABASE_URL: postgresql+psycopg://vaglio_app:${DB_APP_PASSWORD:-vaglio_app_local}@db:5432/vaglio
+      FIREBASE_PROJECT_ID: demo-vaglio
+      FIREBASE_AUTH_EMULATOR_HOST: auth:9099
+      CORS_ORIGINS: http://localhost:5173
+    volumes:
+      - ./api/app:/srv/app/app
+      - ./api/alembic:/srv/app/alembic
+      # Lokalny magazyn kotwic; w produkcji bucket S3 z Object Lock COMPLIANCE (ANCHOR_SINK=s3://...)
+      - anchors:/var/lib/vaglio/anchors
+    ports:
+      - "127.0.0.1:${API_PORT:-8001}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      auth:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')\""]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+
+  web:
+    build: ./web
+    environment:
+      API_PROXY_TARGET: http://api:8000
+      VITE_FIREBASE_PROJECT_ID: demo-vaglio
+      VITE_FIREBASE_AUTH_EMULATOR: http://localhost:9099
+    volumes:
+      - ./web/src:/srv/web/src
+      - ./web/public:/srv/web/public
+      - ./web/index.html:/srv/web/index.html
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5173}:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+
+  # Podgląd wersji produkcyjnej frontu: build i nginx (./start.sh prod)
+  web-prod:
+    build:
+      context: ./web
+      dockerfile: Dockerfile.prod
+      args:
+        # Lokalny podgląd buildu produkcyjnego: emulator jest dozwolony tylko przy local
+        VAGLIO_ENV: local
+        VITE_FIREBASE_PROJECT_ID: demo-vaglio
+        VITE_FIREBASE_AUTH_EMULATOR: http://localhost:9099
+    ports:
+      - "127.0.0.1:${PROD_PORT:-8088}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    profiles: ["prod"]
+
+volumes:
+  db-data:
+  auth-data:
+  anchors:

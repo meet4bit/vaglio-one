@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VAGLIO</title>
+    <meta name="description" content="VAGLIO: rejestr, ocena ryzyka i niezależna walidacja systemów AI z łańcuchem dowodów." />
+    <!-- Aplikacja wymaga logowania: nie indeksujemy jej (strona produktu to osobny serwis) -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F5F2FA" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Motyw przed pierwszym renderem, żeby nie migał
+      try {
+        var t = localStorage.getItem('vaglio.theme') || 'auto'
+        var dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

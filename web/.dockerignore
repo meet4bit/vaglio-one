@@ -1,0 +1,9 @@
+._*
+**/._*
+.DS_Store
+**/.DS_Store
+node_modules
+**/__pycache__
+.venv
+dist
+.impeccable

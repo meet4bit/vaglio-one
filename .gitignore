@@ -1,0 +1,18 @@
+.env
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+._*
+
+# Sekrety wdrożenia (deploy/README.md)
+deploy/.env
+*firebase-sa*.json
+*.pem
+*.key
+
+# Pamięć podręczna narzędzi projektowych
+.impeccable/

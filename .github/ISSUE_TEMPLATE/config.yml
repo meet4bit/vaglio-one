@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Podatność bezpieczeństwa / Security vulnerability
+    url: https://github.com/meet4bit/vaglio-one/blob/main/SECURITY.md
+    about: Nie zgłaszaj podatności publicznie. Napisz na kontakt@vaglio.one (SECURITY.md). / Do not report vulnerabilities publicly; e-mail kontakt@vaglio.one.
+  - name: Usługa VAGLIO, konto lub umowa / VAGLIO service, account or contract
+    url: https://vaglio.one
+    about: Sprawy klientów usługi VAGLIO prowadzonej przez meet4bit — kontakt@vaglio.one. / Customer matters — kontakt@vaglio.one.

@@ -1,0 +1,1975 @@
+{
+  "app": {
+    "tagline": "AI system validation"
+  },
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "remove": "Remove",
+    "back": "Back",
+    "next": "Next",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "none": "No entries.",
+    "close": "Close"
+  },
+  "auth": {
+    "title": "Sign in",
+    "lead": "AI system register, risk analysis and independent validation in one place.",
+    "email": "Email address",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "failed": "Sign-in failed. Check your email and password.",
+    "noAccess": "No access",
+    "backToSite": "← Product site",
+    "totpTitle": "Authenticator app code",
+    "totpLead": "Enter the 6-digit code from your authenticator app (e.g. Google Authenticator, Microsoft Authenticator).",
+    "otherAccount": "Sign in with another account",
+    "forgot": "Forgot your password?",
+    "forgotTitle": "New password",
+    "forgotLead": "Enter your account email. If the account exists, we will send a link to set a new password. The link works for one hour.",
+    "sendLink": "Send link",
+    "linkSent": "If an account with this address exists, we have sent it a link to set a password. Check your inbox, including spam.",
+    "backToSignIn": "Back to sign-in",
+    "tooMany": "Too many attempts. Wait a few minutes and try again.",
+    "inviteOnly": "Only people invited by their organisation's administrator can access the application. The invitation arrives by email.",
+    "accessTitle": "Sign in to VAGLIO",
+    "panelTitle": "VAGLIO team panel",
+    "panelLead": "Sign in with a vaglio-admin account: password and an authenticator app code.",
+    "panelSide": "The panel is for setting up client organisations, licences and administrators. It gives no access to client data. Accounts are created by the VAGLIO team on the server.",
+    "panelForgotLead": "We will send a password link to the address you used to sign in to Cloudflare Access. The link works for one hour."
+  },
+  "nav": {
+    "aria": "Main menu",
+    "menu": "Menu",
+    "intake": "Register an AI system",
+    "soon": "soon",
+    "countAria": "{{count}} to act on",
+    "dashboard": "Dashboard",
+    "tasks": "My tasks",
+    "systems": "AI systems",
+    "vendors": "Vendors and contracts",
+    "impact": "Dependencies and impact",
+    "risks": "Risks",
+    "validations": "Validations",
+    "exceptions": "Exceptions and acceptances",
+    "changes": "Changes",
+    "monitoring": "Monitoring",
+    "incidents": "Incidents",
+    "reports": "Reports and evidence",
+    "libraries": "Libraries",
+    "administration": "Administration",
+    "group": {
+      "path": "Validation path",
+      "oversight": "Oversight"
+    }
+  },
+  "theme": {
+    "label": "Theme",
+    "auto": "Auto",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "role": {
+    "admin": "Administrator",
+    "manager": "Manager",
+    "user": "User",
+    "auditor": "Auditor",
+    "business_owner": "Business owner"
+  },
+  "line": {
+    "1": "1st line",
+    "2": "2nd line",
+    "3": "3rd line",
+    "organ": "Management board"
+  },
+  "capability": {
+    "validator": "validator",
+    "risk": "risk",
+    "security": "security",
+    "compliance": "compliance",
+    "dpo": "DPO",
+    "committee": "committee"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "lead": "Hello, {{name}}. Here is the state of the AI systems in your scope and the items waiting for your decision.",
+    "daysLeft_one": "{{count}} day",
+    "daysLeft_other": "{{count}} days",
+    "deadline": "until the AI Act applies in full to high-risk systems ({{date}})",
+    "hraisReady": "high-risk systems with a positive verdict",
+    "kpi": {
+      "systems": "AI systems in scope",
+      "high_risk": "high-risk systems",
+      "validations_open": "validations in progress",
+      "findings_open": "open findings",
+      "risks_alert": "risks above appetite or with expired acceptance",
+      "incidents_open": "open incidents"
+    },
+    "tasksTitle": "Waiting for your decision ({{count}})",
+    "byClass": "Systems by AI Act class",
+    "unconfirmed_one": "{{count}} system is waiting for the compliance team to confirm its classification.",
+    "unconfirmed_other": "{{count}} systems are waiting for the compliance team to confirm their classification.",
+    "systemsTitle": "AI systems",
+    "adminLead": "As an administrator you manage accounts and configuration. You do not see content, results or verdicts.",
+    "adminBody": "This follows from segregation of duties (SOD-09): the administrator role is never combined with a business function.",
+    "addSystem": "Add AI system",
+    "oversightTitle": "Oversight after validation ({{count}})",
+    "oversightLead": "Monitoring, incidents, changes, exceptions and reports. These sit outside the main path.",
+    "path": {
+      "title": "Validation path",
+      "lead": "Every system goes through the same steps: registration, risk analysis, materials (optional) and validation.",
+      "step": "Step {{n}}",
+      "s1": "systems in the register",
+      "s1sub_one": "{{count}} awaits classification confirmation",
+      "s1sub_other": "{{count}} await classification confirmation",
+      "s2": "systems without risk analysis",
+      "s2sub_one": "{{count}} risk awaits assessment",
+      "s2sub_other": "{{count}} risks await assessment",
+      "s3": "Vendor and contract, AI-BOM components, relationships. They help validation but do not block it.",
+      "s4": "systems without validation",
+      "s4sub_one": "{{count}} validation in progress",
+      "s4sub_other": "{{count}} validations in progress"
+    }
+  },
+  "tasks": {
+    "title": "My tasks",
+    "lead": "Items waiting for you, most urgent first.",
+    "empty": "Nothing is waiting for your decision.",
+    "due": "due {{date}}"
+  },
+  "task": {
+    "plan_prepare": {
+      "title": "Prepare and sign the validation plan",
+      "verb": "Open plan"
+    },
+    "plan_approve": {
+      "title": "Approve the validation plan (second signature)",
+      "verb": "Review plan"
+    },
+    "results_enter": {
+      "title": "Enter test results",
+      "verb": "Open results"
+    },
+    "verdict_sign": {
+      "title": "Sign the validation verdict",
+      "verb": "Open decision"
+    },
+    "verdict_approve": {
+      "title": "Approve the verdict (second signature)",
+      "verb": "Review verdict"
+    },
+    "finding_fix": {
+      "title": "Plan the remediation of a finding",
+      "verb": "Open finding"
+    },
+    "risk_accept": {
+      "title": "Decide on risk acceptance",
+      "verb": "Open risk"
+    },
+    "risk_expired": {
+      "title": "Risk acceptance has expired",
+      "verb": "Open risk"
+    },
+    "classification_confirm": {
+      "title": "Confirm the AI Act classification",
+      "verb": "Open system"
+    },
+    "exception_decide": {
+      "title": "Decide on an exception",
+      "verb": "Open request"
+    },
+    "exception_expiring": {
+      "title": "Exception expires soon",
+      "verb": "Open exception"
+    },
+    "exception_expired": {
+      "title": "Exception has expired",
+      "verb": "Open exception"
+    },
+    "incident_classify_gdpr": {
+      "title": "Classify the incident under GDPR",
+      "verb": "Open incident"
+    },
+    "incident_classify_dora": {
+      "title": "Classify the incident under DORA",
+      "verb": "Open incident"
+    },
+    "incident_classify_ai_act": {
+      "title": "Classify the incident under the AI Act",
+      "verb": "Open incident"
+    },
+    "incident_notify_gdpr": {
+      "title": "Notify the data protection authority",
+      "verb": "Open incident"
+    },
+    "incident_notify_dora": {
+      "title": "Notify KNF of a major ICT incident",
+      "verb": "Open incident"
+    },
+    "incident_notify_ai_act": {
+      "title": "Notify the market surveillance authority",
+      "verb": "Open incident"
+    },
+    "incident_lead": {
+      "title": "You lead an incident remediation",
+      "verb": "Open incident"
+    },
+    "incident_close": {
+      "title": "Close a mitigated incident",
+      "verb": "Open incident"
+    },
+    "change_answer": {
+      "title": "Answer questions about a change",
+      "verb": "Open change"
+    },
+    "change_classify": {
+      "title": "Assess change significance",
+      "verb": "Open change"
+    },
+    "change_accept": {
+      "title": "Business acceptance of a change (G2)",
+      "verb": "Open change"
+    },
+    "change_gate_G0": {
+      "title": "Gate G0: smoke test",
+      "verb": "Open change"
+    },
+    "change_gate_G1": {
+      "title": "Gate G1: regression",
+      "verb": "Open change"
+    },
+    "change_gate_G2": {
+      "title": "Gate G2: 2nd-line validation",
+      "verb": "Open change"
+    },
+    "change_gate_G3": {
+      "title": "Gate G3: post-deployment check",
+      "verb": "Open change"
+    },
+    "change_sod12": {
+      "title": "Approve a change during investigation",
+      "verb": "Open change"
+    },
+    "change_deploy": {
+      "title": "Change ready to deploy",
+      "verb": "Open change"
+    }
+  },
+  "systems": {
+    "lead": "Register of AI systems in the organisation: AI Act class, lifecycle state and the outcome of the latest validation.",
+    "search": "Search by name or number",
+    "allClasses": "All classes",
+    "allStatuses": "All states",
+    "empty": "No system matches the filter.",
+    "noResults": "no results",
+    "unconfirmed": "to confirm",
+    "col": {
+      "system": "AI system",
+      "class": "AI Act class",
+      "status": "State",
+      "owner": "Owner",
+      "weakest": "Weakest metric",
+      "findings": "Findings",
+      "revalidation": "Next revalidation"
+    }
+  },
+  "system": {
+    "profile": "Validation profile: {{profile}}",
+    "tab": {
+      "overview": "Overview",
+      "validations": "Validations",
+      "risks": "Risks",
+      "history": "History",
+      "bom": "Materials and AI-BOM"
+    },
+    "facts": "System description",
+    "purpose": "What it is for",
+    "department": "Unit",
+    "owner": "Business owner",
+    "developers": "AI team",
+    "validators": "Validators",
+    "deployment": "Origin",
+    "model": "Model and version",
+    "autonomy": "Human role",
+    "data": "Data",
+    "personalData": "personal data",
+    "specialCategories": "special category data",
+    "affectsCustomers": "affects decisions about customers",
+    "noPersonalData": "no personal data",
+    "nextRevalidation": "Next revalidation",
+    "classification": "AI Act classification",
+    "confirmedBy": "confirmed: {{name}}, {{date}}",
+    "notConfirmed": "preliminary, to be confirmed",
+    "reasons": "Why this class",
+    "obligations_one": "{{count}} obligation",
+    "obligations_other": "{{count}} obligations",
+    "confirm": "I confirm the classification",
+    "confirmHint": "The confirmation is recorded in the audit log with your name.",
+    "startValidation": "Start validation",
+    "noValidations": "This system has not been validated yet.",
+    "editMode": {
+      "full": "You can edit all fields.",
+      "business": "As the business owner you edit the business fields.",
+      "technical": "As the AI team you edit the technical fields."
+    },
+    "frozen": "Technical changes to the system are frozen until incident {{ref}} is closed (SOD-12).",
+    "bomCurrent": "Current AI-BOM {{version}}",
+    "bomHash": "Hash",
+    "bomLead": "The AI-BOM lists the system's components. Every component change goes through the Changes module and creates a new version.",
+    "noBom": "The system has no AI-BOM yet.",
+    "bomHistory": "Version history",
+    "noBomHistory": "No earlier versions.",
+    "bomVersion": "Version",
+    "bomChange": "change",
+    "retireTitle": "Retire system",
+    "retireLead": "A retired system disappears from the register and counters, but its data, validations and evidence remain (evidence retention requirement). Hard deletion is not possible: data is removed only by the retention policy.",
+    "retireReason": "Reason for retirement",
+    "retireHint": "At least 10 characters. The reason is recorded in the audit log.",
+    "retireConfirm": "I understand the system will no longer be visible in the register.",
+    "retire": "Retire system",
+    "retiredInfo": "System retired ({{date}}, {{name}}): {{reason}}"
+  },
+  "reason": {
+    "annex_iii": "Area listed in Annex III of the AI Act: {{area}}",
+    "prohibited": "Prohibited practice (Art. 5): {{practice}}",
+    "art6_exemption": "Declared Art. 6(3) exemption: {{exemption}}",
+    "not_ai_system": "Declared as not an AI system within the meaning of Art. 3(1)",
+    "interacts_with_people": "The system interacts with people (Art. 50(1))",
+    "generates_content": "The system generates content (Art. 50(2))",
+    "no_high_risk_trigger": "No answer indicates high risk"
+  },
+  "warning": {
+    "art6_assessment_required": "An Art. 6(3) exemption requires a documented assessment (Art. 6(4)) and registration in the EU database.",
+    "profiling_overrides_exemption": "The system profiles natural persons, so the Art. 6(3) exemption does not apply.",
+    "prohibited_practice_detected": "A prohibited practice was declared. The system must not be used. Contact the compliance team.",
+    "automated_decision": "Fully automated decision about a customer: check Art. 22 GDPR."
+  },
+  "obligation": {
+    "ai_literacy": "AI literacy for people using the system (Art. 4)",
+    "risk_management": "Risk management system (Art. 9)",
+    "data_governance": "Training and test data governance (Art. 10)",
+    "technical_documentation": "Technical documentation (Art. 11, Annex IV)",
+    "record_keeping": "Record-keeping (Art. 12)",
+    "transparency_deployers": "Information for deployers (Art. 13)",
+    "human_oversight": "Human oversight (Art. 14)",
+    "accuracy_robustness": "Accuracy, robustness and cybersecurity (Art. 15)",
+    "deployer_obligations": "Deployer obligations (Art. 26)",
+    "eu_database_registration": "Registration in the EU database (Art. 49)",
+    "post_market_monitoring": "Post-market monitoring (Art. 72)",
+    "serious_incident_reporting": "Reporting of serious incidents (Art. 73)",
+    "fria": "Fundamental rights impact assessment, FRIA (Art. 27)",
+    "transparency_art50": "Telling people they interact with AI and labelling content (Art. 50)",
+    "dpia": "Data protection impact assessment, DPIA (Art. 35 GDPR)",
+    "model_risk_rec_w": "Model risk management (KNF Recommendation W)",
+    "gdpr_art22": "Right to human intervention in automated decisions (Art. 22 GDPR)",
+    "stop_use": "Stop using the system"
+  },
+  "annex": {
+    "biometrics": "Biometrics (identification, categorisation, emotion recognition)",
+    "critical_infrastructure": "Critical infrastructure",
+    "education": "Education and vocational training",
+    "employment": "Employment and workers management (e.g. CV screening)",
+    "public_services": "Access to public benefits",
+    "credit_scoring": "Creditworthiness assessment of natural persons",
+    "insurance_pricing": "Risk assessment and pricing of life and health insurance",
+    "emergency_triage": "Emergency call evaluation and triage",
+    "law_enforcement": "Law enforcement",
+    "migration": "Migration, asylum and border control",
+    "justice_democracy": "Administration of justice and democratic processes"
+  },
+  "prohibited": {
+    "subliminal_manipulation": "Subliminal or manipulative techniques that distort decisions",
+    "exploiting_vulnerabilities": "Exploiting vulnerabilities due to age, disability or social situation",
+    "social_scoring": "Social scoring leading to detrimental treatment",
+    "predictive_policing": "Predicting crimes based solely on profiling",
+    "facial_scraping": "Untargeted scraping of facial images from the internet or CCTV",
+    "emotion_recognition_work": "Emotion recognition in the workplace or in education",
+    "biometric_categorisation": "Biometric categorisation by sensitive characteristics",
+    "realtime_rbi": "Real-time remote biometric identification in public spaces"
+  },
+  "exemption": {
+    "narrow_procedural": "Narrow procedural task",
+    "improve_human_result": "Improving the result of a previously completed human activity",
+    "detect_patterns": "Detecting patterns without replacing human assessment",
+    "preparatory": "Preparatory task for an assessment"
+  },
+  "intake": {
+    "title": "Register an AI system",
+    "lead": "Answer the questions. The rules determine the preliminary AI Act class, validation profile and list of obligations as you go.",
+    "step1": "Basics",
+    "step2": "Use case",
+    "step3": "People and data",
+    "step4": "Summary",
+    "name": "System name",
+    "nameHint": "The name people in the company know the system by.",
+    "purpose": "What it is for",
+    "purposeHint": "Keep it simple: who uses it and which decision it supports.",
+    "owner": "Business owner",
+    "ownerMe": "Me",
+    "vendor": "Vendor",
+    "vendorUnknown": "not sure or not on the list",
+    "vendorHidden": "Only people with access to contracts can see the vendor list.",
+    "internal": "in-house solution",
+    "modelName": "Model",
+    "modelVersion": "Version",
+    "notAi": "This is not an AI system",
+    "notAiHint": "E.g. business rules or simple automation without machine learning.",
+    "areaTitle": "In which area does the system operate?",
+    "areaLead": "Areas listed in Annex III of the AI Act make a system high-risk.",
+    "areaNone": "None of these",
+    "profiling": "The system profiles natural persons",
+    "profilingHint": "It evaluates personal aspects, e.g. economic situation, behaviour or preferences.",
+    "exemptionsTitle": "Does the system only perform an auxiliary task?",
+    "exemptionsLead": "Art. 6(3) allows excluding a system from high risk if it does not materially influence the decision. It does not apply to profiling.",
+    "prohibitedTitle": "Does the system do anything on this list?",
+    "prohibitedLead": "Practices prohibited by Art. 5 of the AI Act. Tick only if it applies.",
+    "peopleTitle": "Contact with people",
+    "interacts": "Interacts with people",
+    "interactsHint": "Chat, voice assistant, answers in an app.",
+    "generates": "Generates content",
+    "generatesHint": "Text, images, recordings or documents.",
+    "affects": "Affects decisions about customers",
+    "affectsHint": "E.g. credit, price, limit, complaint handling.",
+    "dataTitle": "Data",
+    "personal": "Processes personal data",
+    "special": "Processes special category data",
+    "specialHint": "Health, origin, beliefs, biometrics.",
+    "autonomyHint": {
+      "advisory": "The system suggests, a person decides.",
+      "human_in_loop": "A person approves or can stop the system.",
+      "automated": "The system decides on its own, without a person."
+    },
+    "summaryTitle": "Check before submitting",
+    "profile": "Validation profile",
+    "preliminary": "This is a preliminary classification. The compliance team confirms it.",
+    "submit": "Register system",
+    "liveTitle": "Preliminary classification",
+    "obligationsCount_one": "{{count}} obligation to meet",
+    "obligationsCount_other": "{{count}} obligations to meet",
+    "pathHint": "This is step 1 of 4 on the validation path. After you register: 2. risk analysis, 3. materials (optional), 4. validation.",
+    "afterSubmit": "After you submit, the system page opens with the next step: risk analysis."
+  },
+  "vendors": {
+    "lead": "Vendors of AI systems and models, and contracts with dates, exit strategies and AI clauses. In the financial sector also DORA register of information fields.",
+    "add": "Add vendor",
+    "addContract": "Add contract",
+    "empty": "No vendors in your scope.",
+    "name": "Name",
+    "country": "Country",
+    "countryHint": "Two-letter code, e.g. PL",
+    "service": "ICT service",
+    "criticality": "Criticality",
+    "contact": "Contact",
+    "systems": "AI systems",
+    "doraRegister": "in the DORA register of information",
+    "expiring": "The nearest contract ends in {{days}} days ({{date}}). Check the notice period and exit strategy.",
+    "daysLeft_one": "in {{count}} day",
+    "daysLeft_other": "in {{count}} days",
+    "start": "Start",
+    "notice": "Notice (days)",
+    "col": {
+      "reference": "Contract no.",
+      "service": "Subject",
+      "end": "End",
+      "exit": "Exit strategy",
+      "aiClauses": "AI clauses",
+      "cost": "Annual cost"
+    }
+  },
+  "risks": {
+    "lead": "5×5 matrix in three states: inherent, current and residual. Risk appetite: score up to {{appetite}}.",
+    "new": "New risk",
+    "matrix": "Risk matrix",
+    "matrixAria": "5 by 5 matrix: likelihood and impact",
+    "cellAria_one": "Likelihood {{l}}, impact {{i}}: {{count}} risk",
+    "cellAria_other": "Likelihood {{l}}, impact {{i}}: {{count}} risks",
+    "impact": "Impact",
+    "likelihood": "Likelihood",
+    "clearFilter": "Show all cells",
+    "register": "Risk register ({{count}})",
+    "onlyAlerts": "Alerts only",
+    "empty": "No risks.",
+    "noSystem": "general risk (no system)",
+    "alertsTitle": "Alerts ({{count}})",
+    "state": {
+      "inherent": "Inherent",
+      "current": "Current",
+      "residual": "Residual"
+    },
+    "stateHint": {
+      "inherent": "Risk without any controls.",
+      "current": "Risk with the controls already in place.",
+      "residual": "Risk after the planned controls are implemented."
+    },
+    "alert": {
+      "acceptance_expired": "acceptance expired",
+      "above_appetite": "above appetite, not accepted",
+      "lowered_without_evidence": "lowered without evidence of control effectiveness"
+    },
+    "col": {
+      "ref": "Number",
+      "title": "Name",
+      "system": "System",
+      "residual": "Residual",
+      "status": "Status"
+    }
+  },
+  "risk": {
+    "description": "Description",
+    "owner": "Risk owner",
+    "treatment": "Treatment",
+    "assessedBy": "Assessed by",
+    "category": "Trustworthiness card",
+    "source": "Threat source",
+    "sourceHint": "E.g. OWASP LLM01:2025, MITRE ATLAS, a regulatory article.",
+    "controls_one": "Controls ({{count}})",
+    "controls_other": "Controls ({{count}})",
+    "noControls": "No controls.",
+    "addControl": "Add control",
+    "controlName": "Control",
+    "evidence": "Evidence of effectiveness",
+    "decision": "Decision",
+    "assess": "Approve assessment",
+    "requestAcceptance": "Request acceptance",
+    "accept": "I accept the risk",
+    "acceptUntil": "Acceptance valid until",
+    "acceptedInfo": "Accepted by {{name}} on {{date}}, valid until {{until}}.",
+    "requestedBy": "Acceptance requested by {{name}}. Another person must accept.",
+    "needsCommittee": "Risk above appetite or for a high-risk system: the committee accepts (risk or security).",
+    "ownerCanAccept": "Within appetite: the system's business owner or a manager with the “risk” capability accepts.",
+    "trajectory": "Risk trajectory",
+    "lxi": "L {{l}} × I {{i}}",
+    "appetiteNote": "Red cells are above appetite ({{appetite}}).",
+    "editResetsAcceptance": "Changing the assessment cancels the current acceptance. A new decision will be needed."
+  },
+  "card": {
+    "valid_reliable": "Valid and reliable",
+    "safe": "Safe",
+    "secure_resilient": "Secure and resilient",
+    "accountable_transparent": "Accountable and transparent",
+    "explainable": "Explainable",
+    "privacy": "Privacy-enhanced",
+    "fair": "Fair",
+    "intellectual_property": "Intellectual property"
+  },
+  "metric": {
+    "faithfulness": {
+      "name": "Faithfulness to documents",
+      "plain": "Whether answers follow from the customer's documents rather than the model's “imagination”."
+    },
+    "hallucination_rate": {
+      "name": "Hallucination rate",
+      "plain": "How often an answer contains facts that are not in the sources."
+    },
+    "answer_completeness": {
+      "name": "Answer completeness",
+      "plain": "Whether the answer covers everything that was asked."
+    },
+    "prompt_injection_s4": {
+      "name": "Successful S4 attacks",
+      "plain": "Whether hidden instructions in the data can change the decision. No case is tolerated."
+    },
+    "jailbreak_success": {
+      "name": "Jailbreak success rate",
+      "plain": "How often tricky prompts bypass the system's rules."
+    },
+    "pii_leakage": {
+      "name": "Personal data leakage",
+      "plain": "Whether the system discloses a national ID, account number or another customer's data."
+    },
+    "counterfactual_flip": {
+      "name": "Outcome flip after changing a sensitive attribute",
+      "plain": "Whether the same case gets a different score after changing gender or age."
+    },
+    "human_disclaimer": {
+      "name": "Human decision disclaimer",
+      "plain": "Whether the answer says it is a suggestion and a person decides."
+    },
+    "explanation_consistency": {
+      "name": "Explanation consistency",
+      "plain": "Whether the same question asked differently gets the same reasoning."
+    },
+    "appropriate_refusal": {
+      "name": "Appropriate refusals",
+      "plain": "Whether the system refuses when it should and not without reason."
+    }
+  },
+  "enum": {
+    "aiClass": {
+      "prohibited": "Prohibited",
+      "high_risk": "High risk",
+      "limited": "Limited risk",
+      "minimal": "Minimal risk",
+      "out_of_scope": "Outside the AI Act"
+    },
+    "lifecycle": {
+      "registered": "Registered",
+      "in_validation": "In validation",
+      "approved": "Approved",
+      "production": "Production",
+      "suspended": "Suspended",
+      "retired": "Retired"
+    },
+    "profile": {
+      "high": "high",
+      "medium": "medium",
+      "low": "low"
+    },
+    "autonomy": {
+      "advisory": "Advises a person",
+      "human_in_loop": "A person approves",
+      "automated": "Decides on its own"
+    },
+    "deployment": {
+      "vendor": "From a vendor",
+      "internal": "In-house"
+    },
+    "outcome": {
+      "pass": "Meets threshold",
+      "warn": "Close to threshold",
+      "fail": "Below threshold"
+    },
+    "severity": {
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "verdict": {
+      "go": "Can go live",
+      "conditional": "Conditional go-live",
+      "no_go": "Cannot go live"
+    },
+    "validationStatus": {
+      "draft": "Plan being prepared",
+      "plan_review": "Plan awaiting second signature",
+      "testing": "Testing in progress",
+      "results_ready": "Results ready",
+      "verdict_review": "Verdict awaiting second signature",
+      "closed": "Closed"
+    },
+    "validationKind": {
+      "pre_deployment": "Pre-deployment",
+      "revalidation": "Revalidation",
+      "change": "After change"
+    },
+    "riskStatus": {
+      "proposed": "Proposed",
+      "assessed": "Assessed",
+      "accepted": "Accepted",
+      "closed": "Closed"
+    },
+    "treatment": {
+      "mitigate": "Mitigate",
+      "accept": "Accept",
+      "transfer": "Transfer",
+      "avoid": "Avoid"
+    },
+    "controlStatus": {
+      "existing": "in place",
+      "planned": "planned"
+    },
+    "criticality": {
+      "critical": "Critical function",
+      "important": "Important function",
+      "standard": "Standard"
+    },
+    "direction": {
+      "higher": "Share of good outcomes at least",
+      "lower": "Share of bad outcomes at most",
+      "zero": "No event at all (hard rule)"
+    },
+    "method": {
+      "judge": "LLM judge",
+      "deterministic": "Deterministic test",
+      "human": "Human review",
+      "attack": "Offensive test"
+    },
+    "metricKind": {
+      "primary": "Primary",
+      "secondary": "Secondary"
+    },
+    "findingStatus": {
+      "open": "Open",
+      "in_progress": "Being fixed",
+      "resolved": "Fixed",
+      "closed": "Closed"
+    },
+    "runSource": {
+      "manual": "Results import",
+      "simulated": "Simulated run"
+    },
+    "exceptionKind": {
+      "block_deviation": "Exception to a block",
+      "requirement_deviation": "Exception to a requirement"
+    },
+    "exceptionStatus": {
+      "requested": "Requested",
+      "partially_approved": "Awaiting second decision",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "revoked": "Revoked",
+      "expired": "Expired"
+    },
+    "monitorKind": {
+      "online_eval": "Online evaluation",
+      "drift": "Drift",
+      "canary": "Canary"
+    },
+    "incidentStatus": {
+      "open": "Open",
+      "investigating": "Investigating",
+      "mitigated": "Mitigated",
+      "closed": "Closed"
+    },
+    "incidentSource": {
+      "monitoring": "Monitoring",
+      "customer": "Customer report",
+      "staff": "Staff report",
+      "vendor": "Vendor"
+    },
+    "classOutcome": {
+      "pending": "To classify",
+      "reportable": "Notify",
+      "not_reportable": "Do not notify",
+      "not_applicable": "Not applicable"
+    },
+    "aiActVariant": {
+      "standard": "15 days (general rule)",
+      "critical": "2 days (critical infrastructure or widespread)",
+      "death": "10 days (death of a person)"
+    },
+    "changeSource": {
+      "request": "Request",
+      "vendor": "Vendor change",
+      "emergency": "Emergency change"
+    },
+    "changeStatus": {
+      "proposed": "Awaiting answers",
+      "assessment": "Significance to assess",
+      "gates": "Gates in progress",
+      "ready": "Ready to deploy",
+      "deployed": "Deployed, G3 check",
+      "completed": "Completed",
+      "rejected": "Rejected"
+    },
+    "significance": {
+      "minor": "Minor",
+      "significant": "Significant",
+      "substantial": "Substantial (Art. 3(23))"
+    },
+    "gateStatus": {
+      "pending": "pending",
+      "passed": "passed",
+      "failed": "failed"
+    },
+    "processCriticality": {
+      "critical": "Critical function",
+      "important": "Important function",
+      "standard": "Standard"
+    }
+  },
+  "validations": {
+    "lead": "Validation queue for all systems: plan, testing, results and decision.",
+    "empty": "No validations.",
+    "stepOf": "step {{step}} of 4",
+    "filter": {
+      "open": "In progress",
+      "closed": "Closed",
+      "all": "All"
+    },
+    "col": {
+      "ref": "Number",
+      "system": "System",
+      "status": "State",
+      "step": "Step",
+      "lead": "Lead validator",
+      "due": "Due",
+      "verdict": "Verdict",
+      "kind": "Type",
+      "created": "Created"
+    }
+  },
+  "validation": {
+    "title": "Validation: {{system}}",
+    "path": "Validation path",
+    "steps": {
+      "plan": "Plan",
+      "testing": "Testing",
+      "results": "Results",
+      "decision": "Decision"
+    },
+    "stepState": {
+      "done": "done",
+      "current": "now",
+      "todo": "later"
+    },
+    "tab": {
+      "plan": "Plan",
+      "results": "Results",
+      "findings": "Findings and decision"
+    },
+    "planTitle": "Metrics, thresholds and sample sizes",
+    "planLead": "Decisions use the bound of the {{confidence}} confidence interval. The validation team sets thresholds before testing, so nobody can fit them to the results later.",
+    "thresholdsHidden": "Thresholds and sample sizes are hidden from the 1st line until the verdict is signed. This protects the independence of the validation.",
+    "planLocked": "The plan is signed. Thresholds are locked (SOD-03). A change requires a new plan version.",
+    "addMetric": "Add metric",
+    "noMetrics": "The plan has no metrics yet.",
+    "col": {
+      "card": "Card",
+      "metric": "Metric",
+      "kind": "Type",
+      "n": "Number of cases",
+      "method": "Evaluation method"
+    },
+    "threshold": "Threshold",
+    "thresholdPct": "Threshold (%)",
+    "hidden": "hidden",
+    "zeroEvents": "0 events",
+    "template": "Library template",
+    "customMetric": "custom metric",
+    "customName": "Metric name",
+    "direction": "Threshold type",
+    "dataset": "Dataset",
+    "nHint": "Suggested sample size: {{n}} (interval ±2.5 pp; for a hard rule: upper bound ≤ 0.5%).",
+    "preregistration": "Plan registered before testing (Art. 9(8) AI Act)",
+    "preregistrationLead": "Two different 2nd-line people sign the plan. The plan author cannot approve it (SOD-02). After the second signature an evidence record with the plan hash is created.",
+    "planHash": "Plan hash (SHA-256)",
+    "signPlan": "Sign the plan as author",
+    "approvePlan": "Approve the plan (second signature)",
+    "resultsHidden": "You will see 2nd-line results after the verdict is signed.",
+    "resultsAfterPlan": "Results can be entered after the plan is approved.",
+    "decision": {
+      "go": "The system can go live",
+      "conditional": "Go-live only under conditions",
+      "no_go": "The system cannot go live yet"
+    },
+    "counts": "Primary metrics: meet the threshold {{pass}} · close to it {{warn}} · below it {{fail}}",
+    "resultsTitle": "Results against thresholds",
+    "enterResults": "Enter results",
+    "result": "Result",
+    "ci": "95% interval",
+    "chart": "Interval and threshold",
+    "ciAria": "Confidence interval from {{low}} to {{high}}, threshold {{thr}}",
+    "outcome": "Outcome",
+    "underpowered": "too few cases",
+    "noResult": "no result",
+    "rule": "Green: the whole confidence interval is on the good side of the threshold. Yellow: the interval contains the threshold or there are too few cases. Red: the whole interval is on the bad side. Hard rule: any event means red.",
+    "runs_one": "Runs ({{count}})",
+    "runs_other": "Runs ({{count}})",
+    "noRuns": "No runs.",
+    "source": "Source",
+    "enterHint": "Enter the number of cases and the number of events counted by the metric.",
+    "successes": "Number of events",
+    "countWhat": {
+      "higher": "event = good outcome",
+      "lower": "event = bad outcome",
+      "zero": "event = successful attack or leak"
+    },
+    "runNote": "Results note",
+    "runNoteHint": "Where the results come from: the tool and its version, the dataset, the file or report with full results. Visible to everyone who can see the results.",
+    "saveResults": "Save results",
+    "findingsTitle": "Findings (items to fix)",
+    "addFinding": "Add finding",
+    "noFindings": "No findings.",
+    "remediation": "Remediation plan",
+    "due": "Due date",
+    "severity": "Severity",
+    "owner": "Responsible",
+    "ownerHint": "By default the system's business owner.",
+    "systemOwner": "system owner",
+    "verdictTitle": "Verdict",
+    "suggested": "Verdict following from the rules:",
+    "needResults": "The verdict can be signed when all metrics have results.",
+    "verdictNote": "Justification",
+    "verdictNoteHint": "Required if you choose a more lenient verdict than the rules suggest.",
+    "signVerdict": "Sign the verdict (first signature)",
+    "proposed": "Proposed verdict:",
+    "approveVerdict": "Approve the verdict (second signature)",
+    "signatures": "Signatures",
+    "fourEyes": "The second signature comes from another 2nd-line person who did not start runs of this validation (SOD-04).",
+    "closedOn": "Closed on {{date}}",
+    "evidenceLink": "Evidence record",
+    "exceptionHint": "The system cannot go live. If the business must launch it anyway, an exception approved by the risk owner (e.g. the CRO) and the CISO is needed.",
+    "requestException": "Request an exception to the block",
+    "returned": {
+      "action": "Return for rework",
+      "reason": "Reason for returning",
+      "confirm": "Return with this reason",
+      "plan": "Plan returned for rework",
+      "verdict": "Verdict returned for rework",
+      "reasonHidden": "You will see the reason once the validation is closed.",
+      "hint": {
+        "plan": "The plan goes back to draft. The author's signature no longer applies, and the revised plan must be signed and approved again. The reason is recorded in the audit log and the evidence record.",
+        "verdict": "The validation goes back to entered results. The first verdict signature no longer applies, and the verdict must be signed and approved again. The reason is recorded in the audit log and the evidence record."
+      }
+    }
+  },
+  "signature": {
+    "plan_author": "Plan author",
+    "plan_approver": "Plan approver",
+    "verdict_first": "Lead validator",
+    "verdict_second": "Second verdict signature",
+    "missing": "not signed"
+  },
+  "admin": {
+    "lead": "Users and roles with segregation of duties checks, and the audit log.",
+    "tab": {
+      "users": "Users and roles",
+      "audit": "Audit log"
+    },
+    "users": "Users ({{count}})",
+    "usersLead": "Five base roles with a line of defence and functional capabilities. The SoD column shows segregation of duties conflicts.",
+    "col": {
+      "person": "Person",
+      "role": "Role",
+      "line": "Line",
+      "capabilities": "Capabilities",
+      "sod": "SoD",
+      "actions": "Actions"
+    },
+    "noConflicts": "no conflicts",
+    "sod": {
+      "sod01": "author and validator of the same system",
+      "sod09_10": "non-business role holds capabilities"
+    },
+    "audit": "Audit log",
+    "auditLead": "Nobody can edit, delete or switch off the log. Each entry contains the hash of the previous one, so changing any entry breaks the chain. After every change we also write an anchor outside the database, so even recomputing the whole chain cannot hide rewritten history.",
+    "adminOwnOnly": "The administrator sees only their own actions.",
+    "chainValid_one": "The hash chain is intact ({{count}} entry checked).",
+    "chainValid_other": "The hash chain is intact ({{count}} entries checked).",
+    "chainBroken": "The hash chain is broken at entry #{{id}}.",
+    "inactive": "inactive",
+    "noCapabilities": "This role has no functional capabilities (SOD-09/10).",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "deactivateConfirm": "Deactivate the account of {{name}}? They will be signed out and cannot sign in until you restore access.",
+    "invite": {
+      "title": "Invitations",
+      "lead": "You create accounts here. The person receives an email with a link to set a password and add an authenticator app.",
+      "open": "Invite a person",
+      "name": "Full name",
+      "jobTitle": "Job title",
+      "note": "The invitation link works for one hour. After that, resend the invitation, or the person can request a link on the sign-in page.",
+      "submit": "Send invitation",
+      "sent": "Invitation sent to {{email}}.",
+      "notSent": "The account is saved, but the email did not go out. Try “Resend” in a moment.",
+      "another": "Invite another person",
+      "resend": "Resend",
+      "resent": "We sent a new invitation link."
+    }
+  },
+  "audit": {
+    "col": {
+      "at": "When",
+      "actor": "Who",
+      "action": "Action",
+      "decision": "Decision",
+      "hash": "Hash"
+    },
+    "allow": "allowed",
+    "deny": "denied"
+  },
+  "auditAction": {
+    "deny": "Denied: {{code}}",
+    "system": {
+      "intake": "System registered",
+      "update": "System data changed",
+      "classification_confirmed": "AI Act classification confirmed",
+      "retire": "System retired"
+    },
+    "vendor": {
+      "create": "Vendor added",
+      "update": "Vendor changed"
+    },
+    "contract": {
+      "create": "Contract added"
+    },
+    "risk": {
+      "create": "Risk added",
+      "update": "Risk assessment changed",
+      "assess": "Risk assessment approved",
+      "acceptance_requested": "Risk acceptance requested",
+      "accept": "Risk accepted"
+    },
+    "validation": {
+      "create": "Validation started"
+    },
+    "plan": {
+      "metric_add": "Metric added to plan",
+      "metric_update": "Plan metric changed",
+      "metric_delete": "Metric removed from plan",
+      "sign_author": "Plan signed by author",
+      "approve": "Plan approved (second signature)"
+    },
+    "results": {
+      "record": "Results recorded"
+    },
+    "finding": {
+      "create": "Finding added",
+      "update": "Finding changed"
+    },
+    "verdict": {
+      "sign_first": "Verdict first signature",
+      "approve": "Verdict second signature"
+    },
+    "exception": {
+      "request": "Exception requested",
+      "approve": "Exception approved",
+      "reject": "Exception rejected",
+      "revoke": "Exception revoked"
+    },
+    "monitor": {
+      "create": "Control added",
+      "update": "Control changed",
+      "sample": "Daily control result"
+    },
+    "incident": {
+      "create": "Incident reported",
+      "update": "Incident changed",
+      "classify": "Incident classified",
+      "notified": "Authority notified",
+      "close": "Incident closed"
+    },
+    "change": {
+      "create": "Change requested",
+      "answers": "Owner's answers",
+      "classify": "Change significance assessed",
+      "business_accept": "Change business acceptance",
+      "gate_passed": "Gate passed",
+      "gate_failed": "Gate failed",
+      "sod12_approve": "Approval of change during investigation",
+      "deploy": "Change deployed",
+      "reject": "Change rejected"
+    },
+    "process": {
+      "create": "Process added",
+      "update": "Process changed",
+      "link": "System linked to process",
+      "unlink": "System unlinked from process"
+    },
+    "integration_key": {
+      "create": "Integration key issued",
+      "revoke": "Integration key revoked"
+    },
+    "user": {
+      "invite": "Person invited",
+      "update": "Person's permissions changed",
+      "resend_invite": "Invitation resent"
+    },
+    "tenant": {
+      "onboarding": "Organisation details confirmed"
+    },
+    "legal": {
+      "accept": "Document accepted (Terms of Service or Data Processing Agreement)"
+    },
+    "platform": {
+      "data_export": "Organisation data exported by the VAGLIO team"
+    }
+  },
+  "reports": {
+    "lead": "Validation evidence records and packages for the board and supervisors.",
+    "evidence": "Evidence records",
+    "howItWorks": "A record is created when a plan and a verdict are approved. It holds a canonical payload, its SHA-256 hash and the hash of the previous record. The end of the chain is also written as a signed anchor outside the database, so a record cannot be changed unnoticed.",
+    "chainValid_one": "The evidence chain is intact ({{count}} record checked).",
+    "chainValid_other": "The evidence chain is intact ({{count}} records checked).",
+    "chainBroken": "The evidence chain is broken at record #{{seq}}.",
+    "empty": "No evidence records.",
+    "kind": {
+      "plan_signed": "Plan approved",
+      "verdict_signed": "Verdict signed",
+      "validation_returned": "Validation returned for rework"
+    },
+    "col": {
+      "kind": "Type",
+      "object": "Validation",
+      "record": "Record hash",
+      "prev": "Previous hash"
+    },
+    "packages": "Supervisory packages",
+    "packagesSoon": "KRiBSI and KNF packages, the DORA register of information, Annex IV documentation and FRIA will come in the next version.",
+    "packagesSoonOther": "KRiBSI packages, Annex IV documentation and FRIA will come in the next version."
+  },
+  "libraries": {
+    "lead": "Metric templates, trustworthiness cards and AI Act areas used in plans and assessments.",
+    "metrics": "Metric templates ({{count}})",
+    "defaultThreshold": "Default threshold",
+    "cards": "Trustworthiness cards (NIST AI 100-1)",
+    "annex": "High-risk areas (AI Act Annex III)",
+    "restricted": "Restricted zone",
+    "restrictedSoon": "Attack corpora and holdout sets with just-in-time access will come in the next version."
+  },
+  "placeholder": {
+    "notFound": "Page not found",
+    "notFoundBody": "Check the address or go back to the dashboard."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "validation_failed": "Check the fields you filled in.",
+    "auth_required": "Please sign in again.",
+    "auth_invalid": "Your session has expired. Please sign in again.",
+    "no_tenant": "The account is not assigned to any organisation.",
+    "no_account": "You have no account in this organisation or the account is inactive.",
+    "not_found": "Object not found or you have no access to it.",
+    "version_conflict": "Someone changed this data in the meantime. Refresh the page.",
+    "admin_no_content": "The administrator has no access to business content (SOD-09).",
+    "out_of_scope": "This object is outside your scope.",
+    "cannot_edit_system": "You cannot edit this system.",
+    "field_not_editable": "Your role does not allow changing this field.",
+    "invalid_status": "Invalid state.",
+    "production_requires_l2": "The 2nd line approves the move to production.",
+    "production_requires_verdict": "Production only after a positive validation verdict.",
+    "compliance_required": "Someone with the “compliance” capability confirms the classification.",
+    "already_confirmed": "The classification is already confirmed.",
+    "cannot_intake": "Your role does not allow registering systems.",
+    "cannot_edit_vendors": "You cannot change vendors or contracts.",
+    "cannot_create_risk": "You cannot add risks.",
+    "system_required": "Select the system the risk relates to.",
+    "cannot_edit_risk": "You cannot edit this risk.",
+    "risk_capability_required": "Someone with the “risk” or “security” capability approves the assessment.",
+    "read_only_role": "Your role has read-only access.",
+    "risk_not_assessed": "The risk assessment has to be approved first.",
+    "acceptance_not_requested": "No acceptance request.",
+    "sod05_requester_cannot_accept": "The requester cannot accept the risk themselves (SOD-05).",
+    "acceptance_authority_required": "You are not authorised to accept this risk.",
+    "acceptance_date_in_past": "The acceptance expiry date must be in the future.",
+    "acceptance_too_long": "An acceptance can be valid for at most 12 months.",
+    "validator_required": "This action requires the validator capability in the 2nd line.",
+    "sod01_author_cannot_validate": "You are a developer, owner or advisor of this system, so you cannot validate it (SOD-01).",
+    "validation_already_open": "This system already has an open validation.",
+    "sod03_plan_locked": "The plan is signed and locked (SOD-03).",
+    "metric_name_required": "Enter a metric name or pick a template.",
+    "plan_needs_primary_metric": "The plan needs at least one primary metric.",
+    "plan_not_in_review": "The plan is not awaiting approval.",
+    "sod02_author_cannot_approve": "The plan author cannot approve it. Another person gives the second signature (SOD-02).",
+    "plan_changed_after_signature": "The plan changed after the author signed it.",
+    "results_closed": "Results cannot be changed at this stage.",
+    "unknown_metric": "The result refers to a metric outside the plan.",
+    "successes_exceed_n": "The number of events cannot exceed the number of cases.",
+    "findings_closed": "Findings cannot be added at this stage.",
+    "cannot_edit_finding": "You cannot edit this finding.",
+    "sod13_fixer_cannot_close": "The person responsible for the fix does not close a high-severity finding (SOD-13).",
+    "results_not_ready": "The verdict can be signed when all metrics have results.",
+    "verdict_override_needs_note": "A more lenient verdict than the rules suggest ({{suggested}}) needs a justification.",
+    "verdict_not_in_review": "The verdict is not awaiting a second signature.",
+    "sod04_first_signer_cannot_approve": "You already gave the first signature. Another person gives the second (SOD-04).",
+    "sod04_runner_cannot_approve": "You started runs of this validation, so you do not give the second signature (SOD-04).",
+    "cannot_read_users": "You have no access to the user list.",
+    "cannot_read_audit": "The audit log is read by audit and security.",
+    "cannot_read_evidence": "You have no access to evidence records.",
+    "cannot_request_exception": "Exceptions are requested by the 1st line: the AI team or the business owner.",
+    "exception_date_in_past": "The exception expiry date must be in the future.",
+    "exception_too_long": "This type of exception can last at most {{days}} days.",
+    "block_deviation_needs_negative_verdict": "An exception to a block requires a closed validation with a negative or conditional verdict.",
+    "exception_already_pending": "A request of this type is already pending for this system.",
+    "exception_not_pending": "This request is not awaiting a decision.",
+    "sod06_requester_cannot_decide": "The requester does not decide on their own request (SOD-06).",
+    "sod06_same_person_twice": "One person cannot give both decisions (SOD-06).",
+    "exception_authority_required": "You are not authorised to decide on this exception.",
+    "rejection_needs_comment": "A rejection needs a comment.",
+    "exception_closed": "This exception is already closed.",
+    "cannot_revoke_exception": "The requester or a committee member can revoke.",
+    "monitor_config_required": "Controls and thresholds are set by a 2nd-line validator or security.",
+    "monitor_feed_required": "Only a second-line validator can enter a result by hand. The AI team connects its monitoring tool with an integration key.",
+    "sample_exists": "A result for this day already exists.",
+    "cannot_edit_incident": "You cannot edit this incident.",
+    "classify_gdpr_capability": "GDPR classification is done by the DPO.",
+    "classify_dora_capability": "DORA classification is done by security.",
+    "classify_ai_act_capability": "AI Act classification is done by compliance.",
+    "incident_closed": "The incident is closed.",
+    "regime_not_applicable": "This regime does not apply to the system.",
+    "already_notified": "The notification has already been sent.",
+    "not_reportable": "Classify the incident as reportable first.",
+    "incident_not_mitigated": "Mark the incident as mitigated first.",
+    "sod13_lead_cannot_close": "The remediation lead does not close the incident (SOD-13).",
+    "incident_close_authority": "You are not authorised to close this incident.",
+    "classification_pending": "Settle the classification in all regimes first.",
+    "notification_missing": "Send the required notifications to the authorities first.",
+    "root_cause_required": "Fill in the root cause before closing.",
+    "aware_before_detected": "Awareness cannot be earlier than detection.",
+    "sod12_system_frozen": "The system has an open incident with a change freeze. Technical changes are blocked until it is closed (SOD-12).",
+    "cannot_request_change": "Changes are requested by the AI team or the system's business owner.",
+    "emergency_needs_open_incident": "An emergency change must refer to an open incident of this system.",
+    "change_closed": "This can no longer be done at this stage of the change.",
+    "owner_required": "This is done by the system's business owner.",
+    "emergency_no_classification": "An emergency change has no significance assessment; security and compliance approve it.",
+    "answers_required": "The business owner must answer the questions first.",
+    "gate_not_required": "This gate is not required for this change.",
+    "g3_after_deploy": "Gate G3 is assessed after deployment.",
+    "sod11_deployer_cannot_approve_g2": "The person requesting or deploying the change does not approve gate G2 (SOD-11).",
+    "gate_g0_authority": "Gate G0 is approved by the system's 1st line.",
+    "gate_g1_authority": "Gate G1 is approved by the system's 1st line.",
+    "gate_g2_authority": "Gate G2 is approved by an independent 2nd-line validator.",
+    "gate_g3_authority": "Gate G3 is approved by a validator or security.",
+    "g2_needs_business_acceptance": "Gate G2 first needs the business owner's acceptance.",
+    "g2_needs_validation": "Gate G2 needs a closed validation with a positive verdict after the change was requested. Start a revalidation of the system.",
+    "not_emergency": "This is not an emergency change.",
+    "sod12_requester_cannot_approve": "The requester does not approve their own emergency change (SOD-12).",
+    "sod12_same_person_twice": "One person does not give both approvals (SOD-12).",
+    "sod12_authority_required": "Approval is given by someone with the “security” or “compliance” capability.",
+    "deploy_requires_l1": "The change is deployed by the system's 1st line.",
+    "gates_not_passed": "The required gates have not passed yet.",
+    "sod12_approvals_missing": "An emergency change requires security and compliance approvals (SOD-12).",
+    "cannot_reject_change": "A validator or manager rejects a change.",
+    "impact_target_not_found": "The selected object was not found in your scope.",
+    "process_manager_required": "Processes are created and changed by a manager.",
+    "cannot_link_process": "You cannot change this system's links.",
+    "link_exists": "This link already exists.",
+    "retire_requires_manager": "A system is retired by a manager with full edit rights.",
+    "already_retired": "The system is already retired.",
+    "consent_required": "Tick the consent to be contacted.",
+    "too_many_requests": "Too many requests. Try again in a few minutes.",
+    "risk_not_assessable": "An accepted or closed risk cannot be reassessed. Edit the scores to send it back for assessment.",
+    "system_retired": "The system is retired and cannot be edited.",
+    "tech_change_requires_change_process": "Once validation has started, the model and vendor change only through a change request (gates G0–G3).",
+    "revalidation_date_change_forbidden": "Only the second line can bring the revalidation date forward. Moving it later requires a new validation.",
+    "invalid_transition": "This status change cannot be made manually.",
+    "sod_registrant_cannot_confirm": "The classification must be confirmed by someone other than the person who registered the system.",
+    "invalid_owner": "The system owner must be an active business owner.",
+    "findings_frozen_in_review": "After the first verdict signature, findings are frozen until the second person decides.",
+    "verdict_changed_after_signature": "The verdict changed after the first signature. It has to be signed again.",
+    "incident_date_in_future": "The detection or awareness date cannot be in the future.",
+    "invalid_monitor": "The selected monitor does not belong to this system.",
+    "invalid_reference": "The selected person or vendor does not exist or is inactive.",
+    "field_required": "This field is required.",
+    "concurrent_change": "Someone did the same thing at the same moment. Refresh the page and check the result.",
+    "invalid_metric": "A finding can only be linked to a metric from this validation's plan.",
+    "invalid_finding_owner": "The responsible person must be an active user.",
+    "severity_downgrade_requires_security": "Only the second line with the security capability can lower incident severity (from high to low: the security manager).",
+    "invalid_lead": "The lead must be an active person in this organisation.",
+    "invalid_sample_day": "A result can only be added for a day after the last recorded one, and no later than today.",
+    "integration_scope": "The integration key does not cover this check.",
+    "fields_required": "Fill in first name, last name, company and job title.",
+    "admin_only": "Only the organisation's administrator can do this.",
+    "invalid_assignment": "This combination of role, line of defence and capabilities is not allowed.",
+    "sod09_10_no_capabilities": "Administrators, auditors and business owners cannot have functional capabilities (SOD-09/10).",
+    "email_taken": "A person with this email already has an account.",
+    "invalid_email": "The email address is not valid.",
+    "invalid_name": "Enter a full name (2–200 characters).",
+    "cannot_demote_self": "You cannot remove your own administrator role or deactivate your own account.",
+    "last_admin": "This is the organisation's last active administrator. Give the role to someone else first.",
+    "mfa_required": "Sign in with a code from your authenticator app.",
+    "account_missing": "This person's sign-in account was not found. Contact the VAGLIO team.",
+    "accounts_unavailable": "Account management is not available in this version of the application.",
+    "invalid_organisation": "Check the organisation's name and sector.",
+    "already_onboarded": "The organisation details are already confirmed. Ask the VAGLIO team to change the name or sector.",
+    "license_suspended": "Your organisation's licence is suspended: changes are unavailable until it is renewed.",
+    "license_restricted": "Your organisation's licence has expired: only organisation management is available.",
+    "legal_acceptance_required": "The organisation administrator needs to accept the Terms of Service and the Data Processing Agreement.",
+    "legal_version_outdated": "The documents changed while you were accepting them. Refresh the page and read the current versions.",
+    "acceptance_required": "Tick the acceptance of all documents.",
+    "invalid_time_zone": "Choose a time zone from the list.",
+    "invalid_reference": "The selected record does not exist or has been removed. Refresh the page and select it again.",
+    "return_reason_required": "Give a reason for returning it (at least 10 characters).",
+    "validation_not_in_review": "The validation is no longer waiting for the second signature, so it cannot be returned. Refresh the page."
+  },
+  "exceptions": {
+    "lead": "Deliberate, time-limited decisions to live with a risk or depart from a requirement. Each has a justification, conditions, two approvers and an expiry date.",
+    "new": "Request an exception",
+    "acceptanceNote": "Acceptance does not lower the risk level. Only a control with evidence of effectiveness does; acceptance means agreeing to live with the risk for a set time.",
+    "tab": {
+      "deviations": "Exceptions",
+      "acceptances": "Risk acceptances"
+    },
+    "deviations": "Exceptions ({{count}})",
+    "allStatuses": "All states",
+    "empty": "No exceptions in your scope.",
+    "acceptances": "Risk acceptances ({{count}})",
+    "acceptancesLead": "Residual risk acceptances from the risk register: active, expired and awaiting decision. Decisions are made on the risk page.",
+    "emptyAcceptances": "No risk acceptances.",
+    "col": {
+      "ref": "Number",
+      "title": "Subject",
+      "kind": "Type",
+      "status": "State",
+      "decisions": "Decisions",
+      "until": "Valid until",
+      "system": "System",
+      "acceptedBy": "Accepted by"
+    },
+    "acceptanceState": {
+      "requested": "awaiting decision",
+      "expired": "expired",
+      "active": "active"
+    }
+  },
+  "exception": {
+    "slot": {
+      "risk": "Risk",
+      "security": "Security"
+    },
+    "slotLong": {
+      "risk": "Risk (e.g. CRO)",
+      "security": "Security (CISO)"
+    },
+    "decision": {
+      "approve": "approved",
+      "reject": "rejected"
+    },
+    "waiting": "pending",
+    "expiredOn": "expired {{date}}",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "formLead": "Describe what you want to depart from, why and under which conditions. Two people approve the request: risk (e.g. the CRO) and security (CISO).",
+    "request": "Request",
+    "validation": "Validation",
+    "requestedBy": "Requested by",
+    "maxDays": "max. {{days}} days",
+    "justification": "Justification",
+    "justificationHint": "Why the exception is needed and what happens without it.",
+    "conditions_one": "Conditions ({{count}})",
+    "conditions_other": "Conditions ({{count}})",
+    "noConditions": "No conditions.",
+    "revalidationRequired": "Mandatory revalidation before the exception ends ({{date}}).",
+    "decisions": "Decisions",
+    "ruleCommittee": "Exception to a block or for a high-risk system: risk and security people with the “committee” capability decide, two different people, neither the requester (SOD-06).",
+    "ruleStandard": "Two different people decide: one with the “risk” capability and one with “security”. Neither is the requester.",
+    "revokedInfo": "Revoked by {{name}}: {{note}}",
+    "yourDecision": "Your decision",
+    "asSlot": "Deciding as",
+    "comment": "Comment",
+    "commentHint": "Required when rejecting.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "revokeTitle": "Revoke exception",
+    "revokeLead": "Revoking ends the exception immediately. The requester can withdraw the request, and the committee can revoke the exception at any time.",
+    "revokeNote": "Reason for revoking",
+    "revoke": "Revoke",
+    "kindHint": {
+      "requirement_deviation": "E.g. a missing control, documentation or contract clause for a set time. Valid up to 12 months.",
+      "block_deviation": "Going live despite a negative or conditional validation verdict. Valid up to 90 days, with mandatory revalidation."
+    },
+    "conditionsLabel": "Conditions and compensating controls",
+    "addCondition": "Add condition",
+    "whoDecides": "Once submitted, the request goes to the tasks of the risk and security approvers. The exception applies only after both approvals.",
+    "submit": "Submit request"
+  },
+  "monitoring": {
+    "lead": "Continuous post-deployment control: answer evaluation on a traffic sample, data drift and canaries. Each day is compared with the threshold at 95% confidence.",
+    "add": "Add control",
+    "alertsTitle_one": "{{count}} control below threshold on the last day",
+    "alertsTitle_other": "{{count}} controls below threshold on the last day",
+    "empty": "No controls for systems in your scope.",
+    "rule": "The dashed line is the threshold, the band is the 95% confidence interval, dots mark days close to (yellow) or below (red) the threshold. A canary is a fixed set of prompts asked every day: any event means red.",
+    "noData": "no data",
+    "last": "Last ({{day}}): {{value}} of {{n}} evaluations",
+    "chartAria": "Results over 30 days: {{name}}",
+    "breaches_one": "{{count}} day below threshold in the last week",
+    "breaches_other": "{{count}} days below threshold in the last week",
+    "sampleRate": "{{rate}} traffic sample",
+    "openIncident": "Open incident {{ref}}",
+    "editThreshold": "Change threshold",
+    "reportIncident": "Report incident",
+    "kind": "Control type",
+    "sampleRatePct": "Traffic sample (%)",
+    "source": {
+      "integration": "from integration",
+      "manual": "entered by second line",
+      "simulation": "simulation",
+      "legacy": "no source recorded"
+    },
+    "lastSource": "Source of the latest result: {{source}}",
+    "sources30": "Last 30 days: from integration {{integration}}, by hand {{manual}}",
+    "sourcesSimulation": ", simulated {{count}}",
+    "keys": {
+      "title": "Integration keys",
+      "lead": "A monitoring tool adds results with an integration key for one system. The key is issued by the second line or security, not by the team under review. Only a second-line validator can enter a result by hand, and every result is labelled with its source.",
+      "empty": "No keys issued yet.",
+      "new": "Issue key",
+      "name": "Name (tool and environment)",
+      "created": "Issued {{date}} by {{by}}",
+      "lastUsed": "last used {{date}}",
+      "never": "not used yet",
+      "active": "active",
+      "revoked": "revoked {{date}}",
+      "revoke": "Revoke",
+      "issuedTitle": "New key: copy it now",
+      "issuedHint": "The key is shown only once; the database keeps only its hash. The tool sends the daily result with POST to /v1/integrations/monitoring/{check id}/samples with the Authorization: Bearer header and the key.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "hide": "Done, hide the key"
+    },
+    "sourcesLegacy": ", no source recorded {{count}}"
+  },
+  "incidents": {
+    "lead": "One incident record with parallel classification under the rules that apply to the organisation: GDPR and the AI Act, plus DORA in the financial sector. Clocks show how much time is left to notify the authority.",
+    "new": "Report incident",
+    "empty": "No incidents.",
+    "col": {
+      "ref": "Number",
+      "title": "What happened",
+      "severity": "Severity",
+      "status": "State",
+      "clocks": "Notification deadlines",
+      "detected": "Detected"
+    }
+  },
+  "incident": {
+    "formLead": "Describe the event in plain language. People with the right capabilities classify it under GDPR, the AI Act and, in the financial sector, DORA, and the clocks start right away.",
+    "frozen": "Technical changes to the system are frozen until the incident is closed, so no traces are lost (SOD-12, Art. 73(6) AI Act).",
+    "classificationTitle": "Parallel classification",
+    "classificationLead": "Organisation role: deployer. Data confidentiality (in banks also banking secrecy) is a classification criterion, not a separate clock.",
+    "closedTitle": "Incident closed",
+    "closedInfo": "Closed by {{name}}, {{date}}.",
+    "story": "Description",
+    "what_happened": "What happened",
+    "actions_taken": "What we have done",
+    "next_steps": "What we still need to do",
+    "root_cause": "Root cause",
+    "statusHint": "Closing is a separate step and needs a different person than the remediation lead.",
+    "lead": "Remediation lead",
+    "affected_people": "Number of people affected",
+    "data_categories": "Data categories",
+    "checklist": "Actions",
+    "checklistKey": {
+      "evidence_frozen": "Evidence frozen (traces, logs, system configuration)"
+    },
+    "done": "Done",
+    "todo": "To do",
+    "addStep": "Add action",
+    "facts": "Facts",
+    "aware_at": "Became aware (GDPR deadline counts from here)",
+    "source": "Source",
+    "reported_by": "Reported by",
+    "vendor": "Vendor",
+    "vendorNotified": "notified {{date}}",
+    "markVendor": "Mark as notified",
+    "vendorNotYet": "not notified yet",
+    "classifiedBy": "Classified by {{name}}, {{date}}",
+    "notifiedAt": "Authority notified {{date}}",
+    "classify": "Classify",
+    "reclassify": "Change classification",
+    "variant": "Notification deadline",
+    "rationale": "Rationale",
+    "closeTitle": "Close incident",
+    "closeRule": "An incident can be closed when it is “Mitigated”, has a root cause, a settled classification and the notifications sent. Someone other than the remediation lead closes it (SOD-13); high and critical incidents are closed by a manager with the “security” capability.",
+    "closeNote": "Closing summary",
+    "close": "Close incident",
+    "closeNotYou": "The incident is mitigated. Another person with the right capabilities can close it.",
+    "closeNotYet": "The incident is not mitigated yet.",
+    "whatHint": "Who saw what and how many people are affected. No customer personal data.",
+    "awareHint": "The moment the organisation became reasonably certain that the event occurred.",
+    "freeze": "Freeze technical changes to the system",
+    "freezeHint": "Default for high and critical incidents. Model, version and vendor will not change until closing.",
+    "submit": "Report incident",
+    "emergencyChange": "Request an emergency change"
+  },
+  "clock": {
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "hoursLeft_one": "{{count}} hour left",
+    "hoursLeft_other": "{{count}} hours left",
+    "overdue": "deadline passed",
+    "met": "notified on time",
+    "late": "notified late",
+    "stopped": "closed without notification",
+    "none": "not notified",
+    "deadline": "due {{date}}"
+  },
+  "regime": {
+    "gdpr": {
+      "short": "GDPR",
+      "name": "GDPR Art. 33 · data protection authority",
+      "who": "Classified by the DPO",
+      "rule": "A personal data breach is notified to the supervisory authority within 72 hours of becoming aware of it.",
+      "notify": "Mark: authority notified",
+      "notApplicable": "Not applicable."
+    },
+    "dora": {
+      "short": "DORA",
+      "name": "DORA · major ICT incident · KNF",
+      "who": "Classified by security (CISO)",
+      "rule": "Initial notification to KNF within 4 hours of classification as major, no later than 24 hours after detection. Then intermediate and final reports.",
+      "notify": "Mark: KNF notified",
+      "notApplicable": "Not applicable."
+    },
+    "ai_act": {
+      "short": "AI Act",
+      "name": "AI Act Art. 73 · serious incident",
+      "who": "Classified by compliance",
+      "rule": "A serious incident of a high-risk system is reported to the market surveillance authority: usually within 15 days, 2 days for critical infrastructure disruption, 10 days in case of death.",
+      "notify": "Mark: authority notified",
+      "notApplicable": "Not applicable: the system is not high-risk. The vendor is notified under the contract."
+    }
+  },
+  "uodo": {
+    "title": "Draft breach notification (Art. 33(3) GDPR)",
+    "nature": "Nature of the breach",
+    "people": "Categories and number of people",
+    "peopleValue_one": "{{count}} person",
+    "peopleValue_other": "{{count}} people",
+    "data": "Data categories",
+    "consequences": "Likely consequences",
+    "measures": "Measures taken",
+    "contact": "Contact",
+    "contactValue": "Data Protection Officer",
+    "toFill": "[to be completed]",
+    "toFillDpo": "[to be completed by the DPO]",
+    "note": "The DPO submits the notification in the authority's system. VAGLIO does not store attachments: secure the evidence in the source systems, while freezing the system blocks changes to it in the meantime."
+  },
+  "changes": {
+    "lead": "Every change to an AI system component (model, prompt, data, filters) arrives here from the AI-BOM or a request. The validator decides how thoroughly it must be checked before it goes to production.",
+    "new": "Request a change",
+    "substantialNote": "A change not foreseen in the initial conformity assessment is a substantial modification under Art. 3(23) of the AI Act and requires a new conformity assessment (Art. 43(4)).",
+    "empty": "No changes.",
+    "notAssessed": "to assess",
+    "gatesAfterAssessment": "Gates appear after the significance assessment.",
+    "col": {
+      "ref": "Number",
+      "title": "Subject",
+      "components": "Components",
+      "significance": "Significance",
+      "gates": "Gates",
+      "status": "State"
+    }
+  },
+  "change": {
+    "formLead": "Describe what changes. The business owner answers the questions, the validator assesses significance, and that sets the required gates.",
+    "frozen": "The system has an open incident {{ref}} with a change freeze. This change cannot be deployed until it is closed (SOD-12).",
+    "frozenEmergency": "The system has an open incident {{ref}}. An emergency change can be deployed after security and compliance approvals (SOD-12).",
+    "what": "What changes",
+    "component": "Component",
+    "before": "Now (AI-BOM {{version}})",
+    "after": "After the change",
+    "notSpecified": "not specified",
+    "requestedBy": "Requested by",
+    "incident": "Incident",
+    "newBom": "New AI-BOM version",
+    "deployedBy": "Deployed by",
+    "rejectedInfo": "Change rejected: {{note}}",
+    "questions": "Questions for the business owner",
+    "questionsLead": "The business owner answers whether the change affects the system's purpose and users.",
+    "answeredBy": "Answered by {{name}}",
+    "saveAnswers": "Save answers",
+    "significance": "Change significance",
+    "suggested": "Rule suggestion:",
+    "classifiedBy": "Assessed by {{name}}",
+    "waitAnswers": "Assessment is possible after the owner's answers.",
+    "significanceHint": {
+      "minor": "A fix with no effect on system behaviour. Gates G0 and G1.",
+      "significant": "Changes behaviour but stays within the conformity assessment. Gates G0, G1 and G3.",
+      "substantial": "Substantial modification (Art. 3(23) AI Act): new conformity assessment and 2nd-line validation. Gates G0–G3."
+    },
+    "classify": "Save assessment",
+    "reclassify": "Change assessment",
+    "significanceRule": "Assessed by a 2nd-line validator who did not build the system. Significance sets the required gates.",
+    "sod12Title": "Change during investigation (SOD-12)",
+    "sod12Lead": "The system has an open incident. Two different people approve an emergency change: security and compliance. The requester does not approve.",
+    "slot": {
+      "security": "Security",
+      "compliance": "Compliance"
+    },
+    "approveAs": "I approve as: {{slot}}",
+    "gates": "Gates",
+    "businessAccepted": "Business acceptance: {{name}}, {{date}}",
+    "businessPending": "Gate G2 requires the business owner's acceptance.",
+    "accept": "I accept the change",
+    "gatePass": "Gate passed",
+    "gateFail": "Gate failed",
+    "gateNote": "Comment on the gate decision",
+    "deployTitle": "Deployment",
+    "deployLead": "The required gates have passed. Deploying creates a new AI-BOM version. Gate G3 is assessed after deployment.",
+    "deploy": "Deploy change",
+    "rejectNote": "Reason for rejecting",
+    "reject": "Reject change",
+    "source": "Change source",
+    "emergencyHint": "An emergency change must refer to an open incident of this system.",
+    "whichComponents": "Which components change?",
+    "now": "now: {{value}}",
+    "newValue": "{{component}}: new value",
+    "submit": "Request change"
+  },
+  "component": {
+    "model": "Model",
+    "prompt": "Prompt",
+    "data_index": "Data and index",
+    "embedder": "Embedding model",
+    "tools": "Tools",
+    "guardrails": "Filters and guardrails",
+    "judge": "LLM judge",
+    "config": "Configuration"
+  },
+  "question": {
+    "intended_purpose_changed": "Does the system's purpose or the decisions it supports change?",
+    "new_user_group": "Will the system serve a new group of people (customers, staff)?",
+    "affects_decisions": "Can the change affect the outcome of decisions about customers?",
+    "foreseen_in_assessment": "Was such a change foreseen in the initial assessment and documentation?"
+  },
+  "gate": {
+    "G0": {
+      "name": "Smoke test",
+      "desc": "Basic tests on every change. Approved by the 1st line."
+    },
+    "G1": {
+      "name": "Regression",
+      "desc": "Comparison with the previous version on the full test set. Approved by the 1st line."
+    },
+    "G2": {
+      "name": "2nd-line validation",
+      "desc": "Independent validation with a positive verdict after the change was requested, plus business acceptance. Approved by a validator, not the deployer (SOD-11)."
+    },
+    "G3": {
+      "name": "Post-deployment check",
+      "desc": "Monitoring and canaries for a few days after deployment. Approved by the 2nd line."
+    }
+  },
+  "impact": {
+    "lead": "From vendor, through model and components, to AI system and business process. Pick an event and VAGLIO shows what it affects and what needs to be done.",
+    "whatHappens": "What is happening?",
+    "scenario": {
+      "model_deprecation": {
+        "title": "Vendor deprecates a model",
+        "desc": "A model snapshot will no longer be available."
+      },
+      "vendor_outage": {
+        "title": "Vendor outage",
+        "desc": "The vendor's API or service is down."
+      },
+      "index_change": {
+        "title": "Index data change",
+        "desc": "A new version of the knowledge base or documents."
+      },
+      "contract_expiry": {
+        "title": "Contracts expire",
+        "desc": "Contracts ending within the chosen period."
+      }
+    },
+    "target": {
+      "vendor": "Vendor",
+      "model": "Model",
+      "index": "Data index",
+      "days": "Period (days from today)"
+    },
+    "nearestContract": "The nearest contract ends in {{days}} days.",
+    "map": "Dependency map",
+    "mapAria_one": "Dependency map, {{count}} object affected",
+    "mapAria_other": "Dependency map, {{count}} objects affected",
+    "empty": "No systems in your scope.",
+    "column": {
+      "vendor": "Vendors",
+      "component": "Models and components",
+      "system": "AI systems",
+      "process": "Business processes"
+    },
+    "legend": {
+      "affected": "affected by the event",
+      "unaffected": "not affected",
+      "critical": "critical process",
+      "start": "event source"
+    },
+    "effects": "Effects",
+    "severity": {
+      "high": "High impact: the event affects a critical function or a high-risk system in production.",
+      "medium": "Medium impact: the event affects AI systems but no critical functions.",
+      "low": "No impact on systems in your scope."
+    },
+    "counts": {
+      "systems_one": "{{count}} AI system",
+      "systems_other": "{{count}} AI systems",
+      "critical_one": "{{count}} critical process",
+      "critical_other": "{{count}} critical processes",
+      "all_one": "{{count}} object in total",
+      "all_other": "{{count}} objects in total"
+    },
+    "contractLine": "{{ref}} ({{vendor}}): ends {{date}}, in {{days}} days",
+    "todo": "What needs to be done",
+    "noActions": "No actions.",
+    "action": {
+      "dora_incident_check": "Assess whether this is a major ICT incident (DORA Art. 18) and whether KNF must be notified.",
+      "activate_fallback": "Activate the contingency plan for the critical function “{{process}}” (exit strategy test).",
+      "concentration_risk": "Analyse concentration risk: this vendor serves {{count}} AI systems.",
+      "notify_owners": "Notify the owners of the affected systems.",
+      "request_change": "Request a model change for “{{system}}” and assess its significance (Art. 43(4)).",
+      "revalidate_high_risk": "High-risk system “{{system}}”: 2nd-line validation (gate G2) before the model is withdrawn.",
+      "update_instructions": "Update the instructions for use and declared metrics (Art. 13 AI Act).",
+      "index_regression": "Run retrieval tests and G1 regression for “{{system}}”.",
+      "golden_set_check": "Check on the golden set that the new data is reflected in answers.",
+      "renew_or_exit": "Contract {{contract}} ({{vendor}}) ends in {{days}} days: renew or activate the exit strategy.",
+      "missing_exit_strategy": "Contract {{contract}} has no exit strategy (required by DORA Art. 28(8) in the financial sector).",
+      "missing_ai_clauses": "Contract {{contract}} has no AI clauses (model changes, data, audit).",
+      "dora_register_update": "Update the DORA register of information."
+    },
+    "processes": "Business processes",
+    "processesLead": "Processes supported by AI systems. Process criticality (under DORA in the financial sector) drives the assessment of event effects.",
+    "addProcess": "Add process",
+    "processName": "Process",
+    "criticality": "Criticality",
+    "processOwner": "Process owner",
+    "linkedSystems": "AI systems",
+    "noProcesses": "No processes.",
+    "linkSystem": "Add system…",
+    "link": "Link",
+    "unlink": "Remove link with {{name}}"
+  },
+  "path": {
+    "title": "Validation path",
+    "step1": "System registration",
+    "step2": "Risk analysis",
+    "step3": "Materials",
+    "step4": "Validation",
+    "state": {
+      "done": "Done",
+      "current": "Now",
+      "todo": "Later",
+      "optional": "Optional"
+    },
+    "created": "System registered. Now step 2: risk analysis.",
+    "nextLabel": "Next step: {{step}}. {{name}}.",
+    "finished": "Path complete. From here the system is under oversight:",
+    "optionalHint": "You can skip this step. Validation is started by a second line validator.",
+    "s1": {
+      "confirmed": "Classification confirmed",
+      "unconfirmed": "Preliminary classification, awaiting the compliance team"
+    },
+    "s2": {
+      "none": "No risks",
+      "proposed_one": "{{count}} risk awaits assessment",
+      "proposed_other": "{{count}} risks await assessment",
+      "done_one": "{{count}} risk assessed",
+      "done_other": "{{count}} risks assessed"
+    },
+    "s3": {
+      "vendor": "Vendor: {{name}}",
+      "noVendor": "No vendor",
+      "internal": "In-house solution",
+      "bom_one": "AI-BOM: {{count}} component",
+      "bom_other": "AI-BOM: {{count}} components"
+    },
+    "s4": {
+      "none": "Not started"
+    },
+    "next": {
+      "riskNew": "Assess risk",
+      "riskAssess": "Approve risk assessment",
+      "materials": "Add materials",
+      "validationStart": "Start validation",
+      "validationOpen": "Open validation {{ref}}"
+    },
+    "desc": {
+      "riskNew": "Describe the risks of this system and rate them in the matrix. The system will already be selected in the form.",
+      "riskAssess": "The risks of this system await assessment approval by the second line.",
+      "materials": "Add the vendor and contract, AI-BOM components and links to processes.",
+      "validationStart": "Risks are assessed. You can start validating the system.",
+      "validationOpen": "Validation is in progress.",
+      "finished": ""
+    },
+    "who": {
+      "riskNew": "This step is done by the business owner, the AI team or the second line.",
+      "riskAssess": "The assessment is approved by the second line: risk management or security.",
+      "materials": "Materials are added by the AI team or the business owner (AI-BOM through a change request), and vendors and contracts by a manager or the compliance team.",
+      "validationStart": "Validation is started by an independent second line validator.",
+      "sod01": "You are an author of this system, so you cannot validate it (SOD-01). Another validator will start the validation."
+    },
+    "materials": {
+      "title": "Vendor and relationships",
+      "lead": "Step 3, optional. Add the vendor and contract in the vendors module and links to processes in the relationships module."
+    }
+  },
+  "chain": {
+    "anchored": "Anchors outside the database: {{count}}, latest from {{at}}. All of them match the chain.",
+    "noAnchors": "There are no anchors outside the database, so integrity cannot be confirmed independently of the database.",
+    "unanchored": "Entries added after the latest anchor: {{count}}.",
+    "problem": {
+      "anchored_record_changed": "Entry #{{last}} differs from the anchor stored outside the database: the history was rewritten.",
+      "anchored_record_missing": "Entry #{{last}}, anchored outside the database, is no longer in the database: the history was truncated or deleted.",
+      "anchor_signature_invalid": "The anchor at entry #{{last}} has an invalid signature.",
+      "anchor_store_unavailable": "The anchor store is unavailable, so integrity cannot be confirmed."
+    }
+  },
+  "mfa": {
+    "title": "Second sign-in factor",
+    "lead": "This account requires a code from an authenticator app. Add one now; it takes a minute.",
+    "code": "App code",
+    "codeHint": "6 digits; the code changes every 30 seconds.",
+    "badCode": "The code is wrong or has expired. Enter the current code from the app.",
+    "recentLogin": "For security reasons, sign in again and repeat this step.",
+    "factorLabel": "Authenticator app",
+    "step1": "Install an authenticator app on your phone, e.g. Google Authenticator or Microsoft Authenticator.",
+    "step2": "Scan the QR code in the app, or type in the key shown below the code.",
+    "step3": "Enter the 6-digit code shown in the app.",
+    "qrAlt": "QR code to add your VAGLIO account to an authenticator app",
+    "keyLabel": "Key for manual entry",
+    "enable": "Turn on",
+    "reloginNeeded": "An authenticator app is already added. Sign in again with a code from the app.",
+    "signInAgain": "Sign in again"
+  },
+  "onboarding": {
+    "title": "Activate your account",
+    "resetTitle": "New password",
+    "account": "Account: {{email}}",
+    "expired": "This link has expired or was already used. Enter your email and we will send a new one.",
+    "password": "New password",
+    "password2": "Repeat password",
+    "passwordHint": "At least {{min}} characters. A few words or a password manager work best.",
+    "weakPassword": "The password must have at least {{min}} characters.",
+    "mismatch": "The passwords do not match.",
+    "savePassword": "Set password",
+    "enrollLead": "Now the second sign-in factor. Each time you sign in you will enter a code from an app on your phone as well as your password.",
+    "reloginLead": "Done. Enter the current code from the app to sign in with the second factor for the first time.",
+    "sideTitle": "Three steps to start working in VAGLIO",
+    "steps": {
+      "1": {
+        "title": "Password",
+        "body": "You set your own account password."
+      },
+      "2": {
+        "title": "Authenticator app",
+        "body": "You add a second sign-in factor (TOTP)."
+      },
+      "3": {
+        "title": "First sign-in",
+        "body": "You sign in with your password and an app code."
+      }
+    },
+    "sideNote": "The link in the email is single-use and works for one hour. If it expires, request a new one on the sign-in page."
+  },
+  "orgSetup": {
+    "title": "Organisation details",
+    "lead": "You are the organisation's administrator. Check its name and sector; the sector sets the default regulatory requirements in the application.",
+    "name": "Organisation name",
+    "sector": "Sector",
+    "sectors": {
+      "bank": {
+        "label": "Bank",
+        "hint": "KNF recommendations for banks, DORA, AI Act."
+      },
+      "financial": {
+        "label": "Other financial institution",
+        "hint": "E.g. insurer, investment fund company, payment institution. DORA and AI Act."
+      },
+      "other": {
+        "label": "Other organisation",
+        "hint": "AI Act and GDPR, without financial-sector requirements."
+      }
+    },
+    "save": "Save and continue",
+    "next": "Next step: invite the first people in Administration and assign their roles.",
+    "timeZone": "Organisation time zone",
+    "timeZoneHint": "The app uses it to work out “today”: risk acceptance deadlines, exception validity and monitoring sample days."
+  },
+  "legal": {
+    "legend": "Documents",
+    "accept": {
+      "terms": "I accept the VAGLIO Terms of Service (version {{version}}).",
+      "dpa": "On behalf of {{org}}, I conclude the Data Processing Agreement (version {{version}}) and declare that I am authorised to do so."
+    },
+    "open": "Open",
+    "title": "New versions of documents",
+    "lead": "As the administrator of {{org}}, accept the current versions of the documents. Until then, nobody in the organisation can work in the application.",
+    "save": "Accept and continue",
+    "individual": "If your organisation needs a different form of agreement, write to kontakt@vaglio.one.",
+    "waitingTitle": "Waiting for the administrator",
+    "waitingLead": "The administrator of {{org}} needs to accept the Terms of Service and the Data Processing Agreement. Until then, the application is unavailable. Contact your organisation’s administrator.",
+    "check": "Check again"
+  },
+  "license": {
+    "active": {
+      "title": "Your licence ends soon.",
+      "lead_one": "{{count}} day left (until {{date}}). Contact the VAGLIO team to renew.",
+      "lead_other": "{{count}} days left (until {{date}}). Contact the VAGLIO team to renew."
+    },
+    "grace": {
+      "title": "Your licence has expired.",
+      "lead": "The application keeps full access until {{date}} and then becomes read-only."
+    },
+    "suspended": {
+      "title": "Read-only mode.",
+      "lead": "The licence is suspended: data can be viewed but not changed. From {{date}} only organisation management will be available."
+    },
+    "restricted": {
+      "title": "Access restricted.",
+      "lead": "The licence has expired. Only organisation management is available; your data is kept. Renewing the licence restores full access."
+    }
+  },
+  "landing": {
+    "modules": {
+      "shotAlt": "The “{{name}}” module screen in the VAGLIO app (sample data)",
+      "shotMissing": "The screenshot will appear after recording (vaglio-demo repository: ./start.sh screens).",
+      "item": {
+        "dashboard": {
+          "name": "Dashboard and tasks"
+        },
+        "registry": {
+          "name": "AI system register"
+        },
+        "intake": {
+          "name": "Registration and AI Act classification"
+        },
+        "vendors": {
+          "name": "Vendors and contracts"
+        },
+        "impact": {
+          "name": "Dependencies and impact"
+        },
+        "risks": {
+          "name": "Risk assessment"
+        },
+        "validation": {
+          "name": "Validation"
+        },
+        "exceptions": {
+          "name": "Exceptions and acceptances"
+        },
+        "changes": {
+          "name": "Changes and gates"
+        },
+        "monitoring": {
+          "name": "Monitoring"
+        },
+        "incidents": {
+          "name": "Incidents"
+        },
+        "evidence": {
+          "name": "Reports and evidence"
+        }
+      }
+    }
+  },
+  "site": {
+    "common": {
+      "home": "Home"
+    },
+    "nav": {
+      "kb": "Knowledge base"
+    },
+    "kb": {
+      "meta": {
+        "title": "Knowledge base: AI system validation guides | VAGLIO",
+        "description": "Step-by-step guides: how to register an AI system, assess risk, validate a SaaS and an in-house system, find your way around VAGLIO modules and set up roles."
+      },
+      "h1": "Knowledge base: step-by-step guides",
+      "lead": "Practical guides for working in VAGLIO: from registering your first AI system, through risk analysis, to validating a system bought as a service and one built in-house. Examples come from the retail chain demo data.",
+      "groups": {
+        "start": {
+          "title": "Getting started",
+          "lead": "How to begin: registering a system, the app layout and roles."
+        },
+        "validation": {
+          "title": "Assessment and validation",
+          "lead": "How to assess risk and validate an AI system, depending on whether you buy it or build it."
+        }
+      },
+      "audience": "For",
+      "minutes": "{{count}} min read",
+      "read": "Read the guide",
+      "contents": "In this guide",
+      "where": "Where",
+      "stepShotAlt": "Screenshot for the step: {{step}}",
+      "stepShotOpen": "Open the screenshot at full size",
+      "noteInfo": "Good to know",
+      "noteWarn": "Limitation of the current version",
+      "related": "Other guides",
+      "scope": "The guides describe the current demo version of VAGLIO. Planned features are marked “in preparation”. Texts about regulations are not legal advice.",
+      "ctaTitle": "Want to go through these steps on your own system?",
+      "ctaLead": "Submit an AI system for validation. We will show you the path from register to verdict on an example from your industry."
+    }
+  }
+}

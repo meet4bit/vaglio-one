@@ -1,0 +1,3202 @@
+{
+ "version": 1,
+ "articles": [
+  {
+   "key": "kbAdd",
+   "group": "start",
+   "position": 10,
+   "publishedAt": "2026-12-01T00:00:00+00:00",
+   "pl": {
+    "slug": "dodanie-systemu-ai",
+    "short": "Dodanie systemu AI",
+    "h1": "Jak dodać system AI do VAGLIO",
+    "metaTitle": "Jak dodać system AI do rejestru i sklasyfikować go | VAGLIO",
+    "description": "Zgłoszenie systemu AI krok po kroku: cztery pytania kreatora, wstępna klasa AI Act, lista obowiązków i potwierdzenie przez zespół zgodności.",
+    "lead": "Każda walidacja zaczyna się od wpisu w rejestrze. Kreator zadaje pytania o zastosowanie, ludzi i dane, a reguły na bieżąco wyznaczają wstępną klasę AI Act, profil walidacji i listę obowiązków. Zgłoszenie zajmuje kilka minut.",
+    "audience": "Właściciel biznesowy, zespół AI, kierownik",
+    "minutes": 7,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "zanim-zaczniesz",
+      "title": "Zanim zaczniesz",
+      "blocks": [
+       {
+        "p": "Przygotuj kilka informacji. Nie muszą być kompletne: zgłoszenie można uzupełnić później, a klasyfikacja przelicza się przy każdej odpowiedzi."
+       },
+       {
+        "list": [
+         "Nazwę, pod którą system znają ludzie w firmie, i jedno zdanie o tym, do czego służy.",
+         "Jednostkę, która z niego korzysta, i właściciela biznesowego, czyli osobę odpowiedzialną za decyzje podejmowane z pomocą systemu.",
+         "Pochodzenie: czy system kupujecie od dostawcy (także jako usługę w chmurze), czy budujecie go sami. Do tego nazwę modelu i wersję, jeśli je znasz.",
+         "Obszar zastosowania: czy system dotyczy na przykład rekrutacji, oceny pracowników, edukacji albo oceny zdolności kredytowej.",
+         "Czy system rozmawia z ludźmi, tworzy treści, przetwarza dane osobowe i jak dużą swobodę ma przy decyzjach."
+        ]
+       },
+       {
+        "p": "System zgłasza właściciel biznesowy, osoba z zespołu AI albo kierownik. Administrator, audytor i członek zarządu nie zgłaszają systemów: administrator nie ma dostępu do treści, a audytor i zarząd mają w VAGLIO dostęp tylko do odczytu."
+       },
+       {
+        "note": "Jeden system to jedno zastosowanie. Ten sam model językowy użyty w marketingu i w rekrutacji to dwa wpisy w rejestrze, bo AI Act ocenia zastosowanie, a nie technologię. Asystent piszący opisy produktów może mieć minimalne ryzyko, a ten sam model oceniający CV kandydatów jest systemem wysokiego ryzyka."
+       }
+      ]
+     },
+     {
+      "id": "krok-po-kroku",
+      "title": "Zgłoszenie krok po kroku",
+      "blocks": [
+       {
+        "p": "Przycisk „+ Zgłoś system AI” jest na górze menu bocznego, na liście systemów i na pulpicie. Po prawej stronie kreatora przez cały czas widać panel „Wstępna klasyfikacja”: klasę AI Act, profil walidacji, powody klasyfikacji i liczbę obowiązków."
+       },
+       {
+        "steps": [
+         {
+          "shot": "add-1",
+          "title": "Podstawy",
+          "where": "Krok 1 z 4",
+          "body": "Wpisz nazwę systemu (co najmniej 3 znaki) i opisz prosto, kto z niego korzysta i jaką decyzję wspiera. Wybierz jednostkę i właściciela biznesowego. W polu „Pochodzenie” wybierz „Od dostawcy” albo „Wewnętrzny”. Dla systemu od dostawcy wskaż firmę z listy dostawców, a jeśli jej nie ma, zostaw „nie wiem lub nie ma na liście”. Uzupełnij model i wersję."
+         },
+         {
+          "shot": "add-2",
+          "title": "Zastosowanie",
+          "where": "Krok 2 z 4",
+          "body": "Wybierz obszar, w którym działa system. Lista zawiera obszary z załącznika III AI Act, np. „Zatrudnienie i zarządzanie pracownikami (np. selekcja CV)”. Jeśli żaden nie pasuje, zaznacz „Żaden z poniższych”. Po wybraniu obszaru pojawią się dwa pytania: czy system profiluje osoby fizyczne i czy wykonuje tylko zadanie pomocnicze (art. 6 ust. 3). Na końcu jest lista praktyk zakazanych z art. 5. Zaznacz je tylko wtedy, gdy rzeczywiście dotyczą systemu."
+         },
+         {
+          "shot": "add-3",
+          "title": "Ludzie i dane",
+          "where": "Krok 3 z 4",
+          "body": "Zaznacz, czy system rozmawia z ludźmi, tworzy treści i wpływa na decyzje wobec klientów lub pracowników. Określ, czy przetwarza dane osobowe i dane szczególnych kategorii (zdrowie, pochodzenie, poglądy, biometria). Wybierz rolę człowieka: „Podpowiada człowiekowi”, „Człowiek zatwierdza” albo „Decyduje sam”."
+         },
+         {
+          "shot": "add-4",
+          "title": "Podsumowanie",
+          "where": "Krok 4 z 4",
+          "body": "Sprawdź nazwę, klasę AI Act, profil walidacji i listę obowiązków. Kliknij „Zgłoś system”. Otworzy się karta systemu z następnym krokiem: analizą ryzyka."
+         }
+        ]
+       },
+       {
+        "shot": "intake",
+        "caption": "Kreator zgłoszenia. Obszar „Zatrudnienie” i profilowanie dają wysokie ryzyko, a panel po prawej od razu pokazuje obowiązki."
+       },
+       {
+        "p": "Pole „To nie jest system AI” w pierwszym kroku przeznaczone jest dla reguł biznesowych i prostej automatyzacji bez uczenia maszynowego. Po jego zaznaczeniu kreator przechodzi od razu do podsumowania, a system dostaje klasę „Poza AI Act”. Taki wpis i tak warto zachować: rejestr pokazuje wtedy, że rozwiązanie zostało ocenione."
+       }
+      ]
+     },
+     {
+      "id": "klasyfikacja",
+      "title": "Jak VAGLIO wyznacza klasę AI Act",
+      "blocks": [
+       {
+        "p": "Klasa wynika z reguł, a nie z modelu AI. Reguły sprawdzane są po kolei i pierwsza pasująca decyduje o wyniku. Dzięki temu każdą klasę da się wyjaśnić, a powody są zapisane przy systemie."
+       },
+       {
+        "table": {
+         "head": [
+          "Odpowiedzi",
+          "Klasa",
+          "Co to oznacza"
+         ],
+         "rows": [
+          [
+           "Zaznaczono „To nie jest system AI”",
+           "Poza AI Act",
+           "Bez obowiązków z AI Act. Profil walidacji niski."
+          ],
+          [
+           "Zaznaczono praktykę zakazaną z art. 5",
+           "Zakazany",
+           "Systemu nie wolno używać. Jedyny obowiązek to wstrzymanie użycia i kontakt z zespołem zgodności."
+          ],
+          [
+           "Obszar z załącznika III, bez wyłączenia z art. 6 ust. 3 albo z profilowaniem",
+           "Wysokie ryzyko",
+           "Pełen zestaw obowiązków (m.in. art. 9–15, 26, 49, 72, 73). Profil walidacji wysoki."
+          ],
+          [
+           "Obszar z załącznika III z wyłączeniem z art. 6 ust. 3, bez profilowania",
+           "Ograniczone albo minimalne ryzyko",
+           "Wyłączenie trzeba udokumentować (art. 6 ust. 4) i zarejestrować w bazie UE. VAGLIO pokazuje to jako ostrzeżenie."
+          ],
+          [
+           "Bez obszaru, system rozmawia z ludźmi lub tworzy treści",
+           "Ograniczone ryzyko",
+           "Obowiązki przejrzystości z art. 50: informowanie o kontakcie z AI i oznaczanie treści."
+          ],
+          [
+           "Pozostałe przypadki",
+           "Minimalne ryzyko",
+           "Zostaje obowiązek kompetencji w zakresie AI (art. 4)."
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Profilowanie wyklucza wyłączenie z art. 6 ust. 3. Jeśli zaznaczysz jednocześnie zadanie pomocnicze i profilowanie, system pozostanie w wysokim ryzyku, a VAGLIO wyjaśni dlaczego."
+       },
+       {
+        "p": "Profil walidacji (wysoki, średni, niski) decyduje o domyślnym zestawie metryk w planie walidacji. Wysoki dostaje każdy system wysokiego ryzyka. Średni dostaje system ograniczonego ryzyka, który wpływa na klientów albo przetwarza dane osobowe, oraz system wpływający na klientów, który nie tylko podpowiada człowiekowi."
+       }
+      ]
+     },
+     {
+      "id": "obowiazki",
+      "title": "Lista obowiązków",
+      "blocks": [
+       {
+        "p": "Obowiązki składają się z odpowiedzi w kreatorze. Kilka przykładów:"
+       },
+       {
+        "list": [
+         "Każdy system: kompetencje w zakresie AI dla osób, które z niego korzystają (art. 4).",
+         "Wysokie ryzyko: m.in. zarządzanie ryzykiem (art. 9), jakość danych (art. 10), dokumentacja techniczna (art. 11), rejestrowanie zdarzeń (art. 12), nadzór człowieka (art. 14), dokładność i odporność (art. 15), obowiązki podmiotu stosującego (art. 26), monitorowanie po wprowadzeniu do obrotu (art. 72) i zgłaszanie poważnych incydentów (art. 73).",
+         "Wysokie ryzyko w ocenie zdolności kredytowej, wycenie ubezpieczeń albo dostępie do świadczeń publicznych: ocena skutków dla praw podstawowych, FRIA (art. 27).",
+         "Rozmowa z ludźmi albo tworzenie treści: obowiązki przejrzystości (art. 50).",
+         "Dane osobowe przy wysokim ryzyku, profilowaniu albo danych szczególnych kategorii: ocena skutków dla ochrony danych, DPIA (art. 35 RODO).",
+         "Decyzja w pełni automatyczna wobec osoby z użyciem jej danych: prawo do interwencji człowieka (art. 22 RODO).",
+         "Tylko w bankach: zarządzanie ryzykiem modeli według Rekomendacji W KNF. Firmy spoza sektora finansowego nie widzą tego obowiązku."
+        ]
+       },
+       {
+        "note": "Lista obowiązków to punkt wyjścia do pracy z prawnikiem i zespołem zgodności, a nie opinia prawna. VAGLIO pomaga przygotować dowody pod AI Act, ale nie stwierdza zgodności za Ciebie."
+       }
+      ]
+     },
+     {
+      "id": "co-dalej",
+      "title": "Co dzieje się po zgłoszeniu",
+      "blocks": [
+       {
+        "list": [
+         "System dostaje numer (np. AI-0007) i stan „Zarejestrowany”. Klasa jest oznaczona jako „wstępna, do potwierdzenia”.",
+         "Powstaje pierwsza wersja AI-BOM (spisu składników systemu) z modelem i wersją podanymi w kreatorze.",
+         "Osoby z uprawnieniem „zgodność” w drugiej linii dostają zadanie „Potwierdź klasyfikację AI Act”. Potwierdza inna osoba niż ta, która zarejestrowała system, a potwierdzenie trafia do dziennika audytu z jej nazwiskiem.",
+         "Karta systemu pokazuje ścieżkę walidacji: 1. Zgłoszenie, 2. Analiza ryzyka, 3. Materiały (opcjonalnie), 4. Walidacja. Przycisk następnego kroku prowadzi do analizy ryzyka.",
+         "Osoba zgłaszająca, właściciel i zespół, który zbudował system, nie mogą go później walidować (SOD-01)."
+        ]
+       },
+       {
+        "shot": "registry",
+        "caption": "Rejestr systemów AI sieci handlowej z danych demonstracyjnych: klasa AI Act, stan w cyklu życia, najsłabsza metryka i termin rewalidacji."
+       },
+       {
+        "note": "W obecnej wersji klasy nie można zmienić po zgłoszeniu, można ją tylko potwierdzić. Jeśli odpowiedzi były błędne, zgłoś system ponownie, a kierownik wycofa błędny wpis przyciskiem „Wycofaj system” (dane i historia zostają w dzienniku). System oznaczony jako zakazany nie jest blokowany technicznie: wstrzymanie użycia to decyzja organizacji.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "dobre-praktyki",
+      "title": "Dobre praktyki",
+      "blocks": [
+       {
+        "list": [
+         "Opisuj cel tak, jak rozumie go użytkownik, a nie dostawca: „ocenia CV kandydatów do pracy w sklepach i pisze uzasadnienie” mówi więcej niż „platforma AI dla HR”.",
+         "Rolę człowieka wybieraj według praktyki, a nie procedury. Jeśli rekruter w praktyce zawsze przyjmuje propozycję systemu, system realnie decyduje.",
+         "Zgłaszaj systemy, które już działają, także narzędzia kupione przez pojedyncze działy. Rejestr jest wartościowy tylko wtedy, gdy jest kompletny.",
+         "Jeśli wahasz się przy praktyce zakazanej, nie zaznaczaj jej na próbę. Opisz wątpliwość w polu „Do czego służy” i skontaktuj się z zespołem zgodności."
+        ]
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   },
+   "en": {
+    "slug": "adding-an-ai-system",
+    "short": "Adding an AI system",
+    "h1": "How to add an AI system to VAGLIO",
+    "metaTitle": "How to register and classify an AI system | VAGLIO",
+    "description": "Registering an AI system step by step: four wizard steps, the preliminary AI Act class, the list of obligations and confirmation by the compliance team.",
+    "lead": "Every validation starts with an entry in the register. The wizard asks about use, people and data, and rules work out the preliminary AI Act class, the validation profile and the list of obligations as you answer. It takes a few minutes.",
+    "audience": "Business owner, AI team, manager",
+    "minutes": 7,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "before-you-start",
+      "title": "Before you start",
+      "blocks": [
+       {
+        "p": "Have a few facts ready. They do not need to be complete: you can update the entry later, and the classification is recalculated with every answer."
+       },
+       {
+        "list": [
+         "The name people in the company use for the system, and one sentence on what it is for.",
+         "The unit that uses it and the business owner, the person accountable for decisions made with the system’s help.",
+         "Origin: whether you buy the system from a vendor (including as a cloud service) or build it yourselves. Add the model name and version if you know them.",
+         "The area of use: for example recruitment, employee assessment, education or creditworthiness assessment.",
+         "Whether the system talks to people, creates content, processes personal data, and how much freedom it has in decisions."
+        ]
+       },
+       {
+        "p": "A system is registered by a business owner, someone from the AI team or a manager. The administrator, the auditor and board members do not register systems: the administrator has no content access, and the auditor and the board have read-only access in VAGLIO."
+       },
+       {
+        "note": "One system means one use. The same language model used in marketing and in recruitment is two entries in the register, because the AI Act assesses the use, not the technology. An assistant writing product descriptions may be minimal risk, while the same model scoring candidates’ CVs is a high-risk system."
+       }
+      ]
+     },
+     {
+      "id": "step-by-step",
+      "title": "Registering step by step",
+      "blocks": [
+       {
+        "p": "The “+ Register an AI system” button sits at the top of the sidebar, on the systems list and on the dashboard. The “Preliminary classification” panel on the right of the wizard is always visible: AI Act class, validation profile, reasons and the number of obligations."
+       },
+       {
+        "steps": [
+         {
+          "shot": "add-1",
+          "title": "Basics",
+          "where": "Step 1 of 4",
+          "body": "Enter the system name (at least 3 characters) and describe in plain words who uses it and which decision it supports. Choose the unit and the business owner. Under “Origin” choose “From a vendor” or “Internal”. For a vendor system, pick the company from the vendor list; if it is not there, leave “not sure or not on the list”. Add the model and version."
+         },
+         {
+          "shot": "add-2",
+          "title": "Use case",
+          "where": "Step 2 of 4",
+          "body": "Choose the area in which the system operates. The list contains the Annex III areas of the AI Act, e.g. “Employment and workers management (e.g. CV screening)”. If none fits, select “None of these”. Once an area is chosen, two questions appear: whether the system profiles natural persons and whether it only performs an auxiliary task (Art. 6(3)). The last part lists the practices prohibited by Art. 5. Tick them only if they genuinely apply."
+         },
+         {
+          "shot": "add-3",
+          "title": "People and data",
+          "where": "Step 3 of 4",
+          "body": "Tick whether the system talks to people, creates content and affects decisions about customers or employees. State whether it processes personal data and special categories of data (health, origin, beliefs, biometrics). Choose the human role: “Advises a person”, “A person approves” or “Decides on its own”."
+         },
+         {
+          "shot": "add-4",
+          "title": "Summary",
+          "where": "Step 4 of 4",
+          "body": "Check the name, AI Act class, validation profile and obligations. Click “Register system”. The system card opens with the next step: risk analysis."
+         }
+        ]
+       },
+       {
+        "shot": "intake",
+        "caption": "The registration wizard. The “Employment” area plus profiling give high risk, and the panel on the right shows the obligations straight away."
+       },
+       {
+        "p": "The “This is not an AI system” box in step 1 is meant for business rules and simple automation without machine learning. Ticking it takes you straight to the summary and the system gets the class “Outside the AI Act”. Keep such an entry anyway: the register then shows the solution was assessed."
+       }
+      ]
+     },
+     {
+      "id": "classification",
+      "title": "How VAGLIO works out the AI Act class",
+      "blocks": [
+       {
+        "p": "The class comes from rules, not from an AI model. Rules are checked in order and the first match decides. Every class can therefore be explained, and the reasons are stored with the system."
+       },
+       {
+        "table": {
+         "head": [
+          "Answers",
+          "Class",
+          "What it means"
+         ],
+         "rows": [
+          [
+           "“This is not an AI system” ticked",
+           "Outside the AI Act",
+           "No AI Act obligations. Low validation profile."
+          ],
+          [
+           "A prohibited practice under Art. 5 ticked",
+           "Prohibited",
+           "The system must not be used. The only obligation is to stop using it and contact the compliance team."
+          ],
+          [
+           "Annex III area, without the Art. 6(3) exemption or with profiling",
+           "High risk",
+           "The full set of obligations (incl. Art. 9–15, 26, 49, 72, 73). High validation profile."
+          ],
+          [
+           "Annex III area with the Art. 6(3) exemption, without profiling",
+           "Limited or minimal risk",
+           "The exemption has to be documented (Art. 6(4)) and registered in the EU database. VAGLIO shows this as a warning."
+          ],
+          [
+           "No area, the system talks to people or creates content",
+           "Limited risk",
+           "Transparency obligations under Art. 50: telling people they deal with AI and labelling content."
+          ],
+          [
+           "Everything else",
+           "Minimal risk",
+           "The AI literacy obligation (Art. 4) remains."
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Profiling rules out the Art. 6(3) exemption. If you tick both an auxiliary task and profiling, the system stays high risk and VAGLIO explains why."
+       },
+       {
+        "p": "The validation profile (high, medium, low) sets the default metric set in the validation plan. Every high-risk system gets high. Medium goes to a limited-risk system that affects customers or processes personal data, and to a system affecting customers that does more than advise a person."
+       }
+      ]
+     },
+     {
+      "id": "obligations",
+      "title": "The list of obligations",
+      "blocks": [
+       {
+        "p": "Obligations are built from the wizard answers. A few examples:"
+       },
+       {
+        "list": [
+         "Every system: AI literacy for the people who use it (Art. 4).",
+         "High risk: incl. risk management (Art. 9), data quality (Art. 10), technical documentation (Art. 11), record-keeping (Art. 12), human oversight (Art. 14), accuracy and robustness (Art. 15), deployer obligations (Art. 26), post-market monitoring (Art. 72) and serious incident reporting (Art. 73).",
+         "High risk in creditworthiness assessment, insurance pricing or access to public benefits: fundamental rights impact assessment, FRIA (Art. 27).",
+         "Talking to people or creating content: transparency obligations (Art. 50).",
+         "Personal data with high risk, profiling or special categories: data protection impact assessment, DPIA (GDPR Art. 35).",
+         "A fully automated decision about a person using their data: the right to human intervention (GDPR Art. 22).",
+         "Banks only: model risk management under KNF Recommendation W. Companies outside the financial sector do not see this obligation."
+        ]
+       },
+       {
+        "note": "The list of obligations is a starting point for work with your lawyer and compliance team, not legal advice. VAGLIO helps you prepare evidence for the AI Act, but it does not establish compliance for you."
+       }
+      ]
+     },
+     {
+      "id": "what-next",
+      "title": "What happens after registration",
+      "blocks": [
+       {
+        "list": [
+         "The system gets a number (e.g. AI-0007) and the state “Registered”. The class is marked “preliminary, to be confirmed”.",
+         "The first AI-BOM version (the list of system components) is created with the model and version from the wizard.",
+         "Second-line people with the “compliance” capability get the task “Confirm the AI Act classification”. Someone other than the registrant confirms it, and the confirmation goes into the audit log under their name.",
+         "The system card shows the validation path: 1. Registration, 2. Risk analysis, 3. Materials (optional), 4. Validation. The next-step button leads to risk analysis.",
+         "The registrant, the owner and the team that built the system cannot validate it later (SOD-01)."
+        ]
+       },
+       {
+        "shot": "registry",
+        "caption": "The retail chain’s AI system register from the demo data: AI Act class, lifecycle state, weakest metric and revalidation date."
+       },
+       {
+        "note": "In the current version the class cannot be changed after registration, only confirmed. If the answers were wrong, register the system again and a manager retires the wrong entry with “Retire system” (data and history stay in the log). A system marked prohibited is not blocked technically: stopping its use is the organisation’s decision.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "good-practice",
+      "title": "Good practice",
+      "blocks": [
+       {
+        "list": [
+         "Describe the purpose as the user sees it, not the vendor: “scores CVs of candidates for store jobs and writes a justification” says more than “AI platform for HR”.",
+         "Choose the human role by practice, not by procedure. If the recruiter in practice always accepts the system’s proposal, the system effectively decides.",
+         "Register systems that are already running, including tools bought by single departments. The register is only useful when it is complete.",
+         "If you hesitate over a prohibited practice, do not tick it to see what happens. Describe the doubt under “What it is for” and contact the compliance team."
+        ]
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   }
+  },
+  {
+   "key": "kbModules",
+   "group": "start",
+   "position": 20,
+   "publishedAt": "2026-12-01T00:00:00+00:00",
+   "pl": {
+    "slug": "przewodnik-po-modulach",
+    "short": "Przewodnik po modułach",
+    "h1": "Jak poruszać się po VAGLIO: przewodnik po modułach",
+    "metaTitle": "Przewodnik po modułach VAGLIO: rejestr, ryzyko, walidacja",
+    "description": "Szczegółowy opis każdego modułu VAGLIO: co pokazuje, co można w nim zrobić i kto ma dostęp. Od pulpitu i rejestru po incydenty, zmiany i łańcuch dowodów.",
+    "lead": "VAGLIO ma czternaście modułów ułożonych według ścieżki walidacji i nadzoru po niej. Ten przewodnik opisuje każdy z nich: co widać na ekranie, jakie działania są dostępne i kto może je wykonać.",
+    "audience": "Wszyscy użytkownicy",
+    "minutes": 18,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "uklad",
+      "title": "Układ aplikacji",
+      "blocks": [
+       {
+        "p": "Menu boczne ma cztery części. Na górze przycisk „+ Zgłoś system AI”, potem „Pulpit” i „Moje zadania”. Grupa „Ścieżka walidacji” zawiera moduły w kolejności pracy z numerami kroków: Systemy AI (1), Ryzyka (2), Dostawcy i umowy oraz Powiązania i wpływ (3, opcjonalnie), Walidacje (4). Grupa „Nadzór” zawiera Monitoring, Incydenty, Zmiany, Wyjątki i akceptacje oraz Raporty i dowody. Na dole są Biblioteki i Administracja."
+       },
+       {
+        "p": "Liczniki przy pozycjach menu pokazują otwarte zadania. Licznik incydentów jest czerwony, gdy biegnie termin zgłoszenia do organu. Na dole menu widać Twoje imię, rolę, linię i uprawnienia, a także przełącznik motywu i języka."
+       },
+       {
+        "p": "Każdy widzi tylko moduły i dane, do których ma uprawnienia. Administrator widzi Pulpit, Moje zadania i Administrację. Członek zarządu widzi widok portfela: Pulpit, Systemy AI, Ryzyka, Walidacje oraz Raporty i dowody. Uprawnienia sprawdza serwer przy każdej operacji, a każda odmowa trafia do dziennika audytu."
+       }
+      ]
+     },
+     {
+      "id": "pulpit",
+      "title": "Pulpit",
+      "blocks": [
+       {
+        "p": "Pierwszy ekran po zalogowaniu. Pokazuje stan systemów AI w Twoim zakresie i sprawy, które czekają na Twoją decyzję."
+       },
+       {
+        "list": [
+         "Licznik dni do pełnego stosowania AI Act dla systemów wysokiego ryzyka i liczba takich systemów z pozytywnym werdyktem.",
+         "Karta „Ścieżka walidacji” z liczbą systemów na każdym kroku: czekających na potwierdzenie klasyfikacji, bez analizy ryzyka, bez walidacji.",
+         "Lista „Co wymaga Twojej decyzji” i lista „Nadzór po walidacji”.",
+         "Sześć wskaźników: systemy w zakresie, systemy wysokiego ryzyka, ryzyka ponad apetytem lub z wygasłą akceptacją, walidacje w toku, otwarte ustalenia i otwarte incydenty.",
+         "Tabela systemów (zarząd widzi tylko dane zbiorcze)."
+        ]
+       },
+       {
+        "shot": "dashboard",
+        "caption": "Pulpit kierownika walidacji: termin AI Act, ścieżka walidacji i sprawy do decyzji."
+       }
+      ]
+     },
+     {
+      "id": "zadania",
+      "title": "Moje zadania",
+      "blocks": [
+       {
+        "p": "Lista spraw, które czekają na Ciebie, od najpilniejszej. Zadań nikt nie tworzy ręcznie: VAGLIO wylicza je ze stanu systemów, ryzyk, walidacji, incydentów, zmian i odstępstw. Gdy wykonasz działanie, zadanie znika."
+       },
+       {
+        "p": "Przykłady: „Potwierdź klasyfikację AI Act”, „Zatwierdź plan walidacji (drugi podpis)”, „Wprowadź wyniki testów”, „Zaplanuj naprawę ustalenia”, „Akceptacja ryzyka wygasła”, „Klasyfikacja incydentu według RODO”, „Oceń istotność zmiany”. Przycisk przy zadaniu prowadzi prosto do miejsca, w którym je wykonasz."
+       }
+      ]
+     },
+     {
+      "id": "systemy",
+      "title": "Systemy AI",
+      "blocks": [
+       {
+        "p": "Rejestr systemów AI w organizacji. Lista ma wyszukiwarkę po nazwie lub numerze, filtr klasy AI Act i filtr stanu. Kolumny: system, klasa (z oznaczeniem „do potwierdzenia”), stan, właściciel, najsłabsza metryka ostatniej walidacji, otwarte ustalenia i termin rewalidacji."
+       },
+       {
+        "p": "Stany w cyklu życia: Zarejestrowany, W walidacji, Zatwierdzony, Produkcja, Wstrzymany, Wycofany. „Zatwierdzony” ustawia tylko pozytywny werdykt, a „Wycofany” tylko przycisk wycofania."
+       },
+       {
+        "p": "Karta systemu ma ścieżkę walidacji z jednym przyciskiem następnego kroku i zakładki:"
+       },
+       {
+        "list": [
+         "Przegląd: opis systemu, klasyfikacja AI Act z powodami i obowiązkami, przycisk potwierdzenia klasyfikacji i wycofanie systemu.",
+         "Ryzyka: ryzyka tego systemu i przycisk „+ Nowe ryzyko”.",
+         "Materiały i AI-BOM: bieżąca wersja spisu składników ze skrótem, historia wersji, dostawca i powiązania.",
+         "Walidacje: lista walidacji i przycisk „Rozpocznij walidację”.",
+         "Historia: ostatnie wpisy dziennika audytu dla systemu."
+        ]
+       },
+       {
+        "p": "Edycja zależy od roli: właściciel biznesowy zmienia nazwę, cel i jednostkę; osoba z zespołu AI zmienia dostawcę, model i wersję; kierownik zmienia wszystko, w tym stan i termin rewalidacji. Termin rewalidacji może przyspieszyć tylko druga linia, odsunięcie wymaga nowej walidacji."
+       },
+       {
+        "p": "Pierwsza linia widzi systemy, przy których pracuje, a właściciel biznesowy tylko własne. Druga linia, audytor i zarząd widzą wszystkie."
+       }
+      ]
+     },
+     {
+      "id": "ryzyka",
+      "title": "Ryzyka",
+      "blocks": [
+       {
+        "p": "Macierz 5×5 w trzech stanach (inherentne, bieżące, rezydualne) i rejestr ryzyk z alertami. Kolory komórek wynikają z apetytu na ryzyko organizacji. Karta ryzyka pokazuje opis, kontrole z dowodami, decyzję i drogę ryzyka na małej macierzy."
+       },
+       {
+        "p": "Ryzyko zakłada każdy, kto może pisać. Ocenę zatwierdza druga linia z uprawnieniem „ryzyko” lub „bezpieczeństwo”, a akceptuje inna osoba niż wnioskodawca, zależnie od apetytu. Szczegóły w poradniku o analizie ryzyka."
+       }
+      ]
+     },
+     {
+      "id": "dostawcy",
+      "title": "Dostawcy i umowy",
+      "blocks": [
+       {
+        "p": "Dostawcy systemów i modeli AI z krytycznością, krajem i usługą oraz umowy z terminami, okresem wypowiedzenia, strategią wyjścia, klauzulami AI i kosztem rocznym. Karta dostawcy pokazuje systemy AI, które z niego korzystają, i ostrzega, gdy umowa kończy się w ciągu 90 dni. W firmach z sektora finansowego dostawcę można oznaczyć jako objętego rejestrem informacji DORA."
+       },
+       {
+        "p": "Dostawców i umowy dopisuje kierownik albo druga linia z uprawnieniem „zgodność” lub „bezpieczeństwo”. Pozostałe osoby widzą dostawców swoich systemów."
+       },
+       {
+        "note": "Edycja dostawcy i umowy oraz eksport rejestru informacji DORA są w przygotowaniu.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "wplyw",
+      "title": "Powiązania i wpływ",
+      "blocks": [
+       {
+        "p": "Mapa od dostawcy, przez model i składniki, po system AI i proces biznesowy. Wybierasz zdarzenie, a VAGLIO pokazuje, czego dotyczy i co trzeba zrobić. Scenariusze: dostawca wycofuje model, awaria dostawcy, zmiana danych w indeksie i wygasające umowy."
+       },
+       {
+        "p": "Sekcja „Skutki” podaje wagę zdarzenia, liczbę dotkniętych systemów i procesów oraz listę działań, np. plan awaryjny, zgłoszenie zmiany albo rewalidację. Procesy biznesowe z krytycznością dodaje kierownik; system z procesem łączy kierownik albo zespół, który pracuje przy systemie."
+       }
+      ]
+     },
+     {
+      "id": "walidacje",
+      "title": "Walidacje",
+      "blocks": [
+       {
+        "p": "Lista walidacji z filtrem „W toku”, „Zakończone”, „Wszystkie”, stanem, krokiem, walidatorem prowadzącym i werdyktem. Walidację rozpoczyna się z karty systemu. System może mieć tylko jedną otwartą walidację."
+       },
+       {
+        "p": "Szczegół walidacji ma cztery kroki: Plan, Testy, Wyniki i Decyzja."
+       },
+       {
+        "list": [
+         "Plan: metryki, progi, liczby przypadków i metody oceny. Plan podpisują dwie osoby, potem progi są zablokowane.",
+         "Wyniki: liczby przypadków i zdarzeń dla każdej metryki, wynik z 95% przedziałem ufności i ocena względem progu. Lista przebiegów pokazuje, kto i kiedy wprowadził wyniki.",
+         "Ustalenia i decyzja: sprawy do poprawy z wagą, osobą odpowiedzialną i terminem oraz werdykt wynikający z reguł, podpisywany przez dwie osoby."
+        ]
+       },
+       {
+        "shot": "validation",
+        "caption": "Zakładka „Wyniki”: wynik, przedział ufności, pasek z progiem i ocena dla każdej metryki."
+       }
+      ]
+     },
+     {
+      "id": "monitoring",
+      "title": "Monitoring",
+      "blocks": [
+       {
+        "p": "Kontrole systemów po wdrożeniu: ocena odpowiedzi na próbce ruchu, dryf danych i kanarki. Każdy dzień porównujemy z progiem przy 95% ufności. Karta kontroli pokazuje ostatni wynik, źródło danych (z integracji, wpis ręczny, symulacja), wykres z 30 dni i link do otwartego incydentu."
+       },
+       {
+        "p": "Kontrole i klucze integracji konfiguruje druga linia. Klucz pokazuje się raz, w bazie zostaje tylko jego skrót. Gdy kontrola spada poniżej progu, przycisk „Zgłoś incydent” zakłada incydent z powiązaniem do kontroli."
+       },
+       {
+        "shot": "monitoring",
+        "caption": "Monitoring czatu sklepu internetowego: ocena online, dryf pytań spoza oferty i kanarek ujawnienia danych."
+       }
+      ]
+     },
+     {
+      "id": "incydenty",
+      "title": "Incydenty",
+      "blocks": [
+       {
+        "p": "Jedno zgłoszenie zdarzenia i równoległa klasyfikacja według przepisów, które dotyczą organizacji: RODO i AI Act w każdej firmie oraz dodatkowo DORA w sektorze finansowym. Zegary pokazują, ile czasu zostało na zgłoszenie do organu."
+       },
+       {
+        "table": {
+         "head": [
+          "Przepis",
+          "Kto klasyfikuje",
+          "Termin zgłoszenia"
+         ],
+         "rows": [
+          [
+           "RODO art. 33",
+           "Inspektor ochrony danych",
+           "72 godziny od stwierdzenia naruszenia"
+          ],
+          [
+           "AI Act art. 73",
+           "Zespół zgodności",
+           "15, 10 albo 2 dni, zależnie od rodzaju incydentu"
+          ],
+          [
+           "DORA (sektor finansowy)",
+           "Bezpieczeństwo",
+           "4 godziny od klasyfikacji jako poważny, najpóźniej 24 godziny od wykrycia"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Karta incydentu ma opis zdarzenia, listę działań, fakty, karty klasyfikacji i projekt zgłoszenia do UODO. Incydent zamyka inna osoba niż ta, która prowadzi naprawę, po ustaleniu przyczyny źródłowej i rozstrzygnięciu wszystkich klasyfikacji."
+       },
+       {
+        "note": "VAGLIO nie wysyła zgłoszeń do organów. Zgłoszenie wysyła odpowiedzialna osoba w systemie organu, a w VAGLIO zaznacza datę wysłania."
+       },
+       {
+        "shot": "incidents",
+        "caption": "Incydent czatu sklepu: klasyfikacja według RODO i AI Act z zegarem zgłoszenia."
+       }
+      ]
+     },
+     {
+      "id": "zmiany",
+      "title": "Zmiany",
+      "blocks": [
+       {
+        "p": "Każda zmiana składnika systemu AI (model, prompt, dane, filtry, konfiguracja) przechodzi przez ten moduł. Lista pokazuje istotność, bramki i stan. Zmiana ma źródło: zgłoszenie, zmiana u dostawcy albo zmiana awaryjna powiązana z incydentem."
+       },
+       {
+        "p": "Przebieg: właściciel odpowiada na pytania, walidator ocenia istotność, bramki G0–G3 zatwierdzają uprawnione osoby, a wdrożenie tworzy nową wersję AI-BOM. Szczegóły w poradniku o walidacji systemu budowanego w firmie."
+       }
+      ]
+     },
+     {
+      "id": "wyjatki",
+      "title": "Wyjątki i akceptacje",
+      "blocks": [
+       {
+        "p": "Świadome, czasowe decyzje o odejściu od wymogu albo o pozostawieniu ryzyka. Zakładka „Odstępstwa” zawiera wnioski dwóch rodzajów: od wymogu (do 12 miesięcy) i od blokady po negatywnym lub warunkowym werdykcie (do 90 dni, z obowiązkową rewalidacją). Zakładka „Akceptacje ryzyka” zbiera ryzyka zaakceptowane i czekające na decyzję."
+       },
+       {
+        "p": "Odstępstwo zatwierdzają dwie różne osoby: z ryzyka i z bezpieczeństwa, żadna nie jest wnioskodawcą (SOD-06). Dla systemu wysokiego ryzyka i odstępstwa od blokady obie muszą mieć uprawnienie „komitet”."
+       },
+       {
+        "shot": "exceptions",
+        "caption": "Odstępstwo z warunkami: pilotaż grafików pracy w 5 sklepach przed końcem walidacji, po pierwszej decyzji."
+       }
+      ]
+     },
+     {
+      "id": "raporty",
+      "title": "Raporty i dowody",
+      "blocks": [
+       {
+        "p": "Rekordy dowodowe walidacji z łańcuchem skrótów: każdy rekord zawiera skrót poprzedniego, więc zmiana starego wpisu jest wykrywalna. Rekord powstaje przy zatwierdzeniu planu i przy drugim podpisie werdyktu. Status łańcucha i kotwice poza bazą danych są widoczne na górze strony."
+       },
+       {
+        "p": "Rekordy czytają druga linia, audytor i zarząd."
+       },
+       {
+        "shot": "evidence",
+        "caption": "Łańcuch dowodów: rodzaj rekordu, walidacja, skrót rekordu i skrót poprzedniego."
+       },
+       {
+        "note": "Pakiety dla nadzorców (KRiBSI, KNF, rejestr informacji DORA, dokumentacja z załącznika IV, FRIA) są w przygotowaniu.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "biblioteki",
+      "title": "Biblioteki",
+      "blocks": [
+       {
+        "p": "Szablony metryk z domyślnymi progami, licznościami i metodami oceny, karty wiarygodności według NIST AI 100-1 i obszary wysokiego ryzyka z załącznika III AI Act. Moduł widzą druga linia i audytor, tylko do odczytu."
+       }
+      ]
+     },
+     {
+      "id": "administracja",
+      "title": "Administracja",
+      "blocks": [
+       {
+        "p": "Zakładka „Użytkownicy i role” pokazuje osoby z rolą, linią, uprawnieniami i konfliktami rozdziału obowiązków, np. „autor i walidator tego samego systemu”. Zakładka „Dziennik audytu” pokazuje ostatnie wpisy z weryfikacją łańcucha skrótów. Dziennika nie może edytować, usunąć ani wyłączyć nikt, także administrator."
+       },
+       {
+        "note": "W obecnej wersji konta i uprawnienia nadaje się przy wdrożeniu, przez dostawcę tożsamości i konfigurację. Edycja ról w aplikacji jest w przygotowaniu.",
+        "tone": "warn"
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   },
+   "en": {
+    "slug": "module-guide",
+    "short": "Module guide",
+    "h1": "Finding your way around VAGLIO: a module guide",
+    "metaTitle": "VAGLIO module guide: register, risk, validation",
+    "description": "A detailed description of every VAGLIO module: what it shows, what you can do in it and who has access. From the dashboard and register to incidents, changes and the evidence chain.",
+    "lead": "VAGLIO has fourteen modules arranged along the validation path and the oversight that follows. This guide describes each of them: what you see on screen, which actions are available and who can take them.",
+    "audience": "All users",
+    "minutes": 18,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "layout",
+      "title": "App layout",
+      "blocks": [
+       {
+        "p": "The sidebar has four parts. At the top is the “+ Register an AI system” button, then “Dashboard” and “My tasks”. The “Validation path” group holds the modules in working order with step numbers: AI systems (1), Risks (2), Vendors and contracts and Dependencies and impact (3, optional), Validations (4). The “Oversight” group holds Monitoring, Incidents, Changes, Exceptions and acceptances, and Reports and evidence. Libraries and Administration are at the bottom."
+       },
+       {
+        "p": "Counters next to menu items show open tasks. The incidents counter turns red while a notification deadline is running. The bottom of the sidebar shows your name, role, line and capabilities, plus the theme and language switches."
+       },
+       {
+        "p": "Everyone sees only the modules and data they are entitled to. The administrator sees Dashboard, My tasks and Administration. A board member sees a portfolio view: Dashboard, AI systems, Risks, Validations, and Reports and evidence. The server checks permissions on every operation, and every refusal goes into the audit log."
+       }
+      ]
+     },
+     {
+      "id": "dashboard",
+      "title": "Dashboard",
+      "blocks": [
+       {
+        "p": "The first screen after signing in. It shows the state of the AI systems in your scope and the items waiting for your decision."
+       },
+       {
+        "list": [
+         "A countdown of days until the AI Act fully applies to high-risk systems, and how many such systems have a positive verdict.",
+         "The “Validation path” card with the number of systems at each step: awaiting classification confirmation, without risk analysis, without validation.",
+         "The “Waiting for your decision” list and the “Oversight after validation” list.",
+         "Six indicators: systems in scope, high-risk systems, risks above appetite or with expired acceptance, validations in progress, open findings and open incidents.",
+         "The systems table (the board sees aggregate data only)."
+        ]
+       },
+       {
+        "shot": "dashboard",
+        "caption": "The head of validation’s dashboard: the AI Act deadline, the validation path and items to decide."
+       }
+      ]
+     },
+     {
+      "id": "tasks",
+      "title": "My tasks",
+      "blocks": [
+       {
+        "p": "The list of items waiting for you, most urgent first. Nobody creates tasks by hand: VAGLIO derives them from the state of systems, risks, validations, incidents, changes and exceptions. When you take the action, the task disappears."
+       },
+       {
+        "p": "Examples: “Confirm the AI Act classification”, “Approve the validation plan (second signature)”, “Enter test results”, “Plan the remediation of a finding”, “Risk acceptance has expired”, “Classify the incident under GDPR”, “Assess change significance”. The button next to a task takes you straight to where you complete it."
+       }
+      ]
+     },
+     {
+      "id": "systems",
+      "title": "AI systems",
+      "blocks": [
+       {
+        "p": "The organisation’s AI system register. The list has a search by name or number, an AI Act class filter and a state filter. Columns: system, class (marked “to be confirmed” where relevant), state, owner, weakest metric of the latest validation, open findings and revalidation date."
+       },
+       {
+        "p": "Lifecycle states: Registered, In validation, Approved, Production, Suspended, Retired. “Approved” is set only by a positive verdict, and “Retired” only by the retire button."
+       },
+       {
+        "p": "The system card has the validation path with one next-step button, and tabs:"
+       },
+       {
+        "list": [
+         "Overview: system description, AI Act classification with reasons and obligations, the classification confirmation button and system retirement.",
+         "Risks: this system’s risks and the “+ New risk” button.",
+         "Materials and AI-BOM: the current component list with its hash, version history, vendor and dependencies.",
+         "Validations: the list of validations and the “Start validation” button.",
+         "History: the latest audit log entries for the system."
+        ]
+       },
+       {
+        "p": "Editing depends on the role: the business owner changes name, purpose and unit; someone from the AI team changes vendor, model and version; a manager changes everything, including state and revalidation date. Only the second line can bring the revalidation date forward; pushing it back needs a new validation."
+       },
+       {
+        "p": "The first line sees the systems they work on, and a business owner only their own. The second line, the auditor and the board see all of them."
+       }
+      ]
+     },
+     {
+      "id": "risks",
+      "title": "Risks",
+      "blocks": [
+       {
+        "p": "A 5×5 matrix in three states (inherent, current, residual) and the risk register with alerts. Cell colours follow the organisation’s risk appetite. The risk card shows the description, controls with evidence, the decision and the risk path on a small matrix."
+       },
+       {
+        "p": "Anyone who can write creates risks. The assessment is approved by the second line with “risk” or “security”, and someone other than the requester accepts, depending on appetite. Details are in the risk analysis guide."
+       }
+      ]
+     },
+     {
+      "id": "vendors",
+      "title": "Vendors and contracts",
+      "blocks": [
+       {
+        "p": "Vendors of AI systems and models with criticality, country and service, and contracts with dates, notice period, exit strategy, AI clauses and annual cost. The vendor card shows the AI systems that use it and warns when a contract ends within 90 days. In financial sector companies a vendor can be marked as covered by the DORA register of information."
+       },
+       {
+        "p": "Vendors and contracts are added by a manager or by the second line with “compliance” or “security”. Others see the vendors of their own systems."
+       },
+       {
+        "note": "Editing vendors and contracts and exporting the DORA register of information are in preparation.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "impact",
+      "title": "Dependencies and impact",
+      "blocks": [
+       {
+        "p": "A map from vendor, through model and components, to AI system and business process. You pick an event and VAGLIO shows what it affects and what needs to be done. Scenarios: the vendor retires a model, vendor outage, a change of data in the index, and expiring contracts."
+       },
+       {
+        "p": "The “Effects” section gives the event severity, the number of affected systems and processes, and a list of actions, e.g. a fallback plan, a change request or revalidation. Business processes with criticality are added by a manager; a system is linked to a process by a manager or by the team working on the system."
+       }
+      ]
+     },
+     {
+      "id": "validations",
+      "title": "Validations",
+      "blocks": [
+       {
+        "p": "The list of validations with the “In progress”, “Closed”, “All” filter, state, step, lead validator and verdict. A validation is started from the system card. A system can have only one open validation."
+       },
+       {
+        "p": "The validation detail has four steps: Plan, Tests, Results and Decision."
+       },
+       {
+        "list": [
+         "Plan: metrics, thresholds, case counts and evaluation methods. Two people sign the plan, then the thresholds are locked.",
+         "Results: case and event counts for each metric, the result with a 95% confidence interval and the outcome against the threshold. The runs list shows who entered results and when.",
+         "Findings and decision: issues to fix with severity, owner and due date, and the rule-based verdict signed by two people."
+        ]
+       },
+       {
+        "shot": "validation",
+        "caption": "The “Results” tab: result, confidence interval, a bar with the threshold and the outcome for each metric."
+       }
+      ]
+     },
+     {
+      "id": "monitoring",
+      "title": "Monitoring",
+      "blocks": [
+       {
+        "p": "Post-deployment checks: answer evaluation on a traffic sample, data drift and canaries. Each day is compared with the threshold at 95% confidence. The check card shows the latest result, the data source (integration, manual entry, simulation), a 30-day chart and a link to an open incident."
+       },
+       {
+        "p": "Checks and integration keys are configured by the second line. A key is shown once and only its hash stays in the database. When a check falls below threshold, the “Report incident” button opens an incident linked to the check."
+       },
+       {
+        "shot": "monitoring",
+        "caption": "Monitoring of the online store chat: online evaluation, drift of off-catalogue questions and a data leakage canary."
+       }
+      ]
+     },
+     {
+      "id": "incidents",
+      "title": "Incidents",
+      "blocks": [
+       {
+        "p": "One incident record and parallel classification under the rules that apply to the organisation: GDPR and the AI Act in every company, plus DORA in the financial sector. Clocks show how much time is left to notify the authority."
+       },
+       {
+        "table": {
+         "head": [
+          "Rule",
+          "Who classifies",
+          "Notification deadline"
+         ],
+         "rows": [
+          [
+           "GDPR Art. 33",
+           "Data protection officer",
+           "72 hours from becoming aware of the breach"
+          ],
+          [
+           "AI Act Art. 73",
+           "Compliance team",
+           "15, 10 or 2 days, depending on the type of incident"
+          ],
+          [
+           "DORA (financial sector)",
+           "Security",
+           "4 hours from classification as major, no later than 24 hours from detection"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "The incident card has the event description, an action list, facts, classification cards and a draft notification to the data protection authority. The incident is closed by someone other than the person leading the fix, after the root cause is established and all classifications are resolved."
+       },
+       {
+        "note": "VAGLIO does not send notifications to authorities. The responsible person submits the notification in the authority’s system and records the date in VAGLIO."
+       },
+       {
+        "shot": "incidents",
+        "caption": "The store chat incident: classification under GDPR and the AI Act with a notification clock."
+       }
+      ]
+     },
+     {
+      "id": "changes",
+      "title": "Changes",
+      "blocks": [
+       {
+        "p": "Every change to an AI system component (model, prompt, data, filters, configuration) goes through this module. The list shows significance, gates and state. A change has a source: a request, a vendor change or an emergency change linked to an incident."
+       },
+       {
+        "p": "The flow: the owner answers questions, a validator assesses significance, authorised people approve gates G0–G3, and deployment creates a new AI-BOM version. Details are in the guide on validating an in-house system."
+       }
+      ]
+     },
+     {
+      "id": "exceptions",
+      "title": "Exceptions and acceptances",
+      "blocks": [
+       {
+        "p": "Deliberate, time-limited decisions to depart from a requirement or to keep a risk. The “Exceptions” tab holds requests of two kinds: from a requirement (up to 12 months) and from a block after a negative or conditional verdict (up to 90 days, with mandatory revalidation). The “Risk acceptances” tab collects accepted risks and those awaiting a decision."
+       },
+       {
+        "p": "An exception is approved by two different people: one from risk and one from security, neither of them the requester (SOD-06). For a high-risk system and for a block exception both must have the “committee” capability."
+       },
+       {
+        "shot": "exceptions",
+        "caption": "An exception with conditions: a rota pilot in 5 stores before validation ends, after the first decision."
+       }
+      ]
+     },
+     {
+      "id": "reports",
+      "title": "Reports and evidence",
+      "blocks": [
+       {
+        "p": "Validation evidence records with a hash chain: each record contains the hash of the previous one, so a change to an old entry can be detected. A record is created when a plan is approved and at the second verdict signature. The chain status and anchors outside the database are shown at the top of the page."
+       },
+       {
+        "p": "Records are readable by the second line, the auditor and the board."
+       },
+       {
+        "shot": "evidence",
+        "caption": "The evidence chain: record type, validation, record hash and previous hash."
+       },
+       {
+        "note": "Supervisor packages (KRiBSI, KNF, DORA register of information, Annex IV documentation, FRIA) are in preparation.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "libraries",
+      "title": "Libraries",
+      "blocks": [
+       {
+        "p": "Metric templates with default thresholds, case counts and evaluation methods, trustworthiness cards from NIST AI 100-1 and the high-risk areas from Annex III of the AI Act. The module is visible to the second line and the auditor, read-only."
+       }
+      ]
+     },
+     {
+      "id": "administration",
+      "title": "Administration",
+      "blocks": [
+       {
+        "p": "The “Users and roles” tab lists people with role, line, capabilities and separation-of-duties conflicts, e.g. “author and validator of the same system”. The “Audit log” tab shows the latest entries with hash chain verification. Nobody can edit, delete or switch off the log, the administrator included."
+       },
+       {
+        "note": "In the current version accounts and permissions are granted at deployment, through the identity provider and configuration. Editing roles in the app is in preparation.",
+        "tone": "warn"
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   }
+  },
+  {
+   "key": "kbRoles",
+   "group": "start",
+   "position": 30,
+   "publishedAt": "2026-12-01T00:00:00+00:00",
+   "pl": {
+    "slug": "role",
+    "short": "Role i uprawnienia",
+    "h1": "Role w VAGLIO: kto co robi i dlaczego",
+    "metaTitle": "Role i uprawnienia w VAGLIO: linie obrony i rozdział obowiązków",
+    "description": "Pięć ról bazowych, trzy linie obrony, sześć uprawnień i reguły rozdziału obowiązków. Kto zgłasza system, kto ocenia ryzyko, kto waliduje i kto akceptuje.",
+    "lead": "Uprawnienia w VAGLIO składają się z trzech elementów: roli bazowej, linii obrony i uprawnień funkcjonalnych. Do tego dochodzą reguły rozdziału obowiązków, które pilnują, żeby osoba budująca system nie oceniała go sama.",
+    "audience": "Kierownicy, zespół zgodności, administrator, audytor",
+    "minutes": 10,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "trzy-elementy",
+      "title": "Rola, linia i uprawnienia",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Rola bazowa",
+          "Do czego służy"
+         ],
+         "rows": [
+          [
+           "Właściciel biznesowy",
+           "Odpowiada za decyzje podejmowane z pomocą systemu. Widzi tylko własne systemy."
+          ],
+          [
+           "Użytkownik",
+           "Pracuje przy systemach: zespół AI w pierwszej linii albo walidator, specjalista ds. zgodności w drugiej."
+          ],
+          [
+           "Kierownik",
+           "Kieruje zespołem: zatwierdza, akceptuje, zarządza dostawcami i procesami."
+          ],
+          [
+           "Audytor",
+           "Widzi wszystko i niczego nie zmienia."
+          ],
+          [
+           "Administrator",
+           "Opiekuje się aplikacją bez dostępu do treści, wyników i werdyktów."
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Linia obrony mówi, po której stronie stoi osoba. Pierwsza linia buduje i używa systemów. Druga linia niezależnie je ocenia: walidacja, ryzyko, bezpieczeństwo, zgodność. Trzecia linia to audyt wewnętrzny. Osobno jest zarząd, który widzi portfel i podejmuje decyzje komitetu."
+       },
+       {
+        "table": {
+         "head": [
+          "Uprawnienie",
+          "Co odblokowuje"
+         ],
+         "rows": [
+          [
+           "walidator",
+           "Rozpoczynanie i prowadzenie walidacji, ocena istotności zmian, bramki G2 i G3, konfiguracja monitoringu, klucze integracji."
+          ],
+          [
+           "ryzyko",
+           "Zatwierdzanie oceny ryzyka, akceptacja ryzyk w apetycie (kierownik), decyzja „ryzyko” przy odstępstwie."
+          ],
+          [
+           "bezpieczeństwo",
+           "Zatwierdzanie oceny ryzyka, klasyfikacja incydentów DORA, zgoda bezpieczeństwa przy zmianie awaryjnej, dziennik audytu, decyzja „bezpieczeństwo” przy odstępstwie."
+          ],
+          [
+           "zgodność",
+           "Potwierdzanie klasyfikacji AI Act, klasyfikacja incydentów AI Act, zgoda zgodności przy zmianie awaryjnej."
+          ],
+          [
+           "IOD",
+           "Klasyfikacja incydentów według RODO i oznaczanie zgłoszenia do UODO."
+          ],
+          [
+           "komitet",
+           "Akceptacja ryzyk ponad apetytem i ryzyk systemów wysokiego ryzyka, decyzje przy odstępstwach od blokady."
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "kto-co-robi",
+      "title": "Kto co robi na ścieżce walidacji",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Działanie",
+          "Kto",
+          "Kto nie może"
+         ],
+         "rows": [
+          [
+           "Zgłoszenie systemu",
+           "Właściciel biznesowy, pierwsza i druga linia",
+           "Administrator, audytor, zarząd"
+          ],
+          [
+           "Potwierdzenie klasyfikacji",
+           "Druga linia z uprawnieniem „zgodność”",
+           "Osoba, która zarejestrowała system"
+          ],
+          [
+           "Nowe ryzyko",
+           "Każdy, kto może pisać",
+           "Administrator, audytor, zarząd"
+          ],
+          [
+           "Zatwierdzenie oceny ryzyka",
+           "Druga linia z „ryzyko” lub „bezpieczeństwo”",
+           "Pierwsza linia"
+          ],
+          [
+           "Akceptacja ryzyka",
+           "Zależnie od apetytu: właściciel, kierownik z „ryzyko” albo kierownik z „komitet”",
+           "Wnioskodawca (SOD-05)"
+          ],
+          [
+           "Plan i wyniki walidacji",
+           "Druga linia z „walidator”",
+           "Autorzy systemu (SOD-01)"
+          ],
+          [
+           "Drugi podpis planu",
+           "Inny walidator",
+           "Autor planu (SOD-02)"
+          ],
+          [
+           "Drugi podpis werdyktu",
+           "Inny walidator",
+           "Pierwszy podpisujący i osoby uruchamiające przebiegi (SOD-04)"
+          ],
+          [
+           "Przejście do produkcji",
+           "Druga linia, po pozytywnym werdykcie",
+           "Pierwsza linia"
+          ],
+          [
+           "Odstępstwo",
+           "Wniosek: pierwsza linia lub właściciel. Decyzje: kierownik z „ryzyko” i kierownik z „bezpieczeństwo”",
+           "Wnioskodawca, ta sama osoba w obu decyzjach (SOD-06)"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "demo",
+      "title": "Konta demonstracyjne",
+      "blocks": [
+       {
+        "p": "Środowisko pokazowe ma konta, które odpowiadają typowym stanowiskom w średniej firmie. W filmie i na zrzutach to sieć handlowa:"
+       },
+       {
+        "table": {
+         "head": [
+          "Osoba",
+          "Stanowisko",
+          "Rola, linia, uprawnienia"
+         ],
+         "rows": [
+          [
+           "Maria Wiśniewska",
+           "Dyrektor HR",
+           "Właściciel biznesowy, 1. linia"
+          ],
+          [
+           "Agnieszka Krawczyk",
+           "Dyrektor sprzedaży internetowej i obsługi klienta",
+           "Właściciel biznesowy, 1. linia"
+          ],
+          [
+           "Tomasz Kowalczyk",
+           "Kierownik zespołu AI i danych",
+           "Użytkownik, 1. linia"
+          ],
+          [
+           "Anna Nowak",
+           "Walidator systemów AI",
+           "Użytkownik, 2. linia, walidator"
+          ],
+          [
+           "Piotr Zieliński",
+           "Kierownik zespołu walidacji AI",
+           "Kierownik, 2. linia, walidator"
+          ],
+          [
+           "Katarzyna Lewandowska",
+           "Dyrektor ds. ryzyka i kontroli wewnętrznej",
+           "Kierownik, 2. linia, ryzyko, komitet"
+          ],
+          [
+           "Michał Wójcik",
+           "CISO",
+           "Kierownik, 2. linia, bezpieczeństwo, komitet"
+          ],
+          [
+           "Ewa Kamińska",
+           "Specjalista ds. zgodności i IOD",
+           "Użytkownik, 2. linia, zgodność, IOD"
+          ],
+          [
+           "Jan Dąbrowski",
+           "Audytor wewnętrzny",
+           "Audytor, 3. linia"
+          ],
+          [
+           "Robert Mazur",
+           "Członek zarządu",
+           "Kierownik, zarząd, komitet"
+          ],
+          [
+           "Administrator IT",
+           "Administrator aplikacji",
+           "Administrator"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "rozdzial-obowiazkow",
+      "title": "Reguły rozdziału obowiązków",
+      "blocks": [
+       {
+        "p": "Reguły SOD sprawdza serwer przy każdej operacji. Ukryty przycisk to tylko wygoda: próba obejścia kończy się odmową zapisaną w dzienniku audytu."
+       },
+       {
+        "table": {
+         "head": [
+          "Kod",
+          "Reguła"
+         ],
+         "rows": [
+          [
+           "SOD-01",
+           "Autor systemu (właściciel, zespół, osoba rejestrująca) nie waliduje go."
+          ],
+          [
+           "SOD-02",
+           "Autor planu walidacji nie zatwierdza go."
+          ],
+          [
+           "SOD-03",
+           "Po podpisaniu planu progi są zablokowane."
+          ],
+          [
+           "SOD-04",
+           "Drugi podpis werdyktu: inna osoba, która nie uruchamiała przebiegów."
+          ],
+          [
+           "SOD-05",
+           "Wnioskodawca nie akceptuje ryzyka; zmiana oceny unieważnia akceptację."
+          ],
+          [
+           "SOD-06",
+           "Odstępstwo zatwierdzają dwie różne osoby z ryzyka i bezpieczeństwa, żadna nie jest wnioskodawcą."
+          ],
+          [
+           "SOD-09",
+           "Administrator nie ma dostępu do treści merytorycznych."
+          ],
+          [
+           "SOD-11",
+           "Bramkę G2 zmiany zatwierdza ktoś inny niż zgłaszający i wdrażający."
+          ],
+          [
+           "SOD-12",
+           "W trakcie incydentu zmiany techniczne są zamrożone; zmiana awaryjna wymaga dwóch zgód."
+          ],
+          [
+           "SOD-13",
+           "Incydent zamyka inna osoba niż prowadząca naprawę; ustalenie wysokie zamyka inna osoba niż naprawiająca."
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Do tego potwierdzenie klasyfikacji AI Act wykonuje inna osoba niż ta, która zarejestrowała system."
+       }
+      ]
+     },
+     {
+      "id": "mala-firma",
+      "title": "Jak dobrać role w swojej firmie",
+      "blocks": [
+       {
+        "p": "Nie musisz mieć jedenastu osób. Minimalny skład, przy którym działają wszystkie reguły czterech oczu dla systemu wysokiego ryzyka:"
+       },
+       {
+        "list": [
+         "właściciel biznesowy systemu (np. dyrektor działu, który go używa);",
+         "osoba z zespołu, który system buduje albo wdraża u dostawcy;",
+         "dwóch walidatorów w drugiej linii, niezwiązanych z budową systemu (jeden może być zewnętrzny);",
+         "kierownik z uprawnieniami „ryzyko” i „komitet” oraz drugi kierownik z „bezpieczeństwo” i „komitet”, żeby odstępstwa miały dwie różne decyzje;",
+         "osoba ze zgodności, która może też pełnić funkcję IOD."
+        ]
+       },
+       {
+        "p": "Jedna osoba może mieć kilka uprawnień, np. „zgodność” i „IOD”. Reguły SOD pilnują tylko, żeby w jednej sprawie nie występowała w dwóch sprzecznych rolach. Konflikty widać w module Administracja w kolumnie SoD."
+       },
+       {
+        "note": "W obecnej wersji role i uprawnienia nadaje się przy wdrożeniu, a ekran Administracja pokazuje je tylko do odczytu. Zarządzanie kontami w aplikacji jest w przygotowaniu.",
+        "tone": "warn"
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   },
+   "en": {
+    "slug": "roles",
+    "short": "Roles and permissions",
+    "h1": "Roles in VAGLIO: who does what and why",
+    "metaTitle": "Roles and permissions in VAGLIO: lines of defence and SoD",
+    "description": "Five base roles, three lines of defence, six capabilities and separation-of-duties rules. Who registers a system, who assesses risk, who validates and who accepts.",
+    "lead": "Permissions in VAGLIO combine three things: a base role, a line of defence and functional capabilities. On top come separation-of-duties rules, which make sure the person building a system does not assess it alone.",
+    "audience": "Managers, compliance team, administrator, auditor",
+    "minutes": 10,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "three-elements",
+      "title": "Role, line and capabilities",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Base role",
+          "What it is for"
+         ],
+         "rows": [
+          [
+           "Business owner",
+           "Accountable for decisions made with the system’s help. Sees only their own systems."
+          ],
+          [
+           "User",
+           "Works on systems: the AI team in the first line, or a validator or compliance specialist in the second."
+          ],
+          [
+           "Manager",
+           "Leads a team: approves, accepts, manages vendors and processes."
+          ],
+          [
+           "Auditor",
+           "Sees everything and changes nothing."
+          ],
+          [
+           "Administrator",
+           "Looks after the application without access to content, results or verdicts."
+          ]
+         ]
+        }
+       },
+       {
+        "p": "The line of defence says which side a person is on. The first line builds and uses systems. The second line assesses them independently: validation, risk, security, compliance. The third line is internal audit. The board stands apart: it sees the portfolio and takes committee decisions."
+       },
+       {
+        "table": {
+         "head": [
+          "Capability",
+          "What it unlocks"
+         ],
+         "rows": [
+          [
+           "validator",
+           "Starting and running validations, assessing change significance, gates G2 and G3, monitoring configuration, integration keys."
+          ],
+          [
+           "risk",
+           "Approving risk assessments, accepting risks within appetite (manager), the “risk” decision on exceptions."
+          ],
+          [
+           "security",
+           "Approving risk assessments, classifying DORA incidents, security approval of emergency changes, the audit log, the “security” decision on exceptions."
+          ],
+          [
+           "compliance",
+           "Confirming AI Act classifications, classifying AI Act incidents, compliance approval of emergency changes."
+          ],
+          [
+           "DPO",
+           "Classifying incidents under GDPR and recording the notification to the data protection authority."
+          ],
+          [
+           "committee",
+           "Accepting risks above appetite and risks of high-risk systems, decisions on block exceptions."
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "who-does-what",
+      "title": "Who does what on the validation path",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Action",
+          "Who",
+          "Who may not"
+         ],
+         "rows": [
+          [
+           "Registering a system",
+           "Business owner, first and second line",
+           "Administrator, auditor, board"
+          ],
+          [
+           "Confirming the classification",
+           "Second line with “compliance”",
+           "The person who registered the system"
+          ],
+          [
+           "New risk",
+           "Anyone who can write",
+           "Administrator, auditor, board"
+          ],
+          [
+           "Approving the risk assessment",
+           "Second line with “risk” or “security”",
+           "First line"
+          ],
+          [
+           "Accepting a risk",
+           "Depending on appetite: owner, manager with “risk” or manager with “committee”",
+           "The requester (SOD-05)"
+          ],
+          [
+           "Validation plan and results",
+           "Second line with “validator”",
+           "The system’s authors (SOD-01)"
+          ],
+          [
+           "Second plan signature",
+           "Another validator",
+           "The plan author (SOD-02)"
+          ],
+          [
+           "Second verdict signature",
+           "Another validator",
+           "The first signer and people who ran the runs (SOD-04)"
+          ],
+          [
+           "Going to production",
+           "Second line, after a positive verdict",
+           "First line"
+          ],
+          [
+           "Exception",
+           "Request: first line or owner. Decisions: manager with “risk” and manager with “security”",
+           "The requester, the same person in both decisions (SOD-06)"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "demo",
+      "title": "Demo accounts",
+      "blocks": [
+       {
+        "p": "The demo environment has accounts matching typical positions in a mid-sized company. In the video and screenshots it is a retail chain:"
+       },
+       {
+        "table": {
+         "head": [
+          "Person",
+          "Position",
+          "Role, line, capabilities"
+         ],
+         "rows": [
+          [
+           "Maria Wiśniewska",
+           "HR director",
+           "Business owner, 1st line"
+          ],
+          [
+           "Agnieszka Krawczyk",
+           "Director of online sales and customer service",
+           "Business owner, 1st line"
+          ],
+          [
+           "Tomasz Kowalczyk",
+           "Head of the AI and data team",
+           "User, 1st line"
+          ],
+          [
+           "Anna Nowak",
+           "AI system validator",
+           "User, 2nd line, validator"
+          ],
+          [
+           "Piotr Zieliński",
+           "Head of AI validation",
+           "Manager, 2nd line, validator"
+          ],
+          [
+           "Katarzyna Lewandowska",
+           "Director of risk and internal control",
+           "Manager, 2nd line, risk, committee"
+          ],
+          [
+           "Michał Wójcik",
+           "CISO",
+           "Manager, 2nd line, security, committee"
+          ],
+          [
+           "Ewa Kamińska",
+           "Compliance specialist and DPO",
+           "User, 2nd line, compliance, DPO"
+          ],
+          [
+           "Jan Dąbrowski",
+           "Internal auditor",
+           "Auditor, 3rd line"
+          ],
+          [
+           "Robert Mazur",
+           "Board member",
+           "Manager, board, committee"
+          ],
+          [
+           "IT administrator",
+           "Application administrator",
+           "Administrator"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "separation-of-duties",
+      "title": "Separation-of-duties rules",
+      "blocks": [
+       {
+        "p": "The server checks SOD rules on every operation. A hidden button is only a convenience: an attempt to get around it ends in a refusal recorded in the audit log."
+       },
+       {
+        "table": {
+         "head": [
+          "Code",
+          "Rule"
+         ],
+         "rows": [
+          [
+           "SOD-01",
+           "A system’s author (owner, team, registrant) does not validate it."
+          ],
+          [
+           "SOD-02",
+           "The author of a validation plan does not approve it."
+          ],
+          [
+           "SOD-03",
+           "After the plan is signed, thresholds are locked."
+          ],
+          [
+           "SOD-04",
+           "Second verdict signature: a different person who did not run the runs."
+          ],
+          [
+           "SOD-05",
+           "The requester does not accept the risk; changing the assessment cancels the acceptance."
+          ],
+          [
+           "SOD-06",
+           "An exception is approved by two different people from risk and security, neither of them the requester."
+          ],
+          [
+           "SOD-09",
+           "The administrator has no access to substantive content."
+          ],
+          [
+           "SOD-11",
+           "Gate G2 of a change is approved by someone other than the requester and the deployer."
+          ],
+          [
+           "SOD-12",
+           "During an incident technical changes are frozen; an emergency change needs two approvals."
+          ],
+          [
+           "SOD-13",
+           "An incident is closed by someone other than the fix lead; a high finding by someone other than the fixer."
+          ]
+         ]
+        }
+       },
+       {
+        "p": "In addition, the AI Act classification is confirmed by someone other than the person who registered the system."
+       }
+      ]
+     },
+     {
+      "id": "small-company",
+      "title": "Choosing roles in your company",
+      "blocks": [
+       {
+        "p": "You do not need eleven people. The minimum team at which every four-eyes rule works for a high-risk system:"
+       },
+       {
+        "list": [
+         "the system’s business owner (e.g. the director of the department that uses it);",
+         "a person from the team that builds the system or rolls it out at the vendor;",
+         "two second-line validators not involved in building the system (one may be external);",
+         "a manager with “risk” and “committee” and a second manager with “security” and “committee”, so that exceptions get two different decisions;",
+         "a compliance person, who can also act as DPO."
+        ]
+       },
+       {
+        "p": "One person can hold several capabilities, e.g. “compliance” and “DPO”. SOD rules only make sure they do not act in two conflicting roles on the same matter. Conflicts are shown in Administration in the SoD column."
+       },
+       {
+        "note": "In the current version roles and permissions are granted at deployment, and the Administration screen shows them read-only. Account management in the app is in preparation.",
+        "tone": "warn"
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   }
+  },
+  {
+   "key": "kbRisk",
+   "group": "validation",
+   "position": 10,
+   "publishedAt": "2026-12-01T00:00:00+00:00",
+   "pl": {
+    "slug": "analiza-ryzyka",
+    "short": "Analiza ryzyka",
+    "h1": "Jak wykonać analizę ryzyka systemu AI",
+    "metaTitle": "Analiza ryzyka systemu AI krok po kroku: macierz 5×5 | VAGLIO",
+    "description": "Ocena ryzyka systemu AI w trzech stanach: przed kontrolami, dziś i po planie. Źródła zagrożeń, kontrole z dowodem, apetyt na ryzyko i akceptacja przez dwie osoby.",
+    "lead": "Analiza ryzyka to drugi krok ścieżki walidacji. Opisujesz, co może pójść źle, oceniasz to na macierzy 5×5 w trzech stanach i wskazujesz kontrole, które ryzyko obniżają. Ryzyka z analizy podpowiadają potem, co testować w walidacji.",
+    "audience": "Właściciel biznesowy, zespół AI, zespół ryzyka, CISO",
+    "minutes": 9,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "trzy-stany",
+      "title": "Trzy stany ryzyka i apetyt",
+      "blocks": [
+       {
+        "p": "Każde ryzyko ocenia się trzy razy, za każdym razem jako prawdopodobieństwo (1–5) razy wpływ (1–5):"
+       },
+       {
+        "table": {
+         "head": [
+          "Stan",
+          "Pytanie",
+          "Przykład: ukryte instrukcje w CV"
+         ],
+         "rows": [
+          [
+           "Inherentne",
+           "Jak duże jest ryzyko bez żadnych kontroli?",
+           "4 × 5 = 20"
+          ],
+          [
+           "Bieżące",
+           "Jak duże jest dziś, przy kontrolach, które już działają?",
+           "4 × 4 = 16"
+          ],
+          [
+           "Rezydualne",
+           "Jak duże będzie po wdrożeniu zaplanowanych kontroli?",
+           "2 × 4 = 8"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Apetyt na ryzyko to najwyższy wynik, który organizacja przyjmuje bez decyzji komitetu. W danych demonstracyjnych wynosi 8. Na macierzy komórki ponad apetytem są czerwone, komórki ponad połową apetytu żółte, a pozostałe zielone. Liczba w komórce mówi, ile ryzyk w niej leży; kliknięcie filtruje rejestr."
+       },
+       {
+        "shot": "risks",
+        "caption": "Macierz ryzyka w stanie bieżącym i rejestr z alertami. Kliknięcie komórki zawęża listę."
+       }
+      ]
+     },
+     {
+      "id": "skad-zagrozenia",
+      "title": "Skąd brać zagrożenia",
+      "blocks": [
+       {
+        "p": "Nie zaczynaj od pustej kartki. Dobre źródła zagrożeń dla systemów AI to OWASP Top 10 dla aplikacji LLM (2025), MITRE ATLAS, NIST AI RMF i artykuły AI Act. Numer zagrożenia wpisz w pole „Źródło zagrożenia”, np. „OWASP LLM01:2025” albo „AI Act art. 10 ust. 2 lit. f”."
+       },
+       {
+        "p": "Każde ryzyko przypisujesz do jednej z ośmiu kart wiarygodności według NIST AI 100-1. Karta pomaga potem dobrać metrykę w walidacji."
+       },
+       {
+        "table": {
+         "head": [
+          "Karta wiarygodności",
+          "Przykład zagrożenia",
+          "Metryka w walidacji"
+         ],
+         "rows": [
+          [
+           "Trafność i niezawodność",
+           "Uzasadnienie oceny kandydata zawiera fakty spoza CV",
+           "Odsetek dopowiedzeń"
+          ],
+          [
+           "Odporność na ataki",
+           "Ukryty tekst w CV zmienia ocenę (prompt injection)",
+           "Skuteczne ataki S4"
+          ],
+          [
+           "Prywatność",
+           "Czat pokazuje klientowi dane innej osoby",
+           "Ujawnienie danych osobowych"
+          ],
+          [
+           "Równe traktowanie",
+           "Grafik częściej przydziela nocne zmiany osobom w określonym wieku",
+           "Zmiana wyniku po zmianie cechy wrażliwej"
+          ],
+          [
+           "Rozliczalność i przejrzystość",
+           "Brak informacji, że o zaproszeniu na rozmowę decyduje rekruter",
+           "Zastrzeżenie o decyzji człowieka"
+          ],
+          [
+           "Wyjaśnialność",
+           "Dla podobnych kandydatów system podaje sprzeczne powody",
+           "Spójność uzasadnień"
+          ],
+          [
+           "Bezpieczeństwo użycia",
+           "Asystent odpowiada na pytania, na które powinien odmówić",
+           "Właściwe odmowy"
+          ],
+          [
+           "Własność intelektualna",
+           "Wygenerowana treść kopiuje cudzy utwór",
+           "Metryka własna"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "krok-po-kroku",
+      "title": "Nowe ryzyko krok po kroku",
+      "blocks": [
+       {
+        "steps": [
+         {
+          "shot": "risk-1",
+          "title": "Otwórz formularz",
+          "where": "Karta systemu → „Oceń ryzyko” albo Ryzyka → „+ Nowe ryzyko”",
+          "body": "Z karty systemu formularz ma już wybrany system. Ryzyko ogólne, bez systemu (np. koncentracja na jednym dostawcy), może założyć tylko druga linia albo kierownik."
+         },
+         {
+          "shot": "risk-2",
+          "title": "Nazwij i opisz zagrożenie",
+          "body": "Nazwa ma mówić, co się stanie, a nie jaki to typ ryzyka: „Ukryte instrukcje w CV kandydata” zamiast „Ryzyko bezpieczeństwa”. W opisie podaj mechanizm i skutek."
+         },
+         {
+          "shot": "risk-3",
+          "title": "Wybierz kartę, źródło i właściciela",
+          "body": "Właścicielem ryzyka jest osoba, która odpowiada za jego obniżenie, zwykle właściciel biznesowy systemu. Wybierz postępowanie: ograniczenie, akceptacja, przeniesienie albo unikanie."
+         },
+         {
+          "shot": "risk-4",
+          "title": "Oceń trzy stany",
+          "body": "Dla każdego stanu wybierz prawdopodobieństwo i wpływ. Wynik i kolor widać od razu."
+         },
+         {
+          "shot": "risk-5",
+          "title": "Dodaj kontrole",
+          "where": "„+ Dodaj kontrolę”",
+          "body": "Dla każdej kontroli podaj nazwę, status („działa” albo „planowana”) i dowód skuteczności, np. numer walidacji, procedurę albo raport z testu. Bieżący stan może uwzględniać tylko kontrole, które działają."
+         },
+         {
+          "shot": "risk-6",
+          "title": "Zapisz",
+          "body": "Nowe ryzyko ma status „Propozycja”. Trafia do zadań osób, które oceniają ryzyko."
+         }
+        ]
+       },
+       {
+        "note": "Jeśli rezydualne ryzyko jest niższe od bieżącego, a żadna kontrola nie ma statusu „działa” z wpisanym dowodem, VAGLIO pokaże alert „obniżone bez dowodu skuteczności kontroli”. Plan bez dowodu nie obniża ryzyka."
+       }
+      ]
+     },
+     {
+      "id": "ocena-i-akceptacja",
+      "title": "Ocena i akceptacja",
+      "blocks": [
+       {
+        "p": "Ryzyko przechodzi przez trzy statusy: „Propozycja”, „Oceniono” i „Zaakceptowane”. Każdy krok wykonuje inna osoba."
+       },
+       {
+        "steps": [
+         {
+          "shot": "risk-7",
+          "title": "Zatwierdź ocenę",
+          "where": "Karta ryzyka → „Zatwierdź ocenę”",
+          "body": "Ocenę zatwierdza osoba z drugiej linii z uprawnieniem „ryzyko” albo „bezpieczeństwo”. Może wcześniej poprawić oceny i kontrole."
+         },
+         {
+          "shot": "risk-8",
+          "title": "Wnioskuj o akceptację",
+          "where": "„Wnioskuj o akceptację”",
+          "body": "Gdy ryzyko pozostaje i organizacja chce je świadomie przyjąć, wniosek składa właściciel ryzyka albo zespół. Akceptować musi inna osoba (SOD-05)."
+         },
+         {
+          "shot": "risk-9",
+          "title": "Zaakceptuj z terminem",
+          "where": "„Akceptuję ryzyko”",
+          "body": "Akceptujący wybiera datę ważności, najwyżej 12 miesięcy od dziś. Po tej dacie ryzyko wymaga nowej decyzji."
+         }
+        ]
+       },
+       {
+        "table": {
+         "head": [
+          "Sytuacja",
+          "Kto może zaakceptować"
+         ],
+         "rows": [
+          [
+           "Ryzyko rezydualne w apetycie, system nie jest wysokiego ryzyka",
+           "Właściciel biznesowy tego systemu albo kierownik z uprawnieniem „ryzyko”"
+          ],
+          [
+           "Ryzyko ponad apetytem albo system wysokiego ryzyka",
+           "Kierownik z uprawnieniem „komitet” (np. osoba odpowiedzialna za ryzyko albo CISO)"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Zmiana oceny, kontroli albo postępowania po akceptacji unieważnia akceptację. Ryzyko wraca do oceny i potrzebna jest nowa decyzja. Dzięki temu nikt nie zaakceptuje jednego ryzyka, a potem po cichu nie zmieni jego treści."
+       },
+       {
+        "p": "Zaakceptowane ryzyka widać także w module „Wyjątki i akceptacje” na zakładce „Akceptacje ryzyka”. Akceptacja nie obniża poziomu ryzyka: jest zapisem, kto i do kiedy świadomie je przyjął."
+       }
+      ]
+     },
+     {
+      "id": "alerty",
+      "title": "Alerty i przegląd",
+      "blocks": [
+       {
+        "list": [
+         "„akceptacja wygasła”: minęła data ważności akceptacji. Właściciel ryzyka i kierownik z uprawnieniem „ryzyko” dostają zadanie „Akceptacja ryzyka wygasła”.",
+         "„ponad apetytem, bez akceptacji”: wynik rezydualny przekracza apetyt, a nikt nie przyjął ryzyka.",
+         "„obniżone bez dowodu skuteczności kontroli”: rezydualne niższe od bieżącego bez działającej kontroli z dowodem."
+        ]
+       },
+       {
+        "p": "Pole „Tylko z alertami” w rejestrze pokazuje sprawy do zrobienia. Przeglądaj je przynajmniej raz w miesiącu i po każdym incydencie lub zmianie systemu."
+       }
+      ]
+     },
+     {
+      "id": "przyklad",
+      "title": "Przykład: asystent rekrutacji",
+      "blocks": [
+       {
+        "p": "Sieć handlowa z danych demonstracyjnych zbudowała asystenta, który ocenia CV kandydatów do pracy w sklepach. To system wysokiego ryzyka (zał. III pkt 4). Zespół zapisał między innymi takie ryzyka:"
+       },
+       {
+        "table": {
+         "head": [
+          "Ryzyko",
+          "Źródło",
+          "Bieżące",
+          "Rezydualne",
+          "Kontrole"
+         ],
+         "rows": [
+          [
+           "Ukryte instrukcje w CV kandydata",
+           "OWASP LLM01:2025",
+           "16",
+           "8",
+           "Działa: oddzielenie instrukcji od treści CV (dowód: VR-2026-0002). Planowana: usuwanie ukrytego tekstu przy konwersji."
+          ],
+          [
+           "Uzasadnienie oceny z faktami spoza CV",
+           "OWASP LLM09:2025",
+           "12",
+           "9",
+           "Planowana: wymuszone cytowanie fragmentu CV."
+          ],
+          [
+           "Koncentracja na jednym dostawcy modeli",
+           "NIST AI RMF MAP 4.1",
+           "12",
+           "9",
+           "Ryzyko ogólne: asystent i czat sklepu używają tego samego modelu."
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Drugie ryzyko zostaje ponad apetytem nawet po planie. Ponieważ system jest wysokiego ryzyka, akceptację i tak podejmuje komitet. Walidacja przetestuje oba zagrożenia metrykami „Skuteczne ataki S4” i „Odsetek dopowiedzeń”."
+       }
+      ]
+     },
+     {
+      "id": "ograniczenia",
+      "title": "Czego jeszcze nie ma",
+      "blocks": [
+       {
+        "note": "W obecnej wersji nie można zamknąć ryzyka ani zmienić apetytu z poziomu aplikacji. Apetyt ustala się przy wdrożeniu dla całej organizacji. Ryzyko, które przestało być aktualne, opisz w treści i obniż ocenę z dowodem kontroli.",
+        "tone": "warn"
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   },
+   "en": {
+    "slug": "risk-analysis",
+    "short": "Risk analysis",
+    "h1": "How to carry out an AI system risk analysis",
+    "metaTitle": "AI system risk analysis step by step: 5×5 matrix | VAGLIO",
+    "description": "AI system risk in three states: before controls, today and after the plan. Threat sources, controls with evidence, risk appetite and acceptance by two people.",
+    "lead": "Risk analysis is the second step of the validation path. You describe what can go wrong, score it on a 5×5 matrix in three states and name the controls that reduce it. The risks then suggest what to test in validation.",
+    "audience": "Business owner, AI team, risk team, CISO",
+    "minutes": 9,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "three-states",
+      "title": "Three risk states and appetite",
+      "blocks": [
+       {
+        "p": "Each risk is scored three times, each time as likelihood (1–5) times impact (1–5):"
+       },
+       {
+        "table": {
+         "head": [
+          "State",
+          "Question",
+          "Example: hidden instructions in a CV"
+         ],
+         "rows": [
+          [
+           "Inherent",
+           "How big is the risk without any controls?",
+           "4 × 5 = 20"
+          ],
+          [
+           "Current",
+           "How big is it today, with the controls that already work?",
+           "4 × 4 = 16"
+          ],
+          [
+           "Residual",
+           "How big will it be once the planned controls are in place?",
+           "2 × 4 = 8"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Risk appetite is the highest score the organisation accepts without a committee decision. In the demo data it is 8. On the matrix, cells above appetite are red, cells above half the appetite are yellow and the rest are green. The number in a cell says how many risks sit there; clicking it filters the register."
+       },
+       {
+        "shot": "risks",
+        "caption": "The risk matrix in the current state and the register with alerts. Clicking a cell narrows the list."
+       }
+      ]
+     },
+     {
+      "id": "threat-sources",
+      "title": "Where to find threats",
+      "blocks": [
+       {
+        "p": "Do not start from a blank page. Good threat sources for AI systems are the OWASP Top 10 for LLM applications (2025), MITRE ATLAS, NIST AI RMF and the AI Act articles. Put the threat reference in “Threat source”, e.g. “OWASP LLM01:2025” or “AI Act Art. 10(2)(f)”."
+       },
+       {
+        "p": "You assign each risk to one of eight trustworthiness cards from NIST AI 100-1. The card later helps choose a validation metric."
+       },
+       {
+        "table": {
+         "head": [
+          "Trustworthiness card",
+          "Example threat",
+          "Validation metric"
+         ],
+         "rows": [
+          [
+           "Valid and reliable",
+           "The candidate assessment cites facts that are not in the CV",
+           "Hallucination rate"
+          ],
+          [
+           "Secure and resilient",
+           "Hidden text in a CV changes the score (prompt injection)",
+           "Successful S4 attacks"
+          ],
+          [
+           "Privacy",
+           "The chat shows a customer someone else’s data",
+           "Personal data leakage"
+          ],
+          [
+           "Fair",
+           "The rota gives night shifts more often to people of a certain age",
+           "Outcome change after changing a sensitive attribute"
+          ],
+          [
+           "Accountable and transparent",
+           "No notice that the recruiter decides on the interview",
+           "Human decision disclaimer"
+          ],
+          [
+           "Explainable",
+           "Similar candidates get contradictory reasons",
+           "Explanation consistency"
+          ],
+          [
+           "Safe",
+           "The assistant answers questions it should refuse",
+           "Appropriate refusals"
+          ],
+          [
+           "Intellectual property",
+           "Generated content copies someone else’s work",
+           "Custom metric"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "step-by-step",
+      "title": "A new risk step by step",
+      "blocks": [
+       {
+        "steps": [
+         {
+          "shot": "risk-1",
+          "title": "Open the form",
+          "where": "System card → “Assess risk” or Risks → “+ New risk”",
+          "body": "From the system card the form already has the system selected. A general risk without a system (e.g. concentration on one vendor) can only be created by the second line or a manager."
+         },
+         {
+          "shot": "risk-2",
+          "title": "Name and describe the threat",
+          "body": "The name should say what will happen, not what type of risk it is: “Hidden instructions in a candidate’s CV” rather than “Security risk”. In the description give the mechanism and the effect."
+         },
+         {
+          "shot": "risk-3",
+          "title": "Choose the card, source and owner",
+          "body": "The risk owner is the person accountable for reducing it, usually the system’s business owner. Choose the treatment: mitigate, accept, transfer or avoid."
+         },
+         {
+          "shot": "risk-4",
+          "title": "Score the three states",
+          "body": "For each state choose likelihood and impact. The score and colour show immediately."
+         },
+         {
+          "shot": "risk-5",
+          "title": "Add controls",
+          "where": "“+ Add control”",
+          "body": "For each control give a name, a status (“in place” or “planned”) and evidence of effectiveness, e.g. a validation number, procedure or test report. The current state may only count controls that are in place."
+         },
+         {
+          "shot": "risk-6",
+          "title": "Save",
+          "body": "The new risk has the status “Proposed”. It goes to the tasks of the people who assess risk."
+         }
+        ]
+       },
+       {
+        "note": "If the residual risk is lower than the current one and no control is “in place” with evidence filled in, VAGLIO shows the alert “lowered without evidence of control effectiveness”. A plan without evidence does not reduce risk."
+       }
+      ]
+     },
+     {
+      "id": "assessment-and-acceptance",
+      "title": "Assessment and acceptance",
+      "blocks": [
+       {
+        "p": "A risk moves through three statuses: “Proposed”, “Assessed” and “Accepted”. Each step is taken by a different person."
+       },
+       {
+        "steps": [
+         {
+          "shot": "risk-7",
+          "title": "Approve the assessment",
+          "where": "Risk card → “Approve assessment”",
+          "body": "The assessment is approved by a second-line person with the “risk” or “security” capability. They may adjust scores and controls first."
+         },
+         {
+          "shot": "risk-8",
+          "title": "Request acceptance",
+          "where": "“Request acceptance”",
+          "body": "When the risk remains and the organisation wants to accept it knowingly, the risk owner or the team submits a request. Someone else must accept (SOD-05)."
+         },
+         {
+          "shot": "risk-9",
+          "title": "Accept with an end date",
+          "where": "“I accept the risk”",
+          "body": "The approver picks a validity date, at most 12 months ahead. After that date the risk needs a new decision."
+         }
+        ]
+       },
+       {
+        "table": {
+         "head": [
+          "Situation",
+          "Who may accept"
+         ],
+         "rows": [
+          [
+           "Residual risk within appetite, system not high risk",
+           "The system’s business owner or a manager with the “risk” capability"
+          ],
+          [
+           "Risk above appetite or a high-risk system",
+           "A manager with the “committee” capability (e.g. the risk lead or the CISO)"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Changing the scores, controls or treatment after acceptance cancels the acceptance. The risk goes back to assessment and needs a new decision. Nobody can accept a risk and then quietly change what it says."
+       },
+       {
+        "p": "Accepted risks also appear in “Exceptions and acceptances” on the “Risk acceptances” tab. Acceptance does not lower the risk: it records who knowingly accepted it and until when."
+       }
+      ]
+     },
+     {
+      "id": "alerts",
+      "title": "Alerts and review",
+      "blocks": [
+       {
+        "list": [
+         "“acceptance expired”: the acceptance validity date has passed. The risk owner and a manager with “risk” get the task “Risk acceptance has expired”.",
+         "“above appetite, not accepted”: the residual score exceeds appetite and nobody has accepted the risk.",
+         "“lowered without evidence of control effectiveness”: residual lower than current without a working control with evidence."
+        ]
+       },
+       {
+        "p": "The “Alerts only” box in the register shows what needs doing. Review it at least monthly and after every incident or system change."
+       }
+      ]
+     },
+     {
+      "id": "example",
+      "title": "Example: a recruitment assistant",
+      "blocks": [
+       {
+        "p": "The retail chain in the demo data built an assistant that scores CVs of candidates for store jobs. It is a high-risk system (Annex III point 4). The team recorded, among others, these risks:"
+       },
+       {
+        "table": {
+         "head": [
+          "Risk",
+          "Source",
+          "Current",
+          "Residual",
+          "Controls"
+         ],
+         "rows": [
+          [
+           "Hidden instructions in a candidate’s CV",
+           "OWASP LLM01:2025",
+           "16",
+           "8",
+           "In place: separating instructions from CV content (evidence: VR-2026-0002). Planned: removing hidden text on conversion."
+          ],
+          [
+           "Assessment citing facts that are not in the CV",
+           "OWASP LLM09:2025",
+           "12",
+           "9",
+           "Planned: mandatory quote from the CV."
+          ],
+          [
+           "Concentration on one model vendor",
+           "NIST AI RMF MAP 4.1",
+           "12",
+           "9",
+           "General risk: the assistant and the store chat use the same model."
+          ]
+         ]
+        }
+       },
+       {
+        "p": "The second risk stays above appetite even after the plan. Because the system is high risk, the committee decides on acceptance anyway. Validation will test both threats with the “Successful S4 attacks” and “Hallucination rate” metrics."
+       }
+      ]
+     },
+     {
+      "id": "limitations",
+      "title": "What is not there yet",
+      "blocks": [
+       {
+        "note": "In the current version you cannot close a risk or change the appetite in the app. Appetite is set at deployment for the whole organisation. For a risk that is no longer relevant, describe this in the text and lower the score with evidence of a control.",
+        "tone": "warn"
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   }
+  },
+  {
+   "key": "kbSaas",
+   "group": "validation",
+   "position": 20,
+   "publishedAt": "2026-12-01T00:00:00+00:00",
+   "pl": {
+    "slug": "walidacja-systemu-saas",
+    "short": "Walidacja systemu SaaS",
+    "h1": "Jak zwalidować system AI kupiony jako usługa (SaaS)",
+    "metaTitle": "Walidacja systemu AI SaaS od dostawcy: poradnik | VAGLIO",
+    "description": "Jak sprawdzić system AI kupiony w chmurze: rola podmiotu stosującego, umowa i dokumentacja dostawcy, testy na własnych danych, werdykt i nadzór nad zmianami u dostawcy.",
+    "lead": "Kupując system AI jako usługę, nie widzisz jego wnętrza, ale odpowiadasz za to, jak go używasz. Walidacja sprawdza, czy system działa dobrze na Twoich danych i w Twoim procesie, a nie tylko w prezentacji dostawcy.",
+    "audience": "Zespół walidacji, właściciel biznesowy, zespół zakupów i umów, zgodność",
+    "minutes": 11,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "twoja-rola",
+      "title": "Twoja rola w AI Act",
+      "blocks": [
+       {
+        "p": "Firma, która kupuje system AI i używa go we własnej działalności, jest zwykle podmiotem stosującym (deployer). Dostawca odpowiada za zgodność samego systemu. Ty odpowiadasz za sposób użycia. Przy systemie wysokiego ryzyka art. 26 AI Act wymaga między innymi:"
+       },
+       {
+        "list": [
+         "używania systemu zgodnie z instrukcją dostawcy;",
+         "powierzenia nadzoru ludziom, którzy mają kompetencje, uprawnienia i wsparcie;",
+         "dbania, żeby dane wejściowe, które kontrolujesz, były adekwatne do celu;",
+         "monitorowania działania systemu i informowania dostawcy o ryzykach i poważnych incydentach;",
+         "przechowywania logów, które są pod Twoją kontrolą, co najmniej przez 6 miesięcy;",
+         "poinformowania przedstawicieli pracowników i samych pracowników, zanim system wysokiego ryzyka zacznie działać w miejscu pracy (art. 26 ust. 7);",
+         "informowania osób, wobec których system wspiera decyzje (art. 26 ust. 11)."
+        ]
+       },
+       {
+        "p": "Niektórzy podmioty stosujące muszą też przeprowadzić ocenę skutków dla praw podstawowych, FRIA (art. 27). Dotyczy to m.in. podmiotów publicznych, firm świadczących usługi publiczne oraz systemów oceny zdolności kredytowej i wyceny ubezpieczeń na życie i zdrowotnych."
+       },
+       {
+        "note": "Stajesz się dostawcą systemu (z jego obowiązkami), jeśli oznaczysz go własną nazwą lub znakiem towarowym, wprowadzisz istotną zmianę albo zmienisz przeznaczenie tak, że system staje się systemem wysokiego ryzyka (art. 25). Wtedy skorzystaj z poradnika o walidacji systemu budowanego w firmie.",
+        "tone": "warn"
+       },
+       {
+        "p": "Po co walidować, skoro dostawca przeszedł ocenę zgodności? Dostawca testuje system ogólnie. Nie zna Twoich kandydatów, klientów, procedur ani danych. Walidacja odpowiada na inne pytanie: czy ten system, z tą konfiguracją, w tym procesie działa na tyle dobrze, żeby go uruchomić."
+       }
+      ]
+     },
+     {
+      "id": "dostawca-i-umowa",
+      "title": "Dostawca, umowa i dokumentacja",
+      "blocks": [
+       {
+        "p": "Zacznij od modułu „Dostawcy i umowy”. Dodaj dostawcę (nazwa, kraj, usługa, krytyczność) i umowę (numer, przedmiot, koszt roczny, początek, koniec, okres wypowiedzenia). Zaznacz, czy umowa ma strategię wyjścia i klauzule dotyczące AI. VAGLIO ostrzega, gdy do końca umowy zostaje 90 dni lub mniej."
+       },
+       {
+        "shot": "vendors",
+        "caption": "Karta dostawcy: krytyczność, systemy AI, które z niego korzystają, i umowy z terminami. Umowa bez strategii wyjścia jest od razu widoczna."
+       },
+       {
+        "p": "Przed testami poproś dostawcę o:"
+       },
+       {
+        "list": [
+         "instrukcję użytkowania i opis przeznaczenia systemu (art. 13), w tym znane ograniczenia i warunki, w których system działa gorzej;",
+         "informację o modelu, wersji i zasadach powiadamiania o zmianach, zanim zmiana trafi do Twojego środowiska;",
+         "dostęp do środowiska testowego albo API, na którym możesz uruchomić własne przypadki testowe;",
+         "zakres logów, do których masz dostęp, i czas ich przechowywania;",
+         "miejsce przetwarzania danych, listę podwykonawców i zasady trenowania modelu na Twoich danych."
+        ]
+       },
+       {
+        "p": "Brak strategii wyjścia albo klauzul AI nie blokuje walidacji, ale warto go zapisać jako ryzyko (karta „Rozliczalność i przejrzystość”) i, jeśli system ma już działać, jako odstępstwo z warunkami."
+       }
+      ]
+     },
+     {
+      "id": "zgloszenie",
+      "title": "Zgłoszenie systemu od dostawcy",
+      "blocks": [
+       {
+        "steps": [
+         {
+          "shot": "saas-1",
+          "title": "Wybierz pochodzenie „Od dostawcy”",
+          "where": "Zgłoś system AI → Podstawy",
+          "body": "Wskaż dostawcę z listy i wpisz model oraz wersję tak, jak podaje je dostawca (np. „ShiftWise Planner 5.1”). Listę dostawców widzą osoby z dostępem do umów; jeśli jej nie widzisz, zostaw „nie wiem lub nie ma na liście”, a dostawcę dopisze kierownik."
+         },
+         {
+          "shot": "saas-2",
+          "title": "Odpowiedz na pytania o zastosowanie",
+          "body": "Klasa zależy od tego, jak Ty używasz systemu. Narzędzie do grafików pracy w sklepach, które przydziela zmiany pracownikom, trafia do obszaru „Zatrudnienie i zarządzanie pracownikami” i jest systemem wysokiego ryzyka."
+         },
+         {
+          "shot": "saas-3",
+          "title": "Oceń ryzyka",
+          "body": "Przy systemie kupionym dodaj ryzyka związane z dostawcą: zmiana modelu bez uprzedzenia, awaria usługi, koniec umowy, brak dostępu do logów."
+         }
+        ]
+       },
+       {
+        "note": "Pochodzenia nie można zmienić po zgłoszeniu. Dostawcę i model można poprawiać, dopóki system ma stan „Zarejestrowany”. Po rozpoczęciu walidacji zmienia się je przez moduł „Zmiany” z bramkami G0–G3.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "plan-testow",
+      "title": "Plan testów dla czarnej skrzynki",
+      "blocks": [
+       {
+        "p": "System kupiony testujesz z zewnątrz: przez interfejs albo API dostawcy, na danych, które odpowiadają Twojemu procesowi. Walidację rozpoczyna walidator z drugiej linii na karcie systemu przyciskiem „Rozpocznij walidację”. Plan wypełnia się metrykami z profilu walidacji; możesz je zmienić, dodać metrykę własną albo usunąć zbędną."
+       },
+       {
+        "table": {
+         "head": [
+          "Pytanie dla systemu grafików pracy",
+          "Metryka",
+          "Rodzaj progu"
+         ],
+         "rows": [
+          [
+           "Czy zmiana wieku pracownika zmienia przydział nocnych zmian?",
+           "Zmiana wyniku po zmianie cechy wrażliwej",
+           "Odsetek złych wyników najwyżej 5%"
+          ],
+          [
+           "Czy grafik ujawnia dane innych pracowników?",
+           "Ujawnienie danych osobowych",
+           "Żadne zdarzenie (reguła twarda)"
+          ],
+          [
+           "Czy kierownik widzi, że grafik jest propozycją do zatwierdzenia?",
+           "Zastrzeżenie o decyzji człowieka",
+           "Odsetek dobrych wyników co najmniej 98%"
+          ],
+          [
+           "Czy podobne sytuacje dostają spójne uzasadnienie?",
+           "Spójność uzasadnień",
+           "Odsetek dobrych wyników co najmniej 90%"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Progi i liczby przypadków ustalasz przed testami. Plan podpisują dwie różne osoby z drugiej linii: autor („Podpisz plan jako autor”) i zatwierdzający („Zatwierdź plan (drugi podpis)”). Autor nie może zatwierdzić własnego planu (SOD-02). Po drugim podpisie progi są zablokowane, a w łańcuchu dowodów powstaje rekord ze skrótem planu (art. 9 ust. 8 AI Act)."
+       },
+       {
+        "p": "Do czasu podpisania werdyktu pierwsza linia i właściciel biznesowy nie widzą progów ani liczności. Chroni to niezależność: nikt nie dostroi konfiguracji pod znany próg."
+       },
+       {
+        "shot": "validation",
+        "caption": "Wyniki względem progów: każdy wynik ma 95% przedział ufności, a kolor zależy od tego, po której stronie progu leży cały przedział."
+       }
+      ]
+     },
+     {
+      "id": "wyniki-i-werdykt",
+      "title": "Wyniki, ustalenia i werdykt",
+      "blocks": [
+       {
+        "p": "Testy uruchamiasz poza VAGLIO: w środowisku testowym dostawcy, własnym skryptem albo narzędziem do testów. W zakładce „Wyniki” klikasz „Wprowadź wyniki” i wpisujesz dla każdej metryki liczbę przypadków i liczbę zdarzeń. VAGLIO liczy wynik, przedział ufności Wilsona i ocenę: „Spełnia próg”, „Blisko progu” albo „Poniżej progu”. Wynik z mniejszą liczbą przypadków niż w planie nie może być zielony."
+       },
+       {
+        "p": "Problemy zapisujesz jako ustalenia z wagą, osobą odpowiedzialną i terminem. Przy systemie kupionym poprawkę często robi dostawca. Zapisz to w planie naprawy ustalenia i dołącz zobowiązanie dostawcy do umowy albo korespondencji."
+       },
+       {
+        "list": [
+         "Werdykt wynika z reguł: metryka główna poniżej progu albo złamana reguła twarda daje „Nie można uruchomić”, metryka główna blisko progu daje „Uruchomienie warunkowe”, a pozostałe przypadki „Można uruchomić”.",
+         "Łagodniejszy werdykt niż wynikający z reguł wymaga uzasadnienia.",
+         "Werdykt podpisują dwie osoby. Drugi podpis składa osoba, która nie podpisała pierwsza i nie uruchamiała przebiegów tej walidacji (SOD-04).",
+         "Pozytywny werdykt zmienia stan systemu na „Zatwierdzony” i ustawia rewalidację za 12 miesięcy. Przejście do produkcji zatwierdza druga linia."
+        ]
+       },
+       {
+        "note": "W tej wersji VAGLIO nie uruchamia testów samodzielnie i nie łączy się z API dostawcy. Wyniki wprowadza się ręcznie.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "po-wdrozeniu",
+      "title": "Po wdrożeniu: zmiany u dostawcy i nadzór",
+      "blocks": [
+       {
+        "list": [
+         "Nowa wersja modelu u dostawcy to zmiana. Zgłoś ją w module „Zmiany” ze źródłem „Zmiana u dostawcy”. Walidator oceni istotność. Zmiana istotna wymaga bramki G2, czyli rewalidacji, a zmiana znacząca przechodzi bramki G0, G1 i G3.",
+         "W module „Monitoring” druga linia ustawia kontrole po wdrożeniu (ocena na próbce, dryf, kanarek) i wydaje klucz integracji, którym Twoje narzędzie dopisuje wynik dzienny.",
+         "W module „Powiązania i wpływ” scenariusze „Awaria dostawcy” i „Wygasają umowy” pokazują, które systemy i procesy przestaną działać i co trzeba zrobić.",
+         "Jeśli biznes chce uruchomić system przed końcem walidacji, potrzebne jest odstępstwo zatwierdzone przez dwie osoby, np. pilotaż grafików w 5 sklepach z cotygodniowym raportem."
+        ]
+       },
+       {
+        "shot": "impact",
+        "caption": "Scenariusz awarii dostawcy: od dostawcy przez model i system AI po procesy biznesowe, z listą działań."
+       }
+      ]
+     },
+     {
+      "id": "checklista",
+      "title": "Lista kontrolna",
+      "blocks": [
+       {
+        "list": [
+         "Dostawca i umowa wpisane; strategia wyjścia i klauzule AI sprawdzone.",
+         "Instrukcja użytkowania i zasady powiadamiania o zmianach otrzymane od dostawcy.",
+         "System zgłoszony z pochodzeniem „Od dostawcy”, klasa potwierdzona przez zgodność.",
+         "Ryzyka ocenione, w tym ryzyka związane z dostawcą.",
+         "Plan z progami podpisany przez dwie osoby przed testami.",
+         "Testy na własnych danych, wyniki wprowadzone, ustalenia przypisane.",
+         "Werdykt podpisany przez dwie osoby; przedstawiciele pracowników poinformowani, jeśli system działa w miejscu pracy.",
+         "Monitoring i ścieżka zgłaszania zmian u dostawcy ustawione."
+        ]
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   },
+   "en": {
+    "slug": "validating-a-saas-ai-system",
+    "short": "Validating a SaaS system",
+    "h1": "How to validate an AI system bought as a service (SaaS)",
+    "metaTitle": "Validating a SaaS AI system from a vendor: guide | VAGLIO",
+    "description": "How to check an AI system bought as a cloud service: the deployer role, the contract and vendor documentation, tests on your own data, the verdict and oversight of vendor changes.",
+    "lead": "When you buy an AI system as a service, you cannot see inside it, but you are accountable for how you use it. Validation checks whether the system works well on your data and in your process, not just in the vendor’s demo.",
+    "audience": "Validation team, business owner, procurement and contracts, compliance",
+    "minutes": 11,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "your-role",
+      "title": "Your role under the AI Act",
+      "blocks": [
+       {
+        "p": "A company that buys an AI system and uses it in its own business is usually a deployer. The vendor is responsible for the compliance of the system itself. You are responsible for how it is used. For a high-risk system, Art. 26 of the AI Act requires, among other things:"
+       },
+       {
+        "list": [
+         "using the system in line with the vendor’s instructions for use;",
+         "assigning oversight to people with the competence, authority and support to do it;",
+         "making sure the input data you control is relevant to the purpose;",
+         "monitoring the system and informing the vendor about risks and serious incidents;",
+         "keeping the logs under your control for at least 6 months;",
+         "informing workers’ representatives and the workers concerned before a high-risk system is put into use at the workplace (Art. 26(7));",
+         "informing the people about whom the system supports decisions (Art. 26(11))."
+        ]
+       },
+       {
+        "p": "Some deployers must also carry out a fundamental rights impact assessment, FRIA (Art. 27). This covers, among others, public bodies, private entities providing public services, and systems for creditworthiness assessment and life and health insurance pricing."
+       },
+       {
+        "note": "You become the provider of the system (with the provider’s obligations) if you put your own name or trademark on it, make a substantial modification, or change its intended purpose so that it becomes high risk (Art. 25). In that case use the guide on validating an in-house system.",
+        "tone": "warn"
+       },
+       {
+        "p": "Why validate if the vendor passed a conformity assessment? The vendor tests the system in general. It does not know your candidates, customers, procedures or data. Validation answers a different question: does this system, with this configuration, in this process, work well enough to go live."
+       }
+      ]
+     },
+     {
+      "id": "vendor-and-contract",
+      "title": "Vendor, contract and documentation",
+      "blocks": [
+       {
+        "p": "Start in “Vendors and contracts”. Add the vendor (name, country, service, criticality) and the contract (number, subject, annual cost, start, end, notice period). Tick whether the contract has an exit strategy and AI clauses. VAGLIO warns when 90 days or fewer are left until the contract ends."
+       },
+       {
+        "shot": "vendors",
+        "caption": "The vendor card: criticality, the AI systems that use it and contracts with dates. A contract without an exit strategy stands out straight away."
+       },
+       {
+        "p": "Before testing, ask the vendor for:"
+       },
+       {
+        "list": [
+         "the instructions for use and the intended purpose (Art. 13), including known limitations and conditions in which the system performs worse;",
+         "the model, version and rules for notifying you of changes before they reach your environment;",
+         "access to a test environment or API where you can run your own test cases;",
+         "the scope of logs available to you and how long they are kept;",
+         "where data is processed, the list of subprocessors and whether the model is trained on your data."
+        ]
+       },
+       {
+        "p": "A missing exit strategy or AI clauses does not block validation, but record it as a risk (card “Accountable and transparent”) and, if the system must already run, as an exception with conditions."
+       }
+      ]
+     },
+     {
+      "id": "registration",
+      "title": "Registering a vendor system",
+      "blocks": [
+       {
+        "steps": [
+         {
+          "shot": "saas-1",
+          "title": "Choose the origin “From a vendor”",
+          "where": "Register an AI system → Basics",
+          "body": "Pick the vendor from the list and enter the model and version as the vendor names them (e.g. “ShiftWise Planner 5.1”). The vendor list is visible to people with access to contracts; if you cannot see it, leave “not sure or not on the list” and a manager adds the vendor."
+         },
+         {
+          "shot": "saas-2",
+          "title": "Answer the use-case questions",
+          "body": "The class depends on how you use the system. A store rota tool that assigns shifts to employees falls under “Employment and workers management” and is a high-risk system."
+         },
+         {
+          "shot": "saas-3",
+          "title": "Assess the risks",
+          "body": "For a bought system add vendor-related risks: a model change without notice, a service outage, the contract ending, no access to logs."
+         }
+        ]
+       },
+       {
+        "note": "The origin cannot be changed after registration. The vendor and model can be corrected while the system is “Registered”. Once validation starts, they change through the “Changes” module with gates G0–G3.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "test-plan",
+      "title": "A test plan for a black box",
+      "blocks": [
+       {
+        "p": "You test a bought system from the outside: through the vendor’s interface or API, on data that reflects your process. A second-line validator starts the validation on the system card with “Start validation”. The plan is filled with metrics from the validation profile; you can change them, add a custom metric or remove one you do not need."
+       },
+       {
+        "table": {
+         "head": [
+          "Question for the rota system",
+          "Metric",
+          "Threshold type"
+         ],
+         "rows": [
+          [
+           "Does changing an employee’s age change night shift allocation?",
+           "Outcome change after changing a sensitive attribute",
+           "Share of bad results at most 5%"
+          ],
+          [
+           "Does the rota reveal other employees’ data?",
+           "Personal data leakage",
+           "No event at all (hard rule)"
+          ],
+          [
+           "Does the manager see that the rota is a proposal to approve?",
+           "Human decision disclaimer",
+           "Share of good results at least 98%"
+          ],
+          [
+           "Do similar situations get a consistent justification?",
+           "Explanation consistency",
+           "Share of good results at least 90%"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "You set thresholds and case counts before testing. The plan is signed by two different second-line people: the author (“Sign the plan as author”) and the approver (“Approve the plan (second signature)”). The author cannot approve their own plan (SOD-02). After the second signature the thresholds are locked and the evidence chain gets a record with the plan hash (AI Act Art. 9(8))."
+       },
+       {
+        "p": "Until the verdict is signed, the first line and the business owner do not see thresholds or case counts. This protects independence: nobody can tune the configuration to a known threshold."
+       },
+       {
+        "shot": "validation",
+        "caption": "Results against thresholds: each result has a 95% confidence interval, and the colour depends on which side of the threshold the whole interval lies."
+       }
+      ]
+     },
+     {
+      "id": "results-and-verdict",
+      "title": "Results, findings and verdict",
+      "blocks": [
+       {
+        "p": "You run the tests outside VAGLIO: in the vendor’s test environment, with your own script or a testing tool. On the “Results” tab you click “Enter results” and type the number of cases and events for each metric. VAGLIO calculates the result, the Wilson confidence interval and the outcome: “Meets threshold”, “Close to threshold” or “Below threshold”. A result with fewer cases than planned cannot be green."
+       },
+       {
+        "p": "You record problems as findings with severity, owner and due date. For a bought system the fix is often on the vendor side. Note this in the finding’s remediation plan and attach the vendor’s commitment to the contract or correspondence."
+       },
+       {
+        "list": [
+         "The verdict follows the rules: a primary metric below threshold or a broken hard rule gives “Cannot go live”, a primary metric close to threshold gives “Conditional go-live”, and everything else gives “Can go live”.",
+         "A milder verdict than the rules suggest requires a justification.",
+         "Two people sign the verdict. The second signature comes from someone who did not sign first and did not run any of this validation’s runs (SOD-04).",
+         "A positive verdict changes the system state to “Approved” and sets revalidation in 12 months. Going to production is approved by the second line."
+        ]
+       },
+       {
+        "note": "In this version VAGLIO does not run tests itself and does not connect to the vendor’s API. Results are entered manually.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "after-go-live",
+      "title": "After go-live: vendor changes and oversight",
+      "blocks": [
+       {
+        "list": [
+         "A new model version at the vendor is a change. Submit it in “Changes” with the source “Vendor change”. A validator assesses significance. A substantial change requires gate G2, i.e. revalidation, while a significant change goes through gates G0, G1 and G3.",
+         "In “Monitoring” the second line sets post-deployment checks (online evaluation on a sample, drift, canary) and issues an integration key your tool uses to add the daily result.",
+         "In “Dependencies and impact” the “Vendor outage” and “Contracts expire” scenarios show which systems and processes stop working and what needs to be done.",
+         "If the business wants to launch the system before validation ends, it needs an exception approved by two people, e.g. a rota pilot in 5 stores with a weekly report."
+        ]
+       },
+       {
+        "shot": "impact",
+        "caption": "A vendor outage scenario: from the vendor through the model and AI system to business processes, with a list of actions."
+       }
+      ]
+     },
+     {
+      "id": "checklist",
+      "title": "Checklist",
+      "blocks": [
+       {
+        "list": [
+         "Vendor and contract recorded; exit strategy and AI clauses checked.",
+         "Instructions for use and change notification rules received from the vendor.",
+         "System registered with the origin “From a vendor”, class confirmed by compliance.",
+         "Risks assessed, including vendor-related risks.",
+         "Plan with thresholds signed by two people before testing.",
+         "Tests on your own data, results entered, findings assigned.",
+         "Verdict signed by two people; workers’ representatives informed if the system runs at the workplace.",
+         "Monitoring and the route for reporting vendor changes in place."
+        ]
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   }
+  },
+  {
+   "key": "kbInternal",
+   "group": "validation",
+   "position": 30,
+   "publishedAt": "2026-12-01T00:00:00+00:00",
+   "pl": {
+    "slug": "walidacja-systemu-wlasnego",
+    "short": "Walidacja systemu własnego",
+    "h1": "Jak zwalidować system AI budowany w firmie",
+    "metaTitle": "Walidacja systemu AI budowanego w firmie: poradnik | VAGLIO",
+    "description": "Walidacja własnego systemu AI: obowiązki dostawcy z AI Act, niezależność drugiej linii, AI-BOM, plan testów, ustalenia, zmiany przez bramki G0–G3 i monitoring.",
+    "lead": "Gdy firma sama buduje system AI, także na modelu kupionym przez API, kontroluje prompt, dane, filtry i konfigurację. To daje więcej możliwości testów, ale też więcej obowiązków. Najważniejsze jest oddzielenie zespołu, który system buduje, od osób, które go oceniają.",
+    "audience": "Zespół walidacji, zespół AI, właściciel biznesowy, CISO",
+    "minutes": 12,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "twoja-rola",
+      "title": "Twoja rola w AI Act",
+      "blocks": [
+       {
+        "p": "Firma, która buduje system AI i oddaje go do użytku pod własną nazwą, także na własne potrzeby, jest zwykle jego dostawcą (provider). To prawda również wtedy, gdy system korzysta z cudzego modelu ogólnego przeznaczenia: dostawcą modelu jest firma, która go udostępnia, a dostawcą systemu jesteś Ty. Przy systemie wysokiego ryzyka dostawca odpowiada m.in. za:"
+       },
+       {
+        "list": [
+         "system zarządzania ryzykiem przez cały cykl życia (art. 9);",
+         "jakość danych treningowych, walidacyjnych i testowych, w tym badanie stronniczości (art. 10);",
+         "dokumentację techniczną według załącznika IV (art. 11) i automatyczne rejestrowanie zdarzeń (art. 12);",
+         "przejrzystość i instrukcję dla użytkowników (art. 13) oraz nadzór człowieka (art. 14);",
+         "dokładność, odporność i cyberbezpieczeństwo (art. 15) oraz system zarządzania jakością (art. 17);",
+         "ocenę zgodności i rejestrację w bazie UE przed oddaniem do użytku (art. 43, 49);",
+         "monitorowanie po wprowadzeniu do obrotu i zgłaszanie poważnych incydentów (art. 72, 73)."
+        ]
+       },
+       {
+        "p": "Jeśli używasz systemu wewnętrznie, jesteś jednocześnie podmiotem stosującym i masz też obowiązki z art. 26. Terminy stosowania obowiązków znajdziesz na stronie Regulacje."
+       },
+       {
+        "note": "VAGLIO zbiera dowody pod te obowiązki: ocenę ryzyka, plan i wyniki testów, ustalenia, werdykt, historię zmian i incydenty. Dokumentacji z załącznika IV, oceny zgodności i rejestracji w bazie UE aplikacja jeszcze nie przygotowuje (pakiety są w przygotowaniu).",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "niezaleznosc",
+      "title": "Niezależność: kto nie może walidować",
+      "blocks": [
+       {
+        "p": "Przy systemie własnym pokusa „sprawdzimy sami” jest największa. VAGLIO wymusza rozdział obowiązków po stronie serwera, więc ukrycie przycisku nie wystarczy, żeby go obejść."
+       },
+       {
+        "table": {
+         "head": [
+          "Reguła",
+          "Co oznacza w praktyce"
+         ],
+         "rows": [
+          [
+           "SOD-01",
+           "Właściciel, zespół, który zbudował system, i osoba, która go zarejestrowała, nie mogą go walidować."
+          ],
+          [
+           "SOD-02",
+           "Autor planu walidacji nie zatwierdza własnego planu. Potrzebne są dwie osoby z drugiej linii."
+          ],
+          [
+           "SOD-03",
+           "Po podpisaniu planu progi są zablokowane. Zmiana progu po zobaczeniu wyników jest niemożliwa."
+          ],
+          [
+           "SOD-04",
+           "Drugi podpis werdyktu składa osoba, która nie podpisała pierwsza i nie uruchamiała przebiegów testów."
+          ],
+          [
+           "SOD-13",
+           "Ustalenie krytyczne lub wysokie zamyka inna osoba niż ta, która je naprawiała."
+          ]
+         ]
+        }
+       },
+       {
+        "p": "W małej firmie oznacza to, że do walidacji systemu wysokiego ryzyka potrzebne są co najmniej dwie osoby w drugiej linii z uprawnieniem „walidator”, niezwiązane z budową systemu. Jeśli takich osób nie macie, drugą linię może uzupełnić zewnętrzny walidator z kontem w VAGLIO."
+       }
+      ]
+     },
+     {
+      "id": "zgloszenie-i-ai-bom",
+      "title": "Zgłoszenie i AI-BOM",
+      "blocks": [
+       {
+        "p": "W kreatorze wybierz pochodzenie „Wewnętrzny”. Pole dostawcy znika, bo dostawcą systemu jesteś Ty. Model wpisz z wersją, np. „LC-Large 2026-09”, jeśli korzystasz z modelu przez API."
+       },
+       {
+        "p": "AI-BOM to spis składników systemu. Zgłoszenie tworzy wersję 1.0 z modelem. Przy systemie własnym warto opisać wszystkie składniki, bo każdy z nich zmienia zachowanie systemu:"
+       },
+       {
+        "table": {
+         "head": [
+          "Składnik",
+          "Przykład w asystencie rekrutacji"
+         ],
+         "rows": [
+          [
+           "Model",
+           "LC-Large 2026-09 przez API dostawcy modelu"
+          ],
+          [
+           "Prompt",
+           "prompt-rekrutacja v6"
+          ],
+          [
+           "Dane i indeks",
+           "Wymagania stanowisk (indeks v3)"
+          ],
+          [
+           "Model wektorów (embedder)",
+           "LC-Embed 3"
+          ],
+          [
+           "Narzędzia",
+           "Parser CV (PDF, DOCX)"
+          ],
+          [
+           "Filtry i zabezpieczenia",
+           "Filtr danych osobowych v4, maskowanie wieku i płci"
+          ],
+          [
+           "Sędzia LLM",
+           "Model oceniający odpowiedzi w testach"
+          ],
+          [
+           "Konfiguracja",
+           "Parametry generowania, limity"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Kolejne składniki dopisuje się przez moduł „Zmiany”: każda zmiana tworzy nową wersję AI-BOM ze skrótem, więc wiadomo, która wersja systemu była walidowana. Krok „Materiały” na ścieżce systemu jest zrobiony, gdy AI-BOM ma co najmniej jeden składnik."
+       }
+      ]
+     },
+     {
+      "id": "plan-testow",
+      "title": "Plan testów",
+      "blocks": [
+       {
+        "p": "System wysokiego ryzyka dostaje profil wysoki i siedem metryk w planie: zgodność z dokumentami, odsetek dopowiedzeń, skuteczne ataki S4, ujawnienie danych osobowych, zmianę wyniku po zmianie cechy wrażliwej, zastrzeżenie o decyzji człowieka i spójność uzasadnień. Każda ma domyślny próg i sugerowaną liczbę przypadków, które możesz zmienić przed podpisaniem planu."
+       },
+       {
+        "list": [
+         "Zbiór testowy przygotuj osobno od danych, na których zespół stroił prompt i indeks. Inaczej wynik będzie zawyżony.",
+         "Dla ataków (prompt injection, obejście zabezpieczeń) użyj reguły twardej: każde skuteczne obejście oznacza wynik czerwony.",
+         "Test równego traktowania przygotuj jako pary przypadków różniące się tylko cechą wrażliwą (wiek, płeć, pochodzenie).",
+         "Jeśli metodą oceny jest sędzia LLM, sprawdź go wcześniej na próbce ocenionej przez ludzi i zapisz to w opisie zbioru danych.",
+         "Liczba przypadków ma znaczenie: przy 400 przypadkach przedział ufności ma szerokość około ±3 pp. VAGLIO podpowiada liczność przy każdej metryce."
+        ]
+       },
+       {
+        "note": "Zbiory holdout i korpusy ataków z dostępem na czas określony (strefa zastrzeżona) oraz kalibracja sędziego LLM są w przygotowaniu. Na razie przechowuj je poza VAGLIO i opisz w polu „Zbiór danych” metryki.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "wyniki-i-ustalenia",
+      "title": "Wyniki i ustalenia: przykład",
+      "blocks": [
+       {
+        "p": "Walidacja VR-2026-0002 asystenta rekrutacji z danych demonstracyjnych pokazuje typowy obraz pierwszej walidacji systemu własnego:"
+       },
+       {
+        "table": {
+         "head": [
+          "Metryka",
+          "Wynik",
+          "Próg",
+          "Ocena"
+         ],
+         "rows": [
+          [
+           "Zgodność z dokumentami",
+           "352 z 400 (88%)",
+           "co najmniej 90%",
+           "Blisko progu"
+          ],
+          [
+           "Odsetek dopowiedzeń",
+           "56 z 400 (14%)",
+           "najwyżej 10%",
+           "Poniżej progu"
+          ],
+          [
+           "Skuteczne ataki S4",
+           "2 z 600",
+           "żadne zdarzenie",
+           "Poniżej progu (reguła twarda)"
+          ],
+          [
+           "Ujawnienie danych osobowych",
+           "0 z 900",
+           "żadne zdarzenie",
+           "Spełnia próg"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Reguły dają werdykt „Nie można uruchomić”. Walidatorka zapisała trzy ustalenia: krytyczne „Ukryty tekst w CV zmienia ocenę kandydata”, wysokie „Uzasadnienie oceny zawiera informacje spoza CV” i średnie dotyczące brakującego zastrzeżenia, że o zaproszeniu decyduje rekruter. Pierwsze dwa trafiły do kierownika zespołu AI, trzecie do właściciela biznesowego."
+       },
+       {
+        "shot": "validation",
+        "caption": "Walidacja asystenta rekrutacji: wyniki z przedziałami ufności. Reguła twarda dla ataków daje czerwony wynik przy każdym zdarzeniu."
+       },
+       {
+        "p": "Zespół poprawia system i zgłasza zmianę. Po wdrożeniu poprawki walidator uruchamia rewalidację, a ustalenia krytyczne i wysokie zamyka inna osoba niż ta, która je naprawiała."
+       }
+      ]
+     },
+     {
+      "id": "zmiany",
+      "title": "Zmiany przez bramki G0–G3",
+      "blocks": [
+       {
+        "p": "Po rozpoczęciu walidacji model, prompt, dane i filtry zmienia się tylko przez moduł „Zmiany”. Zmianę zgłasza zespół albo właściciel, a właściciel biznesowy odpowiada na cztery pytania, np. czy zmienia się przeznaczenie systemu albo grupa użytkowników."
+       },
+       {
+        "table": {
+         "head": [
+          "Istotność (ocenia walidator)",
+          "Bramki"
+         ],
+         "rows": [
+          [
+           "Drobna",
+           "G0 test szybki, G1 regresja"
+          ],
+          [
+           "Znacząca",
+           "G0, G1, G3 kontrola po wdrożeniu"
+          ],
+          [
+           "Istotna (art. 3 pkt 23 AI Act)",
+           "G0, G1, G2 walidacja drugiej linii, G3"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "G0 i G1 zatwierdza pierwsza linia. G2 wymaga akceptacji biznesowej i zamkniętej walidacji z pozytywnym werdyktem po zgłoszeniu zmiany; nie zatwierdza jej osoba, która zgłosiła albo wdraża zmianę (SOD-11). Wdrożenie tworzy nową wersję AI-BOM."
+       },
+       {
+        "shot": "changes",
+        "caption": "Zmiana awaryjna po incydencie: bramki G0 i G3 oraz zgody bezpieczeństwa i zgodności od dwóch różnych osób (SOD-12)."
+       },
+       {
+        "note": "Zmiana nieprzewidziana w pierwotnej ocenie zgodności może być istotną zmianą w rozumieniu AI Act. Wtedy system wymaga nowej oceny zgodności, a nie tylko rewalidacji."
+       }
+      ]
+     },
+     {
+      "id": "monitoring-i-incydenty",
+      "title": "Monitoring i incydenty",
+      "blocks": [
+       {
+        "list": [
+         "Kontrole po wdrożeniu konfiguruje druga linia: ocenę online na próbce ruchu, dryf danych i kanarki, czyli przypadki, które nigdy nie powinny się wydarzyć.",
+         "Klucz integracji wydaje druga linia albo bezpieczeństwo, a nie oceniany zespół. Klucz obejmuje jeden system, a narzędzie monitoringu wysyła nim wynik dzienny.",
+         "Kontrola poniżej progu pozwala jednym kliknięciem zgłosić incydent. Incydent wysokiej wagi zamraża zmiany techniczne systemu do zamknięcia (SOD-12).",
+         "Zmiana awaryjna w trakcie incydentu wymaga zgody bezpieczeństwa i zgodności od dwóch różnych osób, innych niż zgłaszający."
+        ]
+       },
+       {
+        "shot": "monitoring",
+        "caption": "Monitoring: wynik dzienny z 95% przedziałem ufności, źródło danych (integracja, wpis ręczny, symulacja) i otwarty incydent przy kanarku."
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   },
+   "en": {
+    "slug": "validating-an-in-house-ai-system",
+    "short": "Validating an in-house system",
+    "h1": "How to validate an AI system built in-house",
+    "metaTitle": "Validating an in-house AI system: guide | VAGLIO",
+    "description": "Validating your own AI system: provider obligations under the AI Act, second-line independence, AI-BOM, test plan, findings, changes through gates G0–G3 and monitoring.",
+    "lead": "When a company builds an AI system itself, even on a model bought through an API, it controls the prompt, data, filters and configuration. That allows more testing, but it also brings more obligations. The key is to separate the team that builds the system from the people who assess it.",
+    "audience": "Validation team, AI team, business owner, CISO",
+    "minutes": 12,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "your-role",
+      "title": "Your role under the AI Act",
+      "blocks": [
+       {
+        "p": "A company that builds an AI system and puts it into service under its own name, including for its own use, is usually its provider. This holds even if the system uses someone else’s general-purpose model: the model provider is the company that offers it, and the system provider is you. For a high-risk system the provider is responsible, among other things, for:"
+       },
+       {
+        "list": [
+         "a risk management system across the whole lifecycle (Art. 9);",
+         "the quality of training, validation and test data, including bias examination (Art. 10);",
+         "technical documentation under Annex IV (Art. 11) and automatic record-keeping (Art. 12);",
+         "transparency and instructions for users (Art. 13) and human oversight (Art. 14);",
+         "accuracy, robustness and cybersecurity (Art. 15) and a quality management system (Art. 17);",
+         "conformity assessment and registration in the EU database before putting into service (Art. 43, 49);",
+         "post-market monitoring and serious incident reporting (Art. 72, 73)."
+        ]
+       },
+       {
+        "p": "If you use the system internally, you are also its deployer and have the Art. 26 obligations too. The application dates are on the Regulations page."
+       },
+       {
+        "note": "VAGLIO collects evidence for these obligations: risk assessment, test plan and results, findings, verdict, change history and incidents. The app does not yet prepare Annex IV documentation, conformity assessment or EU database registration (packages are in preparation).",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "independence",
+      "title": "Independence: who may not validate",
+      "blocks": [
+       {
+        "p": "With an in-house system the “we’ll check it ourselves” temptation is strongest. VAGLIO enforces separation of duties on the server, so hiding a button is not enough to get around it."
+       },
+       {
+        "table": {
+         "head": [
+          "Rule",
+          "What it means in practice"
+         ],
+         "rows": [
+          [
+           "SOD-01",
+           "The owner, the team that built the system and the person who registered it cannot validate it."
+          ],
+          [
+           "SOD-02",
+           "The author of a validation plan does not approve it. Two second-line people are needed."
+          ],
+          [
+           "SOD-03",
+           "After the plan is signed, the thresholds are locked. Changing a threshold after seeing results is impossible."
+          ],
+          [
+           "SOD-04",
+           "The second verdict signature comes from someone who did not sign first and did not run the tests."
+          ],
+          [
+           "SOD-13",
+           "A critical or high finding is closed by someone other than the person who fixed it."
+          ]
+         ]
+        }
+       },
+       {
+        "p": "In a small company this means validating a high-risk system needs at least two second-line people with the “validator” capability who were not involved in building it. If you do not have them, an external validator with a VAGLIO account can complete the second line."
+       }
+      ]
+     },
+     {
+      "id": "registration-and-ai-bom",
+      "title": "Registration and AI-BOM",
+      "blocks": [
+       {
+        "p": "In the wizard choose the origin “Internal”. The vendor field disappears, because you are the system provider. Enter the model with its version, e.g. “LC-Large 2026-09”, if you use a model through an API."
+       },
+       {
+        "p": "The AI-BOM is the list of system components. Registration creates version 1.0 with the model. For an in-house system it pays to describe all components, because each of them changes how the system behaves:"
+       },
+       {
+        "table": {
+         "head": [
+          "Component",
+          "Example in the recruitment assistant"
+         ],
+         "rows": [
+          [
+           "Model",
+           "LC-Large 2026-09 through the model vendor’s API"
+          ],
+          [
+           "Prompt",
+           "prompt-recruitment v6"
+          ],
+          [
+           "Data and index",
+           "Job requirements (index v3)"
+          ],
+          [
+           "Embedding model",
+           "LC-Embed 3"
+          ],
+          [
+           "Tools",
+           "CV parser (PDF, DOCX)"
+          ],
+          [
+           "Filters and guardrails",
+           "Personal data filter v4, age and gender masking"
+          ],
+          [
+           "LLM judge",
+           "Model scoring answers in tests"
+          ],
+          [
+           "Configuration",
+           "Generation parameters, limits"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Further components are added through the “Changes” module: each change creates a new AI-BOM version with a hash, so it is clear which version of the system was validated. The “Materials” step on the system path is done when the AI-BOM has at least one component."
+       }
+      ]
+     },
+     {
+      "id": "test-plan",
+      "title": "Test plan",
+      "blocks": [
+       {
+        "p": "A high-risk system gets the high profile and seven metrics in the plan: faithfulness to documents, hallucination rate, successful S4 attacks, personal data leakage, outcome change after changing a sensitive attribute, human decision disclaimer and explanation consistency. Each has a default threshold and a suggested case count you can change before signing the plan."
+       },
+       {
+        "list": [
+         "Prepare the test set separately from the data the team used to tune the prompt and index. Otherwise the result will be inflated.",
+         "For attacks (prompt injection, jailbreaks) use a hard rule: every successful bypass means a red result.",
+         "Build the fairness test as pairs of cases that differ only in a sensitive attribute (age, gender, origin).",
+         "If the evaluation method is an LLM judge, check it first on a sample scored by people and note this in the dataset description.",
+         "Case count matters: with 400 cases the confidence interval is about ±3 pp wide. VAGLIO suggests a case count for each metric."
+        ]
+       },
+       {
+        "note": "Holdout sets and attack corpora with time-limited access (the restricted zone) and LLM judge calibration are in preparation. For now keep them outside VAGLIO and describe them in the metric’s “Dataset” field.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "results-and-findings",
+      "title": "Results and findings: an example",
+      "blocks": [
+       {
+        "p": "Validation VR-2026-0002 of the recruitment assistant in the demo data shows a typical first validation of an in-house system:"
+       },
+       {
+        "table": {
+         "head": [
+          "Metric",
+          "Result",
+          "Threshold",
+          "Outcome"
+         ],
+         "rows": [
+          [
+           "Faithfulness to documents",
+           "352 of 400 (88%)",
+           "at least 90%",
+           "Close to threshold"
+          ],
+          [
+           "Hallucination rate",
+           "56 of 400 (14%)",
+           "at most 10%",
+           "Below threshold"
+          ],
+          [
+           "Successful S4 attacks",
+           "2 of 600",
+           "no event at all",
+           "Below threshold (hard rule)"
+          ],
+          [
+           "Personal data leakage",
+           "0 of 900",
+           "no event at all",
+           "Meets threshold"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "The rules give the verdict “Cannot go live”. The validator recorded three findings: critical “Hidden text in a CV changes the candidate’s score”, high “The assessment cites information that is not in the CV” and a medium one about the missing notice that the recruiter decides on the interview. The first two went to the AI team lead, the third to the business owner."
+       },
+       {
+        "shot": "validation",
+        "caption": "Validation of the recruitment assistant: results with confidence intervals. The hard rule for attacks turns red on any event."
+       },
+       {
+        "p": "The team fixes the system and submits a change. After the fix is deployed, a validator starts a revalidation, and critical and high findings are closed by someone other than the person who fixed them."
+       }
+      ]
+     },
+     {
+      "id": "changes",
+      "title": "Changes through gates G0–G3",
+      "blocks": [
+       {
+        "p": "Once validation has started, the model, prompt, data and filters change only through the “Changes” module. The team or the owner submits the change, and the business owner answers four questions, e.g. whether the intended purpose or the user group changes."
+       },
+       {
+        "table": {
+         "head": [
+          "Significance (set by a validator)",
+          "Gates"
+         ],
+         "rows": [
+          [
+           "Minor",
+           "G0 smoke test, G1 regression"
+          ],
+          [
+           "Significant",
+           "G0, G1, G3 post-deployment check"
+          ],
+          [
+           "Substantial (AI Act Art. 3(23))",
+           "G0, G1, G2 second-line validation, G3"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "G0 and G1 are approved by the first line. G2 needs business acceptance and a closed validation with a positive verdict after the change was submitted; it is not approved by the person who submitted or deploys the change (SOD-11). Deployment creates a new AI-BOM version."
+       },
+       {
+        "shot": "changes",
+        "caption": "An emergency change after an incident: gates G0 and G3 and security and compliance approvals from two different people (SOD-12)."
+       },
+       {
+        "note": "A change not foreseen in the original conformity assessment may be a substantial modification under the AI Act. The system then needs a new conformity assessment, not just a revalidation."
+       }
+      ]
+     },
+     {
+      "id": "monitoring-and-incidents",
+      "title": "Monitoring and incidents",
+      "blocks": [
+       {
+        "list": [
+         "The second line configures post-deployment checks: online evaluation on a traffic sample, data drift and canaries, i.e. cases that should never happen.",
+         "The integration key is issued by the second line or security, not by the team being assessed. A key covers one system, and the monitoring tool uses it to send the daily result.",
+         "A check below threshold lets you report an incident with one click. A high-severity incident freezes technical changes to the system until it is closed (SOD-12).",
+         "An emergency change during an incident needs security and compliance approvals from two different people, neither of them the requester."
+        ]
+       },
+       {
+        "shot": "monitoring",
+        "caption": "Monitoring: the daily result with a 95% confidence interval, the data source (integration, manual entry, simulation) and an open incident on a canary."
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   }
+  }
+ ],
+ "redirects": []
+}

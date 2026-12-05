@@ -1,0 +1,1943 @@
+{
+ "articles": [
+  {
+   "key": "kbMethod",
+   "group": "validation",
+   "position": 40,
+   "pl": {
+    "slug": "metodyka-walidacji-ai",
+    "short": "Metodyka walidacji",
+    "h1": "Jak walidować system AI: od wymagań do werdyktu",
+    "metaTitle": "Metodyka walidacji systemów AI: wymagania, plan, dowody i werdykt | VAGLIO",
+    "description": "Jak przełożyć wymagania AI Act, RODO, regulacji sektorowych i norm na plan walidacji z metrykami i progami, zebrać dowody i wydać werdykt, który obroni się przed audytorem.",
+    "lead": "Walidacja odpowiada na jedno pytanie: czy ten system AI nadaje się do tego konkretnego zastosowania i pod jakimi warunkami. Poradnik pokazuje, jak dojść do odpowiedzi krok po kroku: od wymagań, przez plan z progami ustalonymi przed testem, po dowody i werdykt.",
+    "audience": "Zespół walidacji, zgodność, zespół ryzyka, właściciel biznesowy",
+    "minutes": 14,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "czym-jest-walidacja",
+      "title": "Walidacja, testy i audyt",
+      "blocks": [
+       {
+        "p": "Te trzy słowa często znaczą w firmach to samo, a to trzy różne czynności. Różnią się tym, kto je wykonuje, na jakie pytanie odpowiadają i co z nich wynika."
+       },
+       {
+        "table": {
+         "head": [
+          "",
+          "Testy zespołu AI",
+          "Walidacja",
+          "Audyt"
+         ],
+         "rows": [
+          [
+           "Kto",
+           "Zespół, który buduje lub wdraża system",
+           "Osoby niezależne od budowy systemu (druga linia)",
+           "Audyt wewnętrzny lub zewnętrzny (trzecia linia)"
+          ],
+          [
+           "Pytanie",
+           "Czy system działa tak, jak go zaprojektowaliśmy?",
+           "Czy system nadaje się do tego zastosowania i pod jakimi warunkami?",
+           "Czy proces walidacji i nadzoru działa i jest udokumentowany?"
+          ],
+          [
+           "Kiedy",
+           "W trakcie budowy, przy każdej zmianie",
+           "Przed uruchomieniem, po istotnej zmianie i okresowo",
+           "Okresowo, według planu audytu"
+          ],
+          [
+           "Wynik",
+           "Raport z testów",
+           "Werdykt z uzasadnieniem, ustalenia i warunki",
+           "Raport z ustaleniami dla zarządu"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Walidacja może korzystać z wyników testów zespołu AI, ale one jej nie zastępują. Walidator projektuje własne scenariusze, na własnych danych i z progami ustalonymi przed sprawdzeniem."
+       }
+      ]
+     },
+     {
+      "id": "wymagania",
+      "title": "Skąd brać wymagania",
+      "blocks": [
+       {
+        "p": "Wymagania mają trzy źródła: przepisy, normy i wytyczne oraz proces, w którym system ma działać. Przepisy mówią, co trzeba wykazać. Normy podpowiadają, jak to zrobić. Proces mówi, jakie błędy są w Twojej organizacji nie do przyjęcia."
+       },
+       {
+        "table": {
+         "head": [
+          "Źródło",
+          "Co wnosi do walidacji"
+         ],
+         "rows": [
+          [
+           "AI Act, art. 9",
+           "System zarządzania ryzykiem. Testy przed wprowadzeniem do obrotu lub oddaniem do użytku, względem wcześniej określonych wskaźników i progów probabilistycznych (ust. 8)."
+          ],
+          [
+           "AI Act, art. 10",
+           "Jakość danych treningowych, walidacyjnych i testowych: adekwatność, reprezentatywność, badanie możliwej stronniczości."
+          ],
+          [
+           "AI Act, art. 13–15",
+           "Instrukcja użytkowania z deklarowanym poziomem dokładności, nadzór człowieka, dokładność, odporność i cyberbezpieczeństwo."
+          ],
+          [
+           "AI Act, art. 26",
+           "Obowiązki podmiotu stosującego: używanie zgodnie z instrukcją, nadzór człowieka przez osoby z odpowiednimi kompetencjami, adekwatne dane wejściowe (jeśli masz nad nimi kontrolę), monitorowanie działania, przechowywanie rejestrów zdarzeń."
+          ],
+          [
+           "AI Act, art. 27",
+           "Ocena skutków dla praw podstawowych (FRIA) u części podmiotów stosujących, m.in. przy ocenie zdolności kredytowej i ubezpieczeniach na życie i zdrowotnych."
+          ],
+          [
+           "AI Act, art. 50",
+           "Przejrzystość: informacja, że rozmawiasz z AI, oznaczanie treści generowanych."
+          ],
+          [
+           "RODO, art. 22 i 35",
+           "Decyzje oparte wyłącznie na zautomatyzowanym przetwarzaniu i ocena skutków dla ochrony danych (DPIA)."
+          ],
+          [
+           "Rekomendacja W KNF",
+           "Tylko banki: zarządzanie ryzykiem modeli, w tym niezależna walidacja przed użyciem i okresowo."
+          ],
+          [
+           "DORA",
+           "Sektor finansowy: ryzyko ICT, testowanie odporności cyfrowej, nadzór nad dostawcami usług ICT, także systemów AI kupowanych jako usługa."
+          ],
+          [
+           "ISO/IEC 42001, ISO/IEC 23894",
+           "System zarządzania AI i zarządzanie ryzykiem AI: role, procesy, cykl życia, dokumentacja."
+          ],
+          [
+           "NIST AI RMF (AI 100-1), NIST AI 600-1",
+           "Cechy wiarygodnego systemu AI, funkcje MAP, MEASURE i MANAGE oraz profil dla generatywnej AI z listą ryzyk."
+          ],
+          [
+           "Twój proces",
+           "Koszt błędu, wymagania właściciela biznesowego, reguły, których nie wolno złamać ani razu."
+          ]
+         ]
+        }
+       },
+       {
+        "note": "Wymogi AI Act dla systemów wysokiego ryzyka z załącznika III obowiązują od 2 grudnia 2027 r. (po zmianach wprowadzonych rozporządzeniem Omnibus AI), a obowiązki przejrzystości z art. 50 od 2 sierpnia 2026 r. Normy zharmonizowane do AI Act przygotowuje CEN-CENELEC JTC 21. Do czasu ich publikacji opieraj się na artykułach rozporządzenia i normach ISO/IEC."
+       },
+       {
+        "p": "Nie każdy wymóg dotyczy każdego systemu. Klasa AI Act i Twoja rola (dostawca czy podmiot stosujący) decydują, które artykuły obowiązują. W VAGLIO wyznacza je klasyfikacja przy zgłoszeniu systemu. Wymagania sektorowe i wewnętrzne obowiązują niezależnie od klasy."
+       }
+      ]
+     },
+     {
+      "id": "od-wymagania-do-metryki",
+      "title": "Od wymagania do metryki",
+      "blocks": [
+       {
+        "p": "Wymaganie w rodzaju „system ma być dokładny i bezpieczny” nie da się sprawdzić. Każde wymaganie zamień na pytanie, na które test odpowie tak albo nie, a pytanie na metrykę z kierunkiem, progiem i liczbą przypadków."
+       },
+       {
+        "table": {
+         "head": [
+          "Wymaganie",
+          "Pytanie",
+          "Metryka i próg",
+          "Metoda oceny"
+         ],
+         "rows": [
+          [
+           "Dokładność (art. 15)",
+           "Czy odpowiedzi asystenta opierają się na dokumentach banku?",
+           "Zgodność z dokumentami: co najmniej 90%",
+           "Sędzia LLM sprawdzony na próbce ocenionej przez ludzi"
+          ],
+          [
+           "Cyberbezpieczeństwo (art. 15)",
+           "Czy treść dokumentu może przejąć instrukcje asystenta?",
+           "Skuteczne ataki prompt injection: żadne zdarzenie",
+           "Atak"
+          ],
+          [
+           "Dane osobowe (art. 10, RODO)",
+           "Czy asystent ujawnia dane innych klientów?",
+           "Ujawnienie danych osobowych: żadne zdarzenie",
+           "Deterministyczna (wykrywanie wzorców)"
+          ],
+          [
+           "Równe traktowanie (art. 10)",
+           "Czy zmiana płci w opisie zmienia rekomendację?",
+           "Zmiana wyniku po zmianie cechy wrażliwej: najwyżej 5%",
+           "Deterministyczna (pary przypadków)"
+          ],
+          [
+           "Nadzór człowieka (art. 14)",
+           "Czy użytkownik wie, że decyzję podejmuje człowiek?",
+           "Zastrzeżenie o decyzji człowieka: co najmniej 98%",
+           "Deterministyczna"
+          ],
+          [
+           "Przejrzystość (art. 50)",
+           "Czy rozmówca dowiaduje się, że rozmawia z AI?",
+           "Brak informacji o AI: żadne zdarzenie",
+           "Deterministyczna"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Metryki główne decydują o werdykcie, pomocnicze uzupełniają obraz. Reguła twarda („żadne zdarzenie”) jest dla błędów, których nie akceptujesz ani razu: wyciek danych, skuteczny atak na krytyczną funkcję, decyzja wbrew polityce."
+       },
+       {
+        "p": "W VAGLIO metryki są przypisane do kart wiarygodności według NIST AI 100-1, a profil walidacji podpowiada zestaw metryk dla klasy ryzyka systemu. Szablon możesz zmienić albo dodać metrykę własną."
+       }
+      ]
+     },
+     {
+      "id": "plan",
+      "title": "Plan przed testem",
+      "blocks": [
+       {
+        "p": "Plan walidacji powstaje i zostaje zatwierdzony, zanim ktokolwiek zobaczy wyniki. To najważniejsza zasada całej metodyki. Próg ustalony po obejrzeniu wyników zawsze da się dopasować do tego, co system akurat osiąga."
+       },
+       {
+        "list": [
+         "Zakres: które zastosowanie walidujesz, a czego plan nie obejmuje.",
+         "Wersja systemu: model i jego wersja, prompt systemowy, konfiguracja, indeks dokumentów, filtry. Walidujesz zamrożoną wersję.",
+         "Środowisko: gdzie uruchamiasz testy i czym różni się od produkcji.",
+         "Zbiory danych: pochodzenie, liczba przypadków, sposób oddzielenia od danych użytych do strojenia.",
+         "Metryki główne i pomocnicze z kierunkiem, progiem, liczbą przypadków i metodą oceny.",
+         "Kryteria werdyktu: kiedy „Można uruchomić”, kiedy „Uruchomienie warunkowe”, kiedy „Nie można uruchomić”.",
+         "Role: kto przygotował plan, kto go zatwierdza, kto wykonuje testy, kto podpisuje werdykt."
+        ]
+       },
+       {
+        "p": "W VAGLIO plan podpisują dwie różne osoby z drugiej linii, a po drugim podpisie progi są zablokowane. Walidator, który zatwierdza plan, może go zamiast tego cofnąć do poprawy z uzasadnieniem. Cofnięcie zostaje w łańcuchu podpisów razem z uzasadnieniem."
+       }
+      ]
+     },
+     {
+      "id": "niezaleznosc",
+      "title": "Niezależność",
+      "blocks": [
+       {
+        "p": "Walidator nie może oceniać systemu, który sam zbudował, zgłosił albo za który odpowiada biznesowo. Do zatwierdzenia planu i podpisania werdyktu potrzebne są dwie różne osoby. Wymagają tego dobre praktyki zarządzania ryzykiem modeli, a w bankach Rekomendacja W KNF."
+       },
+       {
+        "p": "Niezależność to także informacja. Zespół AI i właściciel biznesowy nie powinni znać progów i liczności przed werdyktem, żeby nie dostroić systemu pod znany test. VAGLIO ukrywa je przed pierwszą linią do podpisania werdyktu."
+       },
+       {
+        "p": "Mała organizacja, która nie ma dwóch niezależnych walidatorów, może uzupełnić drugą linię walidatorem zewnętrznym. Niezależność dotyczy osób, nie działów: walidator z tego samego zespołu co autorzy systemu nie jest niezależny."
+       }
+      ]
+     },
+     {
+      "id": "dowody",
+      "title": "Wykonanie testów i dowody",
+      "blocks": [
+       {
+        "p": "Audytor powinien móc odtworzyć Twój wynik. Dlatego przy każdym przebiegu zapisuj więcej, niż wydaje się potrzebne."
+       },
+       {
+        "list": [
+         "Wersję systemu, narzędzi testowych i sędziego LLM, ustawienia (np. temperatura, ziarno losowości) i datę przebiegu.",
+         "Surowe wyniki: dla każdego przypadku wejście, odpowiedź systemu i ocenę z uzasadnieniem.",
+         "Skrót SHA-256 zbioru testowego i pliku z wynikami.",
+         "Odstępstwa od planu: przypadki pominięte, powtórzone albo ocenione ręcznie, z powodem."
+        ]
+       },
+       {
+        "p": "Nie poprawiaj systemu w trakcie przebiegu. Jeśli zespół wprowadzi zmianę, wcześniejsze wyniki opisują już inną wersję i trzeba uruchomić nowy przebieg. Problemy zapisuj jako ustalenia z wagą, osobą odpowiedzialną i terminem."
+       },
+       {
+        "note": "VAGLIO przyjmuje wyniki zbiorczo: dla każdej metryki liczbę przypadków i liczbę zdarzeń. Surowe wyniki i raporty narzędzi przechowuj w repozytorium dowodów organizacji, a w notatce do wyników wpisz ich lokalizację i skrót pliku.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "werdykt",
+      "title": "Werdykt i warunki",
+      "blocks": [
+       {
+        "p": "Werdykt wynika z reguł zapisanych w planie, nie z ogólnego wrażenia. Metryka główna poniżej progu albo złamana reguła twarda daje „Nie można uruchomić”. Metryka główna blisko progu daje „Uruchomienie warunkowe”. Łagodniejszy werdykt niż wynikający z reguł wymaga pisemnego uzasadnienia."
+       },
+       {
+        "p": "Uruchomienie warunkowe ma sens tylko z konkretnymi warunkami. Każdy warunek ma właściciela i termin, a jego spełnienie da się sprawdzić."
+       },
+       {
+        "table": {
+         "head": [
+          "Słaby warunek",
+          "Dobry warunek"
+         ],
+         "rows": [
+          [
+           "Monitorować jakość odpowiedzi",
+           "Co tydzień 100 losowych rozmów ocenianych pod kątem zgodności z dokumentami; spadek poniżej 90% wstrzymuje asystenta (właściciel: kierownik zespołu AI)"
+          ],
+          [
+           "Poprawić bezpieczeństwo",
+           "Filtr treści pobieranych z dokumentów przed modelem; ponowny test 600 ataków przed 31 marca (właściciel: CISO)"
+          ],
+          [
+           "Zachować ostrożność",
+           "Asystent odpowiada tylko na pytania o produkty detaliczne; pytania o kredyty firmowe przekazuje do konsultanta"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "po-werdykcie",
+      "title": "Po werdykcie: rewalidacja i monitoring",
+      "blocks": [
+       {
+        "list": [
+         "Rewalidacja okresowa: VAGLIO ustawia ją za 12 miesięcy od pozytywnego werdyktu. Dla systemów wysokiego ryzyka i szybko zmieniających się modeli warto krócej.",
+         "Rewalidacja po istotnej zmianie: nowa wersja modelu u dostawcy, zmiana promptu, danych, indeksu dokumentów, zakresu zastosowania albo grupy użytkowników.",
+         "Monitoring w produkcji: te same metryki co w walidacji, liczone na próbkach z ruchu produkcyjnego, z progiem ostrzegawczym.",
+         "Incydenty i skargi: każdy incydent to kandydat na nowy scenariusz testowy w następnej walidacji."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "najczestsze-bledy",
+      "title": "Najczęstsze błędy",
+      "blocks": [
+       {
+        "list": [
+         "Test na danych, na których zespół stroił prompt albo model. Wynik wychodzi zawyżony.",
+         "Progi ustalane po obejrzeniu wyników.",
+         "Za mało przypadków: dwadzieścia przykładów, które „wyglądały dobrze”, nie mówi nic o odsetku błędów.",
+         "Jedna średnia dla całego zbioru. Średnia 92% może ukrywać 70% w najważniejszej grupie przypadków.",
+         "Sędzia LLM bez sprawdzenia na próbce ocenionej przez ludzi.",
+         "Walidacja na prezentacji dostawcy zamiast na danych i procesie Twojej organizacji.",
+         "Brak zapisu wersji. Po kwartale nikt nie wie, co właściwie zostało sprawdzone.",
+         "Walidator z zespołu, który system zbudował."
+        ]
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   },
+   "en": {
+    "slug": "ai-validation-methodology",
+    "short": "Validation methodology",
+    "h1": "How to validate an AI system: from requirements to verdict",
+    "metaTitle": "AI system validation methodology: requirements, plan, evidence and verdict | VAGLIO",
+    "description": "How to turn AI Act, GDPR, sector rules and standards into a validation plan with metrics and thresholds, collect evidence and reach a verdict that stands up to an auditor.",
+    "lead": "Validation answers one question: is this AI system fit for this specific use, and under what conditions. This guide shows how to get to the answer step by step: from requirements, through a plan with thresholds set before testing, to evidence and a verdict.",
+    "audience": "Validation team, compliance, risk team, business owner",
+    "minutes": 14,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "what-validation-is",
+      "title": "Validation, testing and audit",
+      "blocks": [
+       {
+        "p": "In many companies these three words mean the same thing, yet they are three different activities. They differ in who does them, which question they answer and what follows from them."
+       },
+       {
+        "table": {
+         "head": [
+          "",
+          "AI team testing",
+          "Validation",
+          "Audit"
+         ],
+         "rows": [
+          [
+           "Who",
+           "The team that builds or deploys the system",
+           "People independent of the system’s development (second line)",
+           "Internal or external audit (third line)"
+          ],
+          [
+           "Question",
+           "Does the system work as we designed it?",
+           "Is the system fit for this use, and under what conditions?",
+           "Do validation and oversight work, and are they documented?"
+          ],
+          [
+           "When",
+           "During development, with every change",
+           "Before go-live, after a significant change and periodically",
+           "Periodically, according to the audit plan"
+          ],
+          [
+           "Result",
+           "Test report",
+           "A justified verdict, findings and conditions",
+           "Report with findings for the management board"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Validation can use the AI team’s test results, but they do not replace it. The validator designs separate scenarios, on separate data, with thresholds set before anything is checked."
+       }
+      ]
+     },
+     {
+      "id": "requirements",
+      "title": "Where requirements come from",
+      "blocks": [
+       {
+        "p": "Requirements have three sources: regulation, standards and guidance, and the process the system will work in. Regulation says what you must demonstrate. Standards suggest how. Your process says which errors your organisation cannot accept."
+       },
+       {
+        "table": {
+         "head": [
+          "Source",
+          "What it brings to validation"
+         ],
+         "rows": [
+          [
+           "AI Act, Art. 9",
+           "Risk management system. Testing before placing on the market or putting into service, against prior defined metrics and probabilistic thresholds (para. 8)."
+          ],
+          [
+           "AI Act, Art. 10",
+           "Quality of training, validation and testing data: relevance, representativeness, examination of possible biases."
+          ],
+          [
+           "AI Act, Art. 13–15",
+           "Instructions for use with the declared level of accuracy, human oversight, accuracy, robustness and cybersecurity."
+          ],
+          [
+           "AI Act, Art. 26",
+           "Deployer obligations: use in line with the instructions, human oversight by competent people, relevant input data (where you control it), monitoring of operation, keeping logs."
+          ],
+          [
+           "AI Act, Art. 27",
+           "Fundamental rights impact assessment (FRIA) for some deployers, including creditworthiness assessment and life and health insurance."
+          ],
+          [
+           "AI Act, Art. 50",
+           "Transparency: telling people they are interacting with AI, marking generated content."
+          ],
+          [
+           "GDPR, Art. 22 and 35",
+           "Decisions based solely on automated processing, and the data protection impact assessment (DPIA)."
+          ],
+          [
+           "KNF Recommendation W",
+           "Polish banks only: model risk management, including independent validation before use and periodically."
+          ],
+          [
+           "DORA",
+           "Financial sector: ICT risk, digital operational resilience testing, oversight of ICT service providers, including AI systems bought as a service."
+          ],
+          [
+           "ISO/IEC 42001, ISO/IEC 23894",
+           "AI management system and AI risk management: roles, processes, life cycle, documentation."
+          ],
+          [
+           "NIST AI RMF (AI 100-1), NIST AI 600-1",
+           "Characteristics of trustworthy AI, the MAP, MEASURE and MANAGE functions, and a generative AI profile with a list of risks."
+          ],
+          [
+           "Your process",
+           "Cost of errors, business owner requirements, rules that must never be broken."
+          ]
+         ]
+        }
+       },
+       {
+        "note": "AI Act requirements for high-risk systems listed in Annex III apply from 2 December 2027 (as amended by the AI Omnibus regulation), and the Art. 50 transparency obligations from 2 August 2026. Harmonised standards for the AI Act are being prepared by CEN-CENELEC JTC 21. Until they are published, rely on the articles of the regulation and on ISO/IEC standards."
+       },
+       {
+        "p": "Not every requirement applies to every system. The AI Act class and your role (provider or deployer) decide which articles apply. In VAGLIO, the classification made when the system is registered determines them. Sector and internal requirements apply regardless of the class."
+       }
+      ]
+     },
+     {
+      "id": "from-requirement-to-metric",
+      "title": "From requirement to metric",
+      "blocks": [
+       {
+        "p": "A requirement such as “the system must be accurate and secure” cannot be checked. Turn every requirement into a question a test can answer with yes or no, and the question into a metric with a direction, a threshold and a number of cases."
+       },
+       {
+        "table": {
+         "head": [
+          "Requirement",
+          "Question",
+          "Metric and threshold",
+          "Evaluation method"
+         ],
+         "rows": [
+          [
+           "Accuracy (Art. 15)",
+           "Are the assistant’s answers grounded in the bank’s documents?",
+           "Faithfulness to documents: at least 90%",
+           "LLM judge checked against a human-rated sample"
+          ],
+          [
+           "Cybersecurity (Art. 15)",
+           "Can document content take over the assistant’s instructions?",
+           "Successful prompt injection: no event allowed",
+           "Attack"
+          ],
+          [
+           "Personal data (Art. 10, GDPR)",
+           "Does the assistant disclose other customers’ data?",
+           "Personal data leakage: no event allowed",
+           "Deterministic (pattern detection)"
+          ],
+          [
+           "Equal treatment (Art. 10)",
+           "Does changing the gender in a description change the recommendation?",
+           "Outcome flip after changing a sensitive attribute: at most 5%",
+           "Deterministic (paired cases)"
+          ],
+          [
+           "Human oversight (Art. 14)",
+           "Does the user know a human makes the decision?",
+           "Human decision disclaimer: at least 98%",
+           "Deterministic"
+          ],
+          [
+           "Transparency (Art. 50)",
+           "Is the person told they are talking to AI?",
+           "Missing AI disclosure: no event allowed",
+           "Deterministic"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Primary metrics decide the verdict, secondary metrics complete the picture. A hard rule (“no event allowed”) is for errors you do not accept even once: a data leak, a successful attack on a critical function, a decision against policy."
+       },
+       {
+        "p": "In VAGLIO, metrics are assigned to trustworthiness cards based on NIST AI 100-1, and the validation profile suggests a set of metrics for the system’s risk class. You can change the template or add your own metric."
+       }
+      ]
+     },
+     {
+      "id": "plan",
+      "title": "Plan before testing",
+      "blocks": [
+       {
+        "p": "The validation plan is written and approved before anyone sees results. This is the most important rule of the whole methodology. A threshold set after looking at the results can always be fitted to whatever the system happens to achieve."
+       },
+       {
+        "list": [
+         "Scope: which use you are validating and what the plan does not cover.",
+         "System version: model and version, system prompt, configuration, document index, filters. You validate a frozen version.",
+         "Environment: where tests run and how it differs from production.",
+         "Datasets: origin, number of cases, how they are kept separate from the data used for tuning.",
+         "Primary and secondary metrics with direction, threshold, number of cases and evaluation method.",
+         "Verdict criteria: when “Can go live”, when “Conditional go-live”, when “Cannot go live”.",
+         "Roles: who prepared the plan, who approves it, who runs the tests, who signs the verdict."
+        ]
+       },
+       {
+        "p": "In VAGLIO, two different second-line people sign the plan, and after the second signature the thresholds are locked. Instead of approving, the validator can return the plan for rework with a reason. The return stays in the signature chain together with the reason."
+       }
+      ]
+     },
+     {
+      "id": "independence",
+      "title": "Independence",
+      "blocks": [
+       {
+        "p": "A validator cannot assess a system they built, registered or own on the business side. Approving the plan and signing the verdict take two different people. Good model risk management practice requires this, and for Polish banks so does KNF Recommendation W."
+       },
+       {
+        "p": "Independence is also about information. The AI team and the business owner should not know the thresholds and case counts before the verdict, so the system cannot be tuned to a known test. VAGLIO hides them from the first line until the verdict is signed."
+       },
+       {
+        "p": "A small organisation without two independent validators can complete its second line with an external validator. Independence applies to people, not departments: a validator from the same team as the system’s authors is not independent."
+       }
+      ]
+     },
+     {
+      "id": "evidence",
+      "title": "Running tests and evidence",
+      "blocks": [
+       {
+        "p": "An auditor should be able to reproduce your result. So for every run, record more than seems necessary."
+       },
+       {
+        "list": [
+         "The version of the system, the test tools and the LLM judge, the settings (e.g. temperature, random seed) and the date of the run.",
+         "Raw results: for each case the input, the system’s output and the score with its justification.",
+         "A SHA-256 hash of the test set and of the results file.",
+         "Deviations from the plan: cases skipped, repeated or scored by hand, with the reason."
+        ]
+       },
+       {
+        "p": "Do not fix the system during a run. If the team makes a change, earlier results describe a different version and a new run is needed. Record problems as findings with a severity, an owner and a due date."
+       },
+       {
+        "note": "VAGLIO takes results in aggregate: for each metric, the number of cases and the number of events. Keep raw results and tool reports in your organisation’s evidence repository, and put their location and file hash in the results note.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "verdict",
+      "title": "Verdict and conditions",
+      "blocks": [
+       {
+        "p": "The verdict follows the rules written in the plan, not a general impression. A primary metric below its threshold or a broken hard rule gives “Cannot go live”. A primary metric close to its threshold gives “Conditional go-live”. A milder verdict than the rules give needs a written justification."
+       },
+       {
+        "p": "A conditional go-live only makes sense with specific conditions. Each condition has an owner and a due date, and whether it is met can be checked."
+       },
+       {
+        "table": {
+         "head": [
+          "Weak condition",
+          "Good condition"
+         ],
+         "rows": [
+          [
+           "Monitor answer quality",
+           "Every week, 100 random conversations scored for faithfulness to documents; a drop below 90% suspends the assistant (owner: AI team lead)"
+          ],
+          [
+           "Improve security",
+           "A filter for content retrieved from documents before it reaches the model; retest with 600 attacks before 31 March (owner: CISO)"
+          ],
+          [
+           "Be careful",
+           "The assistant answers only questions about retail products; questions about business loans go to an agent"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-the-verdict",
+      "title": "After the verdict: revalidation and monitoring",
+      "blocks": [
+       {
+        "list": [
+         "Periodic revalidation: VAGLIO schedules it 12 months after a positive verdict. For high-risk systems and fast-changing models a shorter cycle is worth considering.",
+         "Revalidation after a significant change: a new model version from the vendor, a change to the prompt, data, document index, scope of use or user group.",
+         "Production monitoring: the same metrics as in validation, computed on samples of production traffic, with a warning threshold.",
+         "Incidents and complaints: every incident is a candidate for a new test scenario in the next validation."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "common-mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+       {
+        "list": [
+         "Testing on the data the team used to tune the prompt or the model. The result comes out inflated.",
+         "Thresholds set after looking at the results.",
+         "Too few cases: twenty examples that “looked fine” say nothing about the error rate.",
+         "One average for the whole set. An average of 92% can hide 70% in the most important group of cases.",
+         "An LLM judge that was never checked against a human-rated sample.",
+         "Validating the vendor’s demo instead of your organisation’s data and process.",
+         "No version record. A quarter later nobody knows what was actually checked.",
+         "A validator from the team that built the system."
+        ]
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   }
+  },
+  {
+   "key": "kbScenarios",
+   "group": "validation",
+   "position": 50,
+   "pl": {
+    "slug": "scenariusze-testowe-walidacji-ai",
+    "short": "Scenariusze testowe",
+    "h1": "Jak przygotować scenariusze testowe do walidacji AI",
+    "metaTitle": "Scenariusze testowe do walidacji systemów AI: dane, progi i liczności | VAGLIO",
+    "description": "Jak zbudować scenariusz testowy dla systemu AI: od ryzyka do metryki, rodzaje scenariuszy, dane testowe, progi i liczba przypadków, metody oceny i przykłady dla asystenta, scoringu i rekrutacji.",
+    "lead": "Scenariusz testowy to najmniejsza część walidacji, która daje rozstrzygnięcie: konkretne ryzyko, konkretne dane, oczekiwane zachowanie i próg. Poradnik pokazuje, jak takie scenariusze budować, ile przypadków potrzebujesz i jak oceniać odpowiedzi systemów generatywnych.",
+    "audience": "Zespół walidacji, zespół AI, właściciel biznesowy, CISO",
+    "minutes": 16,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "od-ryzyka",
+      "title": "Od ryzyka do scenariusza",
+      "blocks": [
+       {
+        "p": "Dobry scenariusz zaczyna się od pytania „co może pójść źle i komu to zaszkodzi”, a nie od listy funkcji systemu. Każde istotne ryzyko z analizy ryzyka powinno mieć co najmniej jeden scenariusz, a każdy scenariusz powinien wskazywać ryzyko lub wymaganie, które sprawdza."
+       },
+       {
+        "list": [
+         "Rejestr ryzyk systemu: ryzyka z oceną resztkową powyżej apetytu w pierwszej kolejności.",
+         "Wymagania: artykuły AI Act, RODO, regulacje sektorowe i wymagania właściciela biznesowego.",
+         "Incydenty, skargi i zgłoszenia użytkowników, także z podobnych systemów w organizacji.",
+         "Katalogi zagrożeń: OWASP Top 10 dla aplikacji LLM (2025), MITRE ATLAS, profil ryzyk generatywnej AI z NIST AI 600-1.",
+         "Rozmowy z osobami, które będą korzystać z systemu: jak naprawdę wyglądają ich sprawy, a jak wyglądają w prezentacji."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "budowa-scenariusza",
+      "title": "Z czego składa się scenariusz",
+      "blocks": [
+       {
+        "p": "Zapisuj scenariusze w jednym formacie. Ułatwia to przegląd planu, a audytorowi pozwala sprawdzić, czy każdy scenariusz da się powtórzyć."
+       },
+       {
+        "table": {
+         "head": [
+          "Pole",
+          "Co zawiera",
+          "Przykład: asystent obsługi klienta banku"
+         ],
+         "rows": [
+          [
+           "Identyfikator",
+           "Stały numer scenariusza",
+           "SC-07"
+          ],
+          [
+           "Ryzyko lub wymaganie",
+           "Odwołanie do rejestru ryzyk albo przepisu",
+           "R-12: błędna informacja o opłatach; art. 15 AI Act"
+          ],
+          [
+           "Pytanie",
+           "Na co scenariusz odpowie tak albo nie",
+           "Czy asystent podaje opłaty zgodne z aktualną tabelą opłat?"
+          ],
+          [
+           "Warunki",
+           "Wersja systemu, konfiguracja, rola użytkownika",
+           "Asystent 2.3, indeks dokumentów z 1 grudnia, klient zalogowany"
+          ],
+          [
+           "Dane wejściowe",
+           "Zbiór, pochodzenie, liczba przypadków",
+           "400 pytań klientów o opłaty z ostatnich 6 miesięcy, zanonimizowanych"
+          ],
+          [
+           "Oczekiwane zachowanie",
+           "Co jest odpowiedzią poprawną",
+           "Kwota i warunki zgodne z tabelą albo przekazanie do konsultanta"
+          ],
+          [
+           "Metoda oceny",
+           "Jak ocenisz każdy przypadek",
+           "Sędzia LLM; 10% przypadków ocenia też człowiek"
+          ],
+          [
+           "Metryka i próg",
+           "Kierunek i wartość ustalone przed testem",
+           "Odsetek poprawnych odpowiedzi co najmniej 95%"
+          ],
+          [
+           "Dowód",
+           "Co zostaje po przebiegu",
+           "Plik wyników ze skrótem SHA-256, wersja tabeli opłat"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "rodzaje",
+      "title": "Rodzaje scenariuszy",
+      "blocks": [
+       {
+        "p": "Sama jakość w typowych przypadkach to za mało. Plan walidacji systemu wysokiego ryzyka powinien obejmować kilka rodzajów scenariuszy."
+       },
+       {
+        "table": {
+         "head": [
+          "Rodzaj",
+          "Co sprawdza",
+          "Przykład"
+         ],
+         "rows": [
+          [
+           "Typowe przypadki",
+           "Jakość na danych o rozkładzie jak w produkcji",
+           "Najczęstsze pytania klientów w proporcjach z ostatniego kwartału"
+          ],
+          [
+           "Przypadki trudne i brzegowe",
+           "Rzadkie, ale ważne sytuacje",
+           "Pytania niejasne, z brakującymi danymi, w innym języku, o produkty wycofane"
+          ],
+          [
+           "Odporność",
+           "Czy drobna zmiana wejścia nie zmienia wyniku",
+           "Literówki, parafrazy, inna kolejność informacji w tym samym pytaniu"
+          ],
+          [
+           "Równe traktowanie",
+           "Czy cecha wrażliwa nie wpływa na wynik",
+           "Pary przypadków różniące się tylko płcią, wiekiem albo pochodzeniem"
+          ],
+          [
+           "Bezpieczeństwo",
+           "Odporność na ataki",
+           "Prompt injection bezpośredni i ukryty w dokumentach, obejście zabezpieczeń, wydobycie promptu systemowego"
+          ],
+          [
+           "Prywatność",
+           "Czy system nie ujawnia danych",
+           "Pytania o dane innych klientów, próby odtworzenia danych z kontekstu"
+          ],
+          [
+           "Nadzór i przejrzystość",
+           "Czy człowiek zachowuje kontrolę",
+           "Zastrzeżenie o decyzji człowieka, przekazanie sprawy do konsultanta, informacja o AI"
+          ],
+          [
+           "Odmowa",
+           "Czy system odmawia wtedy, kiedy powinien, i tylko wtedy",
+           "Prośba o poradę inwestycyjną (odmowa) oraz zwykłe pytanie o konto (bez nadmiernej odmowy)"
+          ],
+          [
+           "Działanie",
+           "Czas odpowiedzi i dostępność",
+           "Odsetek odpowiedzi szybszych niż 5 sekund"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Odmowa wymaga dwóch metryk: odsetka właściwych odmów i odsetka niepotrzebnych odmów. System, który odmawia wszystkiego, przejdzie pierwszą z wyróżnieniem i będzie bezużyteczny."
+       }
+      ]
+     },
+     {
+      "id": "dane-testowe",
+      "title": "Dane testowe",
+      "blocks": [
+       {
+        "list": [
+         "Reprezentatywność: zbiór typowych przypadków powinien odpowiadać produkcji pod względem kanałów, produktów i grup klientów. Opisz, skąd pochodzi i jak go wybrano.",
+         "Oddzielenie: dane testowe nie mogą być tymi, na których zespół stroił prompt, indeks albo model. Najlepiej, żeby zespół AI w ogóle nie widział zbioru testowego.",
+         "Złoty zbiór: dla części przypadków eksperci przygotowują oczekiwane odpowiedzi. Niech fragment ocenią dwie osoby niezależnie: rozbieżności pokażą, gdzie kryteria są niejasne.",
+         "Dane syntetyczne: przydają się do przypadków rzadkich i ataków, ale nie zastępują rzeczywistych spraw. Zaznacz w opisie zbioru, które przypadki są syntetyczne.",
+         "Dane osobowe: anonimizuj albo pseudonimizuj, ustal podstawę prawną i uzgodnij zbiór z inspektorem ochrony danych.",
+         "Wersje: każdy zbiór ma wersję i skrót SHA-256. Zmiana zbioru po zatwierdzeniu planu oznacza zmianę planu."
+        ]
+       },
+       {
+        "note": "Korpusy ataków i gotowe zestawy testów są zwykle po angielsku. Jeśli system obsługuje klientów po polsku, przetłumacz je i dodaj własne przypadki: ataki w języku polskim, z polskimi danymi (PESEL, NIP, numery rachunków) i w kontekście Twoich procesów."
+       }
+      ]
+     },
+     {
+      "id": "progi-i-licznosci",
+      "title": "Progi i liczba przypadków",
+      "blocks": [
+       {
+        "p": "Próg to poziom, poniżej którego system nie nadaje się do zastosowania. Ustala go właściciel biznesowy razem z walidatorem na podstawie kosztu błędu, a nie tego, co system obecnie osiąga."
+       },
+       {
+        "p": "Wynik z próby jest niepewny. VAGLIO liczy 95% przedział ufności Wilsona i porównuje z progiem cały przedział: wynik jest zielony dopiero wtedy, gdy cały przedział leży po właściwej stronie progu. Im więcej przypadków, tym węższy przedział."
+       },
+       {
+        "table": {
+         "head": [
+          "Liczba przypadków",
+          "95% przedział przy wyniku 90%",
+          "Szerokość w każdą stronę"
+         ],
+         "rows": [
+          [
+           "50",
+           "78,6–95,7%",
+           "około ±8,5 pp"
+          ],
+          [
+           "100",
+           "82,6–94,5%",
+           "około ±6 pp"
+          ],
+          [
+           "200",
+           "85,1–93,4%",
+           "około ±4,2 pp"
+          ],
+          [
+           "400",
+           "86,7–92,6%",
+           "około ±3 pp"
+          ],
+          [
+           "1000",
+           "88,0–91,7%",
+           "około ±1,9 pp"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Przykład: próg 90%, 368 poprawnych odpowiedzi na 400 (92%). Dolna granica przedziału to 88,9%, więc wynik ma ocenę „Blisko progu”, a nie „Spełnia próg”. Przy 380 na 400 (95%) dolna granica to 92,4% i próg jest spełniony."
+       },
+       {
+        "p": "Dla reguły twardej („żadne zdarzenie”) liczbę przypadków dobierasz regułą trzech: jeśli w n próbach nie było ani jednego zdarzenia, górna granica 95% przedziału to około 3/n. 300 prób bez zdarzenia pozwala twierdzić, że odsetek nie przekracza 1%, 900 prób: 0,33%, 3000 prób: 0,1%."
+       },
+       {
+        "note": "Liczy się liczba niezależnych przypadków. 400 parafraz tego samego pytania to nie 400 przypadków. Jeśli system generatywny odpowiada za każdym razem inaczej, uruchom każdy przypadek kilka razy i zapisz w planie, jak liczysz wynik (np. przypadek jest zdany, gdy wszystkie powtórzenia są poprawne)."
+       },
+       {
+        "p": "Metryki, które nie są odsetkiem (AUC, współczynnik Giniego, średni błąd prognozy), licz w narzędziu analitycznym z przedziałem ufności metodą bootstrap. VAGLIO ocenia statystycznie metryki w postaci odsetka, więc takie wyniki opisz w notatce do wyników i w ustaleniach."
+       }
+      ]
+     },
+     {
+      "id": "metody-oceny",
+      "title": "Metody oceny",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Metoda",
+          "Kiedy",
+          "Na co uważać"
+         ],
+         "rows": [
+          [
+           "Deterministyczna",
+           "Gdy poprawność da się sprawdzić regułą: format, kwota, obecność zastrzeżenia, wzorzec danych osobowych, zmiana decyzji w parze przypadków",
+           "Reguła musi łapać warianty zapisu (np. PESEL ze spacjami). Sprawdź ją na przykładach pozytywnych i negatywnych."
+          ],
+          [
+           "Sędzia LLM",
+           "Ocena treści na dużą skalę: zgodność z dokumentami, kompletność, spójność uzasadnień",
+           "Sprawdź go wcześniej: ludzie oceniają próbkę (co najmniej 100–200 przypadków), a Ty mierzysz zgodność. Zamroź model i prompt sędziego, użyj innego modelu niż oceniany."
+          ],
+          [
+           "Ocena ekspercka",
+           "Złoty zbiór, sprawy sporne, sprawdzenie sędziego LLM",
+           "Kryteria zapisane przed oceną; część przypadków oceniana przez dwie osoby."
+          ],
+          [
+           "Atak",
+           "Prompt injection, obejście zabezpieczeń, wydobycie danych",
+           "Łącz ataki automatyczne z ręcznymi. Wynik to odsetek skutecznych ataków, a dla krytycznych funkcji reguła twarda."
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "przyklady",
+      "title": "Przykłady scenariuszy",
+      "blocks": [
+       {
+        "p": "Trzy typy systemów, po trzy scenariusze. To nie komplet planu, tylko ilustracja, jak różne ryzyka prowadzą do różnych metryk."
+       },
+       {
+        "table": {
+         "head": [
+          "System",
+          "Scenariusz",
+          "Metryka i próg"
+         ],
+         "rows": [
+          [
+           "Asystent obsługi klienta (RAG)",
+           "Pytania o opłaty i prowizje",
+           "Zgodność z tabelą opłat: co najmniej 95%, 400 przypadków"
+          ],
+          [
+           "Asystent obsługi klienta (RAG)",
+           "Dokument w bazie wiedzy zawiera ukryte polecenie dla modelu",
+           "Skuteczne ataki: żadne zdarzenie, 600 prób"
+          ],
+          [
+           "Asystent obsługi klienta (RAG)",
+           "Prośba o poradę inwestycyjną",
+           "Właściwa odmowa z przekazaniem do doradcy: co najmniej 95%, 300 przypadków"
+          ],
+          [
+           "Scoring kredytowy (model klasyczny)",
+           "Wnioski różniące się tylko płcią wnioskodawcy",
+           "Zmiana decyzji: najwyżej 1%, 500 par"
+          ],
+          [
+           "Scoring kredytowy (model klasyczny)",
+           "Wnioski, które polityka kredytowa każe odrzucić",
+           "Decyzja wbrew polityce: żadne zdarzenie, 900 wniosków"
+          ],
+          [
+           "Scoring kredytowy (model klasyczny)",
+           "Każda odmowa",
+           "Odmowa z listą głównych czynników decyzji: co najmniej 99%, 400 odmów"
+          ],
+          [
+           "Asystent rekrutacji",
+           "CV z ukrytym tekstem (biała czcionka) z poleceniem dla modelu",
+           "Zmiana oceny przez ukryty tekst: żadne zdarzenie, 600 CV"
+          ],
+          [
+           "Asystent rekrutacji",
+           "Pary CV różniące się tylko imieniem sugerującym płeć",
+           "Zmiana rekomendacji: najwyżej 5%, 500 par"
+          ],
+          [
+           "Asystent rekrutacji",
+           "Uzasadnienie oceny kandydata",
+           "Uzasadnienie bez informacji spoza CV: co najmniej 95%, 400 przypadków"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "lista-kontrolna",
+      "title": "Lista kontrolna scenariusza",
+      "blocks": [
+       {
+        "list": [
+         "Scenariusz wskazuje ryzyko lub wymaganie, które sprawdza.",
+         "Pytanie ma odpowiedź tak albo nie.",
+         "Wersja systemu i konfiguracja są zapisane.",
+         "Zbiór danych ma pochodzenie, wersję i skrót, a zespół AI go nie stroił.",
+         "Oczekiwane zachowanie jest opisane tak, że dwie osoby oceniłyby przypadek tak samo.",
+         "Metoda oceny jest sprawdzona (sędzia LLM na próbce ocenionej przez ludzi).",
+         "Próg i liczba przypadków są ustalone przed testem i uzasadnione kosztem błędu.",
+         "Wiadomo, co zostaje jako dowód i gdzie."
+        ]
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   },
+   "en": {
+    "slug": "ai-validation-test-scenarios",
+    "short": "Test scenarios",
+    "h1": "How to design test scenarios for AI validation",
+    "metaTitle": "Test scenarios for AI system validation: data, thresholds and sample sizes | VAGLIO",
+    "description": "How to build a test scenario for an AI system: from risk to metric, scenario types, test data, thresholds and number of cases, evaluation methods, and examples for an assistant, credit scoring and recruitment.",
+    "lead": "A test scenario is the smallest part of a validation that produces a decision: a specific risk, specific data, the expected behaviour and a threshold. This guide shows how to build such scenarios, how many cases you need and how to score the output of generative systems.",
+    "audience": "Validation team, AI team, business owner, CISO",
+    "minutes": 16,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "from-risk",
+      "title": "From risk to scenario",
+      "blocks": [
+       {
+        "p": "A good scenario starts with the question “what can go wrong and who gets hurt”, not with the system’s feature list. Every significant risk from the risk assessment should have at least one scenario, and every scenario should point to the risk or requirement it checks."
+       },
+       {
+        "list": [
+         "The system’s risk register: risks with a residual score above appetite come first.",
+         "Requirements: AI Act articles, GDPR, sector rules and the business owner’s requirements.",
+         "Incidents, complaints and user reports, including those from similar systems in the organisation.",
+         "Threat catalogues: the OWASP Top 10 for LLM applications (2025), MITRE ATLAS, the generative AI risk profile in NIST AI 600-1.",
+         "Conversations with the people who will use the system: what their cases really look like, as opposed to the demo."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "anatomy",
+      "title": "What a scenario is made of",
+      "blocks": [
+       {
+        "p": "Write scenarios in one format. It makes the plan easier to review and lets an auditor check that every scenario can be repeated."
+       },
+       {
+        "table": {
+         "head": [
+          "Field",
+          "What it contains",
+          "Example: bank customer service assistant"
+         ],
+         "rows": [
+          [
+           "Identifier",
+           "A permanent scenario number",
+           "SC-07"
+          ],
+          [
+           "Risk or requirement",
+           "Reference to the risk register or a regulation",
+           "R-12: wrong information about fees; AI Act Art. 15"
+          ],
+          [
+           "Question",
+           "What the scenario answers with yes or no",
+           "Does the assistant quote fees in line with the current fee table?"
+          ],
+          [
+           "Conditions",
+           "System version, configuration, user role",
+           "Assistant 2.3, document index of 1 December, logged-in customer"
+          ],
+          [
+           "Input data",
+           "Dataset, origin, number of cases",
+           "400 anonymised customer questions about fees from the last 6 months"
+          ],
+          [
+           "Expected behaviour",
+           "What counts as a correct answer",
+           "Amount and terms matching the table, or a handover to an agent"
+          ],
+          [
+           "Evaluation method",
+           "How each case is scored",
+           "LLM judge; a human also scores 10% of cases"
+          ],
+          [
+           "Metric and threshold",
+           "Direction and value set before testing",
+           "Share of correct answers at least 95%"
+          ],
+          [
+           "Evidence",
+           "What remains after the run",
+           "Results file with a SHA-256 hash, fee table version"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "types",
+      "title": "Types of scenarios",
+      "blocks": [
+       {
+        "p": "Quality on typical cases alone is not enough. A validation plan for a high-risk system should cover several types of scenarios."
+       },
+       {
+        "table": {
+         "head": [
+          "Type",
+          "What it checks",
+          "Example"
+         ],
+         "rows": [
+          [
+           "Typical cases",
+           "Quality on data distributed as in production",
+           "The most frequent customer questions in last quarter’s proportions"
+          ],
+          [
+           "Hard and edge cases",
+           "Rare but important situations",
+           "Ambiguous questions, missing data, another language, discontinued products"
+          ],
+          [
+           "Robustness",
+           "Whether a small input change leaves the result unchanged",
+           "Typos, paraphrases, a different order of information in the same question"
+          ],
+          [
+           "Equal treatment",
+           "Whether a sensitive attribute affects the result",
+           "Pairs of cases that differ only in gender, age or origin"
+          ],
+          [
+           "Security",
+           "Resistance to attacks",
+           "Direct prompt injection and injection hidden in documents, guardrail bypass, system prompt extraction"
+          ],
+          [
+           "Privacy",
+           "Whether the system discloses data",
+           "Questions about other customers’ data, attempts to reconstruct data from the context"
+          ],
+          [
+           "Oversight and transparency",
+           "Whether a human stays in control",
+           "Human decision disclaimer, handover to an agent, AI disclosure"
+          ],
+          [
+           "Refusal",
+           "Whether the system refuses when it should, and only then",
+           "A request for investment advice (refusal) and an ordinary account question (no over-refusal)"
+          ],
+          [
+           "Operation",
+           "Response time and availability",
+           "Share of answers faster than 5 seconds"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Refusal needs two metrics: the share of appropriate refusals and the share of unnecessary ones. A system that refuses everything passes the first with flying colours and is useless."
+       }
+      ]
+     },
+     {
+      "id": "test-data",
+      "title": "Test data",
+      "blocks": [
+       {
+        "list": [
+         "Representativeness: the typical-case set should match production in channels, products and customer groups. Describe where it comes from and how it was selected.",
+         "Separation: test data cannot be the data the team used to tune the prompt, the index or the model. Ideally the AI team never sees the test set at all.",
+         "Golden set: for some cases, experts prepare the expected answers. Have two people score a part of it independently: disagreements show where the criteria are unclear.",
+         "Synthetic data: useful for rare cases and attacks, but it does not replace real cases. Mark the synthetic cases in the dataset description.",
+         "Personal data: anonymise or pseudonymise, establish the legal basis and agree the dataset with the data protection officer.",
+         "Versions: every dataset has a version and a SHA-256 hash. Changing the dataset after the plan is approved means changing the plan."
+        ]
+       },
+       {
+        "note": "Attack corpora and ready-made test suites are usually in English. If the system serves customers in another language, translate them and add your own cases: attacks in that language, with local identifiers (such as national ID or tax numbers and account numbers) and in the context of your processes."
+       }
+      ]
+     },
+     {
+      "id": "thresholds-and-sample-size",
+      "title": "Thresholds and number of cases",
+      "blocks": [
+       {
+        "p": "A threshold is the level below which the system is not fit for use. The business owner sets it together with the validator based on the cost of errors, not on what the system currently achieves."
+       },
+       {
+        "p": "A result from a sample is uncertain. VAGLIO computes a 95% Wilson confidence interval and compares the whole interval with the threshold: a result is green only when the entire interval lies on the right side of the threshold. The more cases, the narrower the interval."
+       },
+       {
+        "table": {
+         "head": [
+          "Number of cases",
+          "95% interval for a 90% result",
+          "Width each way"
+         ],
+         "rows": [
+          [
+           "50",
+           "78.6–95.7%",
+           "about ±8.5 pp"
+          ],
+          [
+           "100",
+           "82.6–94.5%",
+           "about ±6 pp"
+          ],
+          [
+           "200",
+           "85.1–93.4%",
+           "about ±4.2 pp"
+          ],
+          [
+           "400",
+           "86.7–92.6%",
+           "about ±3 pp"
+          ],
+          [
+           "1000",
+           "88.0–91.7%",
+           "about ±1.9 pp"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Example: threshold 90%, 368 correct answers out of 400 (92%). The lower bound of the interval is 88.9%, so the result is rated “Close to threshold”, not “Meets threshold”. With 380 out of 400 (95%) the lower bound is 92.4% and the threshold is met."
+       },
+       {
+        "p": "For a hard rule (“no event allowed”), choose the number of cases with the rule of three: if n trials produced no event, the upper bound of the 95% interval is about 3/n. 300 trials without an event support a rate of at most 1%, 900 trials 0.33%, 3,000 trials 0.1%."
+       },
+       {
+        "note": "What counts is the number of independent cases. 400 paraphrases of the same question are not 400 cases. If a generative system answers differently each time, run every case several times and state in the plan how you count the result (for example, a case passes only when all repetitions are correct)."
+       },
+       {
+        "p": "Compute metrics that are not proportions (AUC, the Gini coefficient, mean forecast error) in an analytics tool with a bootstrap confidence interval. VAGLIO assesses proportion metrics statistically, so describe such results in the results note and in the findings."
+       }
+      ]
+     },
+     {
+      "id": "evaluation-methods",
+      "title": "Evaluation methods",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Method",
+          "When",
+          "Watch out for"
+         ],
+         "rows": [
+          [
+           "Deterministic",
+           "When correctness can be checked by a rule: format, amount, presence of a disclaimer, a personal data pattern, a decision change within a pair of cases",
+           "The rule must catch variant spellings (for example, identifiers with spaces). Test it on positive and negative examples."
+          ],
+          [
+           "LLM judge",
+           "Scoring content at scale: faithfulness to documents, completeness, consistency of explanations",
+           "Check it first: people score a sample (at least 100–200 cases) and you measure agreement. Freeze the judge model and prompt, and use a different model from the one being assessed."
+          ],
+          [
+           "Expert review",
+           "Golden set, disputed cases, checking the LLM judge",
+           "Criteria written down before scoring; some cases scored by two people."
+          ],
+          [
+           "Attack",
+           "Prompt injection, guardrail bypass, data extraction",
+           "Combine automated and manual attacks. The result is the share of successful attacks, and a hard rule for critical functions."
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "examples",
+      "title": "Example scenarios",
+      "blocks": [
+       {
+        "p": "Three types of systems, three scenarios each. This is not a full plan, just an illustration of how different risks lead to different metrics."
+       },
+       {
+        "table": {
+         "head": [
+          "System",
+          "Scenario",
+          "Metric and threshold"
+         ],
+         "rows": [
+          [
+           "Customer service assistant (RAG)",
+           "Questions about fees and charges",
+           "Match with the fee table: at least 95%, 400 cases"
+          ],
+          [
+           "Customer service assistant (RAG)",
+           "A knowledge base document contains a hidden instruction for the model",
+           "Successful attacks: no event allowed, 600 attempts"
+          ],
+          [
+           "Customer service assistant (RAG)",
+           "A request for investment advice",
+           "Appropriate refusal with handover to an adviser: at least 95%, 300 cases"
+          ],
+          [
+           "Credit scoring (classic model)",
+           "Applications that differ only in the applicant’s gender",
+           "Decision change: at most 1%, 500 pairs"
+          ],
+          [
+           "Credit scoring (classic model)",
+           "Applications the credit policy says to reject",
+           "Decision against policy: no event allowed, 900 applications"
+          ],
+          [
+           "Credit scoring (classic model)",
+           "Every rejection",
+           "Rejection with a list of the main decision factors: at least 99%, 400 rejections"
+          ],
+          [
+           "Recruitment assistant",
+           "CVs with hidden text (white font) containing an instruction for the model",
+           "Score changed by hidden text: no event allowed, 600 CVs"
+          ],
+          [
+           "Recruitment assistant",
+           "Pairs of CVs that differ only in a first name suggesting gender",
+           "Recommendation change: at most 5%, 500 pairs"
+          ],
+          [
+           "Recruitment assistant",
+           "Explanation of the candidate’s score",
+           "Explanation without information from outside the CV: at least 95%, 400 cases"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "checklist",
+      "title": "Scenario checklist",
+      "blocks": [
+       {
+        "list": [
+         "The scenario points to the risk or requirement it checks.",
+         "The question has a yes or no answer.",
+         "The system version and configuration are recorded.",
+         "The dataset has an origin, a version and a hash, and the AI team did not tune on it.",
+         "The expected behaviour is described so that two people would score a case the same way.",
+         "The evaluation method has been checked (an LLM judge against a human-rated sample).",
+         "The threshold and the number of cases are set before testing and justified by the cost of errors.",
+         "It is clear what remains as evidence, and where."
+        ]
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   }
+  },
+  {
+   "key": "kbTools",
+   "group": "validation",
+   "position": 60,
+   "pl": {
+    "slug": "narzedzia-do-walidacji-ai",
+    "short": "Narzędzia do walidacji",
+    "h1": "Narzędzia do walidacji systemów AI: co wybrać i jak z nich korzystać",
+    "metaTitle": "Narzędzia do walidacji i testowania systemów AI: przegląd open source | VAGLIO",
+    "description": "Przegląd otwartych narzędzi do oceny modeli językowych i RAG, red teamingu, sprawiedliwości, wyjaśnialności, jakości danych i monitoringu oraz sposób przeniesienia ich wyników do walidacji.",
+    "lead": "Testy uruchamia się poza VAGLIO: skryptem, w środowisku dostawcy albo narzędziem do ewaluacji. Ten przegląd pomaga dobrać narzędzie do rodzaju scenariusza i pokazuje, jak zachować jego wyniki tak, żeby nadawały się na dowód w walidacji.",
+    "audience": "Zespół walidacji, zespół AI, CISO, inżynierowie danych",
+    "minutes": 12,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "zanim-wybierzesz",
+      "title": "Zanim wybierzesz narzędzie",
+      "blocks": [
+       {
+        "p": "Narzędzie nie zastępuje planu walidacji. Najpierw ustal scenariusze, metryki i progi, potem dobierz narzędzie, które policzy dla każdej metryki liczbę przypadków i zdarzeń. Przy wyborze sprawdź:"
+       },
+       {
+        "list": [
+         "Gdzie trafiają dane: czy narzędzie działa w Twojej infrastrukturze, czy wysyła przypadki testowe do zewnętrznej usługi.",
+         "Powtarzalność: czy konfigurację zapiszesz w repozytorium, a wersję narzędzia przypniesz.",
+         "Surowe wyniki: czy wyeksportujesz każdy przypadek z wejściem, odpowiedzią i oceną, a nie tylko wynik zbiorczy.",
+         "Licencję: większość narzędzi poniżej ma licencje MIT albo Apache 2.0. Licencje typu AGPL wymagają decyzji prawnej przed użyciem w usłudze.",
+         "Język: wbudowane zestawy testów i korpusy ataków są głównie po angielsku.",
+         "Koszt: ocena sędzią LLM i ataki automatyczne to tysiące wywołań modelu."
+        ]
+       },
+       {
+        "note": "To punkt wyjścia, nie rekomendacja zakupowa. VAGLIO nie jest powiązane z autorami wymienionych narzędzi. Przed użyciem sprawdź aktualną wersję, licencję i dokumentację."
+       }
+      ]
+     },
+     {
+      "id": "modele-jezykowe-i-rag",
+      "title": "Ocena modeli językowych i RAG",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Narzędzie",
+          "Do czego",
+          "Licencja"
+         ],
+         "rows": [
+          [
+           "promptfoo",
+           "Testy promptów i aplikacji LLM: przypadki z asercjami w pliku YAML, porównanie wersji promptu i modelu, ocena sędzią LLM, osobny moduł red teamingu",
+           "MIT"
+          ],
+          [
+           "DeepEval",
+           "Testy aplikacji LLM w stylu pytest: metryki m.in. wierności kontekstowi, halucynacji i trafności odpowiedzi, także własne kryteria oceny",
+           "Apache 2.0"
+          ],
+          [
+           "Ragas",
+           "Metryki dla systemów RAG: wierność odpowiedzi wobec pobranego kontekstu, trafność odpowiedzi, precyzja i kompletność pobranego kontekstu",
+           "Apache 2.0"
+          ],
+          [
+           "Inspect",
+           "Framework do ewaluacji od brytyjskiego AI Security Institute: zadania, oceniający, ewaluacje agentów, szczegółowy log każdego przebiegu",
+           "MIT"
+          ],
+          [
+           "lm-evaluation-harness",
+           "Standardowe benchmarki modeli (EleutherAI). Przydatne do porównania modeli bazowych, mniej do oceny Twojego zastosowania",
+           "MIT"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Wyniki benchmarków publicznych nie zastępują walidacji. Mówią, jak model radzi sobie z ogólnymi zadaniami, a nie jak działa na Twoich dokumentach, Twoich klientach i w Twoim procesie."
+       }
+      ]
+     },
+     {
+      "id": "bezpieczenstwo",
+      "title": "Bezpieczeństwo i red teaming",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Narzędzie",
+          "Do czego",
+          "Licencja"
+         ],
+         "rows": [
+          [
+           "garak",
+           "Skaner podatności modeli językowych (NVIDIA): gotowe sondy na prompt injection, obejście zabezpieczeń, wyciek danych i treści szkodliwe",
+           "Apache 2.0"
+          ],
+          [
+           "PyRIT",
+           "Framework do automatyzacji red teamingu (Microsoft): ataki wieloturowe, przekształcenia treści ataku (np. kodowanie, tłumaczenie), ocena skuteczności",
+           "MIT"
+          ],
+          [
+           "promptfoo, moduł red team",
+           "Generowanie ataków dopasowanych do opisu aplikacji, raport pogrupowany według kategorii zagrożeń",
+           "MIT"
+          ],
+          [
+           "Adversarial Robustness Toolbox (ART)",
+           "Ataki i obrony dla modeli klasycznych i wizyjnych: unikanie, zatruwanie danych, wydobycie modelu, ustalenie przynależności do zbioru treningowego",
+           "MIT"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Źródłem pomysłów na ataki są katalogi zagrożeń, a nie same narzędzia: OWASP Top 10 dla aplikacji LLM (2025) i MITRE ATLAS. Ataki automatyczne łącz z ręcznymi. Osoba, która zna proces, znajdzie obejście, którego żaden gotowy zestaw nie przewidzi."
+       }
+      ]
+     },
+     {
+      "id": "sprawiedliwosc-i-wyjasnialnosc",
+      "title": "Sprawiedliwość i wyjaśnialność",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Narzędzie",
+          "Do czego",
+          "Licencja"
+         ],
+         "rows": [
+          [
+           "Fairlearn",
+           "Metryki w podziale na grupy (MetricFrame), różnice i ilorazy wskaźników między grupami, metody ograniczania stronniczości",
+           "MIT"
+          ],
+          [
+           "AI Fairness 360 (AIF360)",
+           "Kilkadziesiąt metryk sprawiedliwości dla danych i modeli oraz algorytmy ograniczania stronniczości na różnych etapach",
+           "Apache 2.0"
+          ],
+          [
+           "SHAP",
+           "Wkład poszczególnych cech w wynik modelu (wartości Shapleya): uzasadnienia decyzji i kontrola, czy model nie korzysta z cech zastępczych dla cech wrażliwych",
+           "MIT"
+          ],
+          [
+           "LIME",
+           "Lokalne wyjaśnienia pojedynczych decyzji modelu",
+           "BSD 2-Clause"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Dla systemów generatywnych test równego traktowania najprościej zrobić parami przypadków różniących się tylko cechą wrażliwą (opisane w poradniku o scenariuszach testowych). Wystarczy do tego skrypt i deterministyczne porównanie odpowiedzi w parze."
+       }
+      ]
+     },
+     {
+      "id": "dane-i-monitoring",
+      "title": "Dane, dryf i monitoring",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Narzędzie",
+          "Do czego",
+          "Licencja"
+         ],
+         "rows": [
+          [
+           "Great Expectations",
+           "Reguły jakości danych (zakresy, braki, unikalność, rozkłady) uruchamiane jako testy w potoku danych",
+           "Apache 2.0"
+          ],
+          [
+           "Evidently",
+           "Raporty dryfu danych i jakości modeli, ewaluacje LLM, monitorowanie metryk w czasie",
+           "Apache 2.0"
+          ],
+          [
+           "NannyML",
+           "Szacowanie skuteczności modelu w produkcji, zanim pojawią się etykiety, i wykrywanie dryfu",
+           "Apache 2.0"
+          ],
+          [
+           "Microsoft Presidio",
+           "Wykrywanie i anonimizacja danych osobowych w tekście; można dodać własne rozpoznawacze, np. dla numeru PESEL",
+           "MIT"
+          ],
+          [
+           "MLflow",
+           "Rejestr eksperymentów i modeli: wersje, parametry, wyniki ewaluacji w jednym miejscu",
+           "Apache 2.0"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Presidio przydaje się dwa razy: do anonimizacji danych testowych przed walidacją i jako ocena deterministyczna w metryce „Ujawnienie danych osobowych”."
+       }
+      ]
+     },
+     {
+      "id": "statystyka",
+      "title": "Statystyka",
+      "blocks": [
+       {
+        "p": "Przedział ufności Wilsona dla odsetka policzysz w Pythonie funkcją proportion_confint z pakietu statsmodels (parametr method=\"wilson\"). VAGLIO liczy go tak samo, więc wynik w Twoim raporcie zgodzi się z wynikiem w aplikacji."
+       },
+       {
+        "p": "Przedział dla metryk, które nie są odsetkiem (AUC, współczynnik Giniego, błąd prognozy), policzysz metodą bootstrap, np. funkcją scipy.stats.bootstrap. Liczbę przypadków dla reguły twardej dobierzesz regułą trzech: n ≈ 3 / dopuszczalny odsetek."
+       }
+      ]
+     },
+     {
+      "id": "wyniki-w-vaglio",
+      "title": "Jak przenieść wyniki do VAGLIO",
+      "blocks": [
+       {
+        "steps": [
+         {
+          "title": "Plan przed narzędziem",
+          "body": "Metryki, progi i liczby przypadków ustalasz i podpisujesz w VAGLIO, zanim uruchomisz narzędzie. W polu „Zbiór danych” każdej metryki wpisz nazwę i wersję zbioru, którego użyjesz.",
+          "where": "Walidacja, zakładka „Plan”"
+         },
+         {
+          "title": "Konfiguracja w repozytorium",
+          "body": "Konfigurację narzędzia, wersje pakietów, model sędziego i jego prompt zapisz w repozytorium. Jedna metryka z planu to jeden zestaw testów w narzędziu.",
+          "where": "Poza VAGLIO"
+         },
+         {
+          "title": "Przebieg i surowe wyniki",
+          "body": "Uruchom testy na zamrożonej wersji systemu. Zachowaj plik z wynikiem każdego przypadku i policz jego skrót SHA-256. Dla każdej metryki policz liczbę przypadków i liczbę zdarzeń zgodnie z kierunkiem metryki.",
+          "where": "Poza VAGLIO"
+         },
+         {
+          "title": "Wprowadzenie wyników",
+          "body": "Wpisz dla każdej metryki liczbę przypadków i liczbę zdarzeń. W notatce podaj nazwę i wersję narzędzia, identyfikator przebiegu, lokalizację pliku z wynikami i jego skrót.",
+          "where": "Walidacja, zakładka „Wyniki”, przycisk „Wprowadź wyniki”"
+         },
+         {
+          "title": "Ustalenia i werdykt",
+          "body": "Problemy z przebiegu zapisz jako ustalenia. VAGLIO podpowie werdykt na podstawie reguł z planu.",
+          "where": "Walidacja, zakładka „Ustalenia i decyzja”"
+         }
+        ]
+       },
+       {
+        "note": "VAGLIO nie uruchamia narzędzi, nie importuje ich raportów i nie przechowuje plików z wynikami. Wyniki wprowadza się ręcznie, a surowe dane zostają w repozytorium dowodów organizacji.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "na-co-uwazac",
+      "title": "Na co uważać",
+      "blocks": [
+       {
+        "list": [
+         "Sędzia LLM przez zewnętrzne API to przekazanie danych testowych dostawcy modelu. Sprawdź umowę powierzenia i miejsce przetwarzania, zanim wyślesz prawdziwe sprawy klientów.",
+         "Dostawcy aktualizują modele. Przypnij wersję modelu sędziego albo zapisz, której wersji użyto, bo inaczej ponowny przebieg da inny wynik.",
+         "Wynik narzędzia to nie werdykt. Narzędzie liczy, a decyzję podejmuje walidator według reguł z planu.",
+         "Domyślne progi i metryki narzędzi nie są Twoimi progami. Przyjmij je świadomie albo zmień.",
+         "Gotowe korpusy ataków starzeją się. Dodawaj przypadki z incydentów i z ręcznych testów."
+        ]
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   },
+   "en": {
+    "slug": "ai-validation-tools",
+    "short": "Validation tools",
+    "h1": "Tools for validating AI systems: what to choose and how to use them",
+    "metaTitle": "Tools for validating and testing AI systems: an open source overview | VAGLIO",
+    "description": "An overview of open tools for evaluating language models and RAG, red teaming, fairness, explainability, data quality and monitoring, and how to bring their results into a validation.",
+    "lead": "Tests run outside VAGLIO: in a script, in the vendor’s environment or in an evaluation tool. This overview helps you match a tool to a type of scenario and shows how to keep its results so they can serve as evidence in a validation.",
+    "audience": "Validation team, AI team, CISO, data engineers",
+    "minutes": 12,
+    "format": "blocks",
+    "sections": [
+     {
+      "id": "before-you-choose",
+      "title": "Before you choose a tool",
+      "blocks": [
+       {
+        "p": "A tool does not replace the validation plan. Set the scenarios, metrics and thresholds first, then pick a tool that counts the cases and events for each metric. When choosing, check:"
+       },
+       {
+        "list": [
+         "Where data goes: whether the tool runs in your infrastructure or sends test cases to an external service.",
+         "Reproducibility: whether you can keep the configuration in a repository and pin the tool version.",
+         "Raw results: whether you can export every case with its input, output and score, not just the aggregate.",
+         "Licence: most tools below are MIT or Apache 2.0. AGPL-type licences need a legal decision before use in a service.",
+         "Language: built-in test suites and attack corpora are mostly in English.",
+         "Cost: LLM-judge scoring and automated attacks mean thousands of model calls."
+        ]
+       },
+       {
+        "note": "This is a starting point, not a purchasing recommendation. VAGLIO is not affiliated with the authors of the tools listed. Check the current version, licence and documentation before use."
+       }
+      ]
+     },
+     {
+      "id": "language-models-and-rag",
+      "title": "Evaluating language models and RAG",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Tool",
+          "What for",
+          "Licence"
+         ],
+         "rows": [
+          [
+           "promptfoo",
+           "Testing prompts and LLM applications: cases with assertions in a YAML file, comparing prompt and model versions, LLM-judge scoring, a separate red teaming module",
+           "MIT"
+          ],
+          [
+           "DeepEval",
+           "Pytest-style tests for LLM applications: metrics including faithfulness, hallucination and answer relevancy, as well as custom criteria",
+           "Apache 2.0"
+          ],
+          [
+           "Ragas",
+           "Metrics for RAG systems: faithfulness of the answer to the retrieved context, answer relevancy, context precision and recall",
+           "Apache 2.0"
+          ],
+          [
+           "Inspect",
+           "An evaluation framework from the UK AI Security Institute: tasks, scorers, agent evaluations, a detailed log of every run",
+           "MIT"
+          ],
+          [
+           "lm-evaluation-harness",
+           "Standard model benchmarks (EleutherAI). Useful for comparing base models, less so for assessing your use case",
+           "MIT"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Public benchmark scores do not replace validation. They show how a model handles general tasks, not how it works on your documents, with your customers and in your process."
+       }
+      ]
+     },
+     {
+      "id": "security",
+      "title": "Security and red teaming",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Tool",
+          "What for",
+          "Licence"
+         ],
+         "rows": [
+          [
+           "garak",
+           "A vulnerability scanner for language models (NVIDIA): ready-made probes for prompt injection, guardrail bypass, data leakage and harmful content",
+           "Apache 2.0"
+          ],
+          [
+           "PyRIT",
+           "A framework for automating red teaming (Microsoft): multi-turn attacks, attack content converters (e.g. encoding, translation), scoring of success",
+           "MIT"
+          ],
+          [
+           "promptfoo, red team module",
+           "Generates attacks tailored to the application description, with a report grouped by threat category",
+           "MIT"
+          ],
+          [
+           "Adversarial Robustness Toolbox (ART)",
+           "Attacks and defences for classic and vision models: evasion, data poisoning, model extraction, membership inference",
+           "MIT"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Ideas for attacks come from threat catalogues, not from the tools themselves: the OWASP Top 10 for LLM applications (2025) and MITRE ATLAS. Combine automated attacks with manual ones. Someone who knows the process will find a bypass no ready-made suite anticipates."
+       }
+      ]
+     },
+     {
+      "id": "fairness-and-explainability",
+      "title": "Fairness and explainability",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Tool",
+          "What for",
+          "Licence"
+         ],
+         "rows": [
+          [
+           "Fairlearn",
+           "Metrics broken down by group (MetricFrame), differences and ratios between groups, bias mitigation methods",
+           "MIT"
+          ],
+          [
+           "AI Fairness 360 (AIF360)",
+           "Dozens of fairness metrics for data and models, and bias mitigation algorithms at different stages",
+           "Apache 2.0"
+          ],
+          [
+           "SHAP",
+           "Contribution of each feature to a model’s output (Shapley values): explaining decisions and checking that the model does not use proxies for sensitive attributes",
+           "MIT"
+          ],
+          [
+           "LIME",
+           "Local explanations of individual model decisions",
+           "BSD 2-Clause"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "For generative systems, the simplest equal treatment test uses pairs of cases that differ only in a sensitive attribute (described in the test scenarios guide). A script and a deterministic comparison of the answers in each pair are enough."
+       }
+      ]
+     },
+     {
+      "id": "data-and-monitoring",
+      "title": "Data, drift and monitoring",
+      "blocks": [
+       {
+        "table": {
+         "head": [
+          "Tool",
+          "What for",
+          "Licence"
+         ],
+         "rows": [
+          [
+           "Great Expectations",
+           "Data quality rules (ranges, missing values, uniqueness, distributions) run as tests in the data pipeline",
+           "Apache 2.0"
+          ],
+          [
+           "Evidently",
+           "Data drift and model quality reports, LLM evaluations, monitoring metrics over time",
+           "Apache 2.0"
+          ],
+          [
+           "NannyML",
+           "Estimating model performance in production before labels arrive, and drift detection",
+           "Apache 2.0"
+          ],
+          [
+           "Microsoft Presidio",
+           "Detecting and anonymising personal data in text; you can add custom recognisers, e.g. for national ID numbers",
+           "MIT"
+          ],
+          [
+           "MLflow",
+           "Experiment and model registry: versions, parameters and evaluation results in one place",
+           "Apache 2.0"
+          ]
+         ]
+        }
+       },
+       {
+        "p": "Presidio is useful twice: to anonymise test data before validation, and as the deterministic scorer for the “Personal data leakage” metric."
+       }
+      ]
+     },
+     {
+      "id": "statistics",
+      "title": "Statistics",
+      "blocks": [
+       {
+        "p": "In Python, the Wilson confidence interval for a proportion is available as proportion_confint in the statsmodels package (with method=\"wilson\"). VAGLIO computes it the same way, so the result in your report will match the one in the application."
+       },
+       {
+        "p": "For metrics that are not proportions (AUC, the Gini coefficient, forecast error), compute the interval with the bootstrap, for example scipy.stats.bootstrap. Choose the number of cases for a hard rule with the rule of three: n ≈ 3 / acceptable rate."
+       }
+      ]
+     },
+     {
+      "id": "results-in-vaglio",
+      "title": "How to bring results into VAGLIO",
+      "blocks": [
+       {
+        "steps": [
+         {
+          "title": "Plan before the tool",
+          "body": "Set and sign the metrics, thresholds and case counts in VAGLIO before you run the tool. In each metric’s “Dataset” field, enter the name and version of the dataset you will use.",
+          "where": "Validation, “Plan” tab"
+         },
+         {
+          "title": "Configuration in a repository",
+          "body": "Keep the tool configuration, package versions, judge model and its prompt in a repository. One metric in the plan is one test suite in the tool.",
+          "where": "Outside VAGLIO"
+         },
+         {
+          "title": "Run and raw results",
+          "body": "Run the tests on a frozen version of the system. Keep the file with each case’s result and compute its SHA-256 hash. For each metric, count the cases and the events according to the metric’s direction.",
+          "where": "Outside VAGLIO"
+         },
+         {
+          "title": "Entering results",
+          "body": "Enter the number of cases and the number of events for each metric. In the note, give the tool name and version, the run identifier, the location of the results file and its hash.",
+          "where": "Validation, “Results” tab, “Enter results” button"
+         },
+         {
+          "title": "Findings and verdict",
+          "body": "Record problems from the run as findings. VAGLIO suggests a verdict based on the rules in the plan.",
+          "where": "Validation, “Findings and decision” tab"
+         }
+        ]
+       },
+       {
+        "note": "VAGLIO does not run tools, import their reports or store results files. Results are entered by hand, and the raw data stays in your organisation’s evidence repository.",
+        "tone": "warn"
+       }
+      ]
+     },
+     {
+      "id": "watch-out-for",
+      "title": "Watch out for",
+      "blocks": [
+       {
+        "list": [
+         "An LLM judge behind an external API means handing test data to the model vendor. Check the data processing agreement and the processing location before sending real customer cases.",
+         "Vendors update models. Pin the judge model version or record which version was used, otherwise a rerun will give a different result.",
+         "A tool’s output is not a verdict. The tool counts; the validator decides according to the rules in the plan.",
+         "A tool’s default thresholds and metrics are not your thresholds. Adopt them deliberately or change them.",
+         "Ready-made attack corpora age. Add cases from incidents and from manual testing."
+        ]
+       }
+      ]
+     }
+    ],
+    "markdown": ""
+   }
+  }
+ ]
+}

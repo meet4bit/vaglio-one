@@ -1,0 +1,31 @@
+/* Baza wiedzy w panelu zespołu (KbList, KbEditor, KbBlocks). Kolory i promienie z tokens.css. */
+.kb-badge-gap { margin-left: 6px; margin-top: 4px; }
+.kb-actions { gap: 8px; flex-wrap: wrap; }
+.kb-bar { gap: 12px; flex-wrap: wrap; align-items: flex-end; border-bottom: 1px solid var(--color-divider); }
+.kb-bar .tabs { border-bottom: 0; }
+
+/* Przełącznik dwóch stanów (Bloki | Markdown, Edycja | Podgląd) na jasnym tle */
+.kb-switch { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-sm); background: var(--color-primary-soft); }
+.kb-switch button { border: 0; background: transparent; font: inherit; font-size: 0.86rem; padding: 6px 14px; border-radius: calc(var(--radius-sm) - 2px); color: var(--color-subtle-foreground); cursor: pointer; min-height: 32px; }
+.kb-switch button[aria-pressed='true'] { background: var(--color-primary); color: #fff; font-weight: 600; }
+.kb-switch button:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 1px; }
+
+.kb-format { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--color-divider); }
+.kb-format-label { font-size: 0.95rem; font-weight: 600; color: var(--color-foreground); }
+.kb-md { min-height: 520px; font-size: 0.86rem; line-height: 1.55; tab-size: 2; }
+.kb-help { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.kb-over { color: var(--color-warn); font-weight: 600; }
+
+.kb-section { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 14px 16px; margin: 0; display: flex; flex-direction: column; gap: 12px; background: var(--color-surface); }
+.kb-block { border-left: 3px solid var(--color-primary-soft); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 8px; }
+.kb-tools { gap: 4px; }
+.kb-add { gap: 6px; flex-wrap: wrap; align-items: center; }
+.kb-steps-edit { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.kb-steps-edit > li { border: 1px dashed var(--color-border); border-radius: var(--radius-sm); padding: 10px 12px; }
+.kb-steps-edit > li:last-child { border: 0; padding: 0; }
+.stack-sm { display: flex; flex-direction: column; gap: 8px; }
+
+/* Podgląd: strona publiczna w ramce panelu */
+.kb-preview { border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; background: #fff; }
+.kb-preview .lp-root { min-height: 0; }
+.kb-preview-note { padding: 10px 16px; border-top: 1px solid var(--color-divider); margin: 0; }

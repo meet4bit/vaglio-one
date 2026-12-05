@@ -1,0 +1,71 @@
+/* Tokeny projektu VAGLIO (jasny i ciemny motyw) */
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-background: #F7F5FB;
+  --color-surface: #FFFFFF;
+  --color-surface-sunken: #F1EEF7;
+  --color-foreground: #15191F;
+  --color-muted-foreground: #5A6270;
+  --color-subtle-foreground: #3D4450;
+  --color-border: #CFC8DD;
+  --color-divider: #E7E3F0;
+  --color-primary: #5639C2;
+  --color-primary-hover: #432C9E;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-soft: #F4F0FF;
+  --color-focus-ring: #5639C2;
+  --color-pass: #1E7A4A;
+  --color-pass-bg: #D3F2E1;
+  --color-warn: #7A5600;
+  --color-warn-bg: #FFF1C2;
+  --color-fail: #B4232F;
+  --color-fail-bg: #FFDCDC;
+  --color-info: #4B35A8;
+  --color-info-bg: #ECE6FF;
+  --color-neutral-bg: #EFECF5;
+  --color-threshold: #D9772B;
+  --color-interval: #A99BEA;
+  --color-nav-bg: #1C1533;
+  --color-nav-fg: #B8B2CC;
+  --color-nav-active: #2E2550;
+  --color-peach-bg: #FFE3CF;
+  --color-peach: #8A3B0E;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-full: 999px;
+  --shadow-card: 0 1px 2px rgba(28, 21, 51, 0.06);
+}
+
+.dark {
+  --color-background: #12101C;
+  --color-surface: #1B1829;
+  --color-surface-sunken: #16131F;
+  --color-foreground: #F4F0FF;
+  --color-muted-foreground: #A3ADBA;
+  --color-subtle-foreground: #C3CBD5;
+  --color-border: #403A55;
+  --color-divider: #2B2638;
+  --color-primary: #BFA9FF;
+  --color-primary-hover: #C3B6FA;
+  --color-primary-foreground: #1A1233;
+  --color-primary-soft: #231C3D;
+  --color-pass: #8FDCB2;
+  --color-pass-bg: #173326;
+  --color-warn: #FFD97A;
+  --color-warn-bg: #3A3010;
+  --color-fail: #FF9F9F;
+  --color-fail-bg: #401A1F;
+  --color-info: #C9B8FF;
+  --color-info-bg: #2A2150;
+  --color-neutral-bg: #25212F;
+  --color-threshold: #FFB98A;
+  --color-nav-bg: #0E0B18;
+  --color-nav-active: #231C3D;
+  --color-focus-ring: #BFA9FF;
+  --color-peach-bg: #3A2416;
+  --color-peach: #FFC59E;
+  --shadow-card: none;
+}
