@@ -18,7 +18,7 @@ router = APIRouter(prefix="/public", tags=["public"])
 _hits: dict[str, deque] = defaultdict(deque)
 LIMIT, WINDOW = 5, 600  # najwyżej 5 żądań z jednego adresu w 10 minut
 MAX_TRACKED = 10_000    # górna granica pamięci licznika (pierwsza linia obrony to limit_req w nginx)
-EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+EMAIL = re.compile(r"^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$")
 
 # Niezależnie od IP (wiele adresów IPv6, botnet): liczniki godzinowe dla całego serwisu (_under_global_cap)
 _global_alerted: dict[str, float] = {}

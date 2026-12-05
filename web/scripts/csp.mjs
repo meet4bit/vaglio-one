@@ -20,7 +20,7 @@ const htmlFiles = (dir) => readdirSync(dir).flatMap((name) => {
 const hashes = new Set()
 for (const file of htmlFiles(dist)) {
   const html = readFileSync(file, 'utf8')
-  for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+  for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script\s*>/gi)) {
     const attrs = m[1] || ''
     if (/\ssrc=/.test(attrs) || /type=["']application\/(ld\+)?json["']/.test(attrs)) continue
     if (!m[2].trim()) continue

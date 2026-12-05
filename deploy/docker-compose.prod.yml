@@ -75,6 +75,7 @@ x-firebase-key: &firebase-key
 
 services:
   db:
+    networks: [back]
     <<: *hardening
     image: postgres:17-alpine
     environment:
@@ -93,6 +94,7 @@ services:
 
   # Migracje i kotwice: jedyny proces z poświadczeniami właściciela tabel; kończy się przed startem API
   migrate:
+    networks: [back]
     build: { context: ../api, target: prod }
     image: vaglio-api:${RELEASE:-latest}
     command: ["migrate"]
@@ -110,6 +112,7 @@ services:
       db: { condition: service_healthy }
 
   api:
+    networks: [front, back]
     <<: *hardening
     image: vaglio-api:${RELEASE:-latest}
     cap_drop: ["ALL"]
@@ -127,6 +130,7 @@ services:
 
   # Front aplikacji (i admin.html panelu operatora); /api/ przekazuje do kontenera api
   web:
+    networks: [front]
     <<: *hardening
     build:
       context: ../web
@@ -150,6 +154,7 @@ services:
 
   # API panelu operatora (/platform/*): każde żądanie z JWT Cloudflare Access i tokenem konta vaglio-admin
   platform-api:
+    networks: [front, back]
     <<: *hardening
     image: vaglio-api:${RELEASE:-latest}
     command: ["platform"]
@@ -172,6 +177,7 @@ services:
   # Przypomnienia o licencjach (tylko przy LICENSE_ENFORCEMENT=true):
   #   docker compose ... run --rm reminders     (np. z crona raz dziennie)
   reminders:
+    networks: [back]
     image: vaglio-api:${RELEASE:-latest}
     command: ["reminders"]
     profiles: ["tools"]
@@ -183,6 +189,11 @@ services:
       - *firebase-key
     depends_on:
       db: { condition: service_healthy }
+
+# Dwie sieci: kontener web (jedyny wystawiony na ruch z zewnątrz) widzi tylko API, nie bazę
+networks:
+  front:
+  back:
 
 volumes:
   db-data:

@@ -3,6 +3,7 @@
 Logika uprawnień nie zależy od SDK Firebase: dostaje tylko `uid` i `tid`.
 Zamiana na Cognito lub Keycloak oznacza zmianę tej jednej klasy.
 """
+import logging
 import os
 import time
 from dataclasses import dataclass
@@ -11,6 +12,11 @@ import firebase_admin
 from firebase_admin import auth as fb_auth
 
 from app.config import settings
+
+log = logging.getLogger("vaglio.auth")
+# Stan unieważnienia sesji na osobę: (kiedy pobrano, tokeny ważne od [s], konto wyłączone)
+REVOCATION_TTL = 60.0
+_revocations: dict[str, tuple[float, float, bool]] = {}
 
 
 @dataclass
@@ -49,9 +55,34 @@ class FirebaseIdentity:
         # W trybie emulatora SDK nie sprawdza też wygaśnięcia, więc robimy to sami
         if self.emulator and float(claims.get("exp", 0)) < time.time():
             raise IdentityError("token expired")
+        self._check_not_revoked(claims)
         fb = claims.get("firebase") or {}
         return Identity(uid=claims["uid"], tenant_id=claims.get("tid"), email=claims.get("email"),
                         second_factor=fb.get("sign_in_second_factor"))
+
+    def _check_not_revoked(self, claims: dict) -> None:
+        """Token wydany przed unieważnieniem sesji (reset hasła, zmiana drugiego składnika, wyłączenie konta) nie
+        działa do końca swojej godziny. Stan konta pobieramy z Firebase najwyżej raz na REVOCATION_TTL sekund
+        na osobę. Gdy Firebase chwilowo nie odpowiada, zostaje ostatni znany stan (albo sam podpis tokenu):
+        awaria Google nie wylogowuje wszystkich, a unieważnienie zaczyna działać po powrocie usługi."""
+        uid = claims["uid"]
+        now = time.time()
+        cached = _revocations.get(uid)
+        if cached is None or now - cached[0] > REVOCATION_TTL:
+            try:
+                user = fb_auth.get_user(uid)
+                cached = (now, (user.tokens_valid_after_timestamp or 0) / 1000, bool(user.disabled))
+            except fb_auth.UserNotFoundError:
+                raise IdentityError("user not found") from None
+            except Exception:
+                log.warning("stan konta w Firebase niedostępny: sprawdzenie unieważnienia pominięte")
+                cached = cached or (now, 0.0, False)
+            if len(_revocations) > 10_000:
+                _revocations.clear()
+            _revocations[uid] = cached
+        _, valid_after, disabled = cached
+        if disabled or float(claims.get("auth_time", 0)) < valid_after:
+            raise IdentityError("token revoked")
 
     # Operacje administracyjne (zakładanie kont przez zaproszenie)
     def ensure_user(self, uid: str, email: str, password: str, display_name: str, tenant_id: str) -> None:

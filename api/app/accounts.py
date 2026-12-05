@@ -25,7 +25,7 @@ ROLES = ("admin", "manager", "user", "auditor", "business_owner")
 LINES = ("1", "2", "3", "organ")
 CAPABILITIES = ("validator", "risk", "security", "compliance", "dpo", "committee")
 SECTORS = ("bank", "financial", "other")
-EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+EMAIL = re.compile(r"^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$")
 
 ROLE_LABELS = {
     "pl": {"admin": "Administrator", "manager": "Kierownik", "user": "Użytkownik", "auditor": "Audytor",
@@ -69,7 +69,7 @@ def check_assignment(role: str, line: str | None, capabilities: list[str]) -> No
 
 def normalize_email(email: str) -> str:
     email = (email or "").strip().lower()
-    if not EMAIL.match(email) or len(email) > 200:
+    if len(email) > 200 or not EMAIL.match(email):
         raise AccountError("invalid_email")
     return email
 

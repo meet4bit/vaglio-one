@@ -124,6 +124,10 @@ def can_lower_severity(me, old: str, new: str) -> bool:
     return is_security_manager(me) or (authz.is_l2(me) and authz.has(me, "security"))
 
 
+def _may_skip_freeze(me) -> bool:
+    return is_security_manager(me) or (authz.is_l2(me) and authz.has(me, "security"))
+
+
 def _aware(dt: datetime | None) -> datetime | None:
     """Data bez strefy czasowej traktowana jako UTC (zamiast błędu porównania naive/aware)."""
     if dt is not None and dt.tzinfo is None:
@@ -261,6 +265,10 @@ def create_incident(body: IncidentIn, ctx: Ctx = Depends(get_ctx)):
         if m is None or m.system_id != s.id:
             raise ApiError(422, "invalid_monitor")
     freeze = body.freeze_system if body.freeze_system is not None else body.severity in ("high", "critical")
+    # SOD-12: przy ważności wysokiej i krytycznej z zamrożenia może zrezygnować tylko bezpieczeństwo (2. linia
+    # z uprawnieniem `security`), nie zgłaszający, który bywa zespołem tego samego systemu
+    if body.severity in ("high", "critical") and not _may_skip_freeze(ctx.me):
+        freeze = True
     inc = Incident(tenant_id=ctx.tenant_id, ref=next_ref(ctx.db, Incident, f"INC-{t.year}-", 3), system_id=s.id,
                    monitor_id=body.monitor_id, title=body.title, what_happened=body.what_happened,
                    severity=body.severity, source=body.source, detected_at=detected, aware_at=aware,
@@ -301,6 +309,11 @@ def update_incident(incident_id: uuid.UUID, body: IncidentPatch, ctx: Ctx = Depe
         # Historia prowadzących w dzienniku audytu: na niej opiera się SOD-13 przy zamknięciu
         details.update({"lead_from": str(inc.lead_id) if inc.lead_id else None,
                         "lead_to": str(data["lead_id"]) if data["lead_id"] else None})
+    # Podniesienie ważności do wysokiej albo krytycznej zamraża system tak samo jak zgłoszenie o tej ważności
+    if (data.get("severity") in ("high", "critical") and inc.severity not in ("high", "critical")
+            and not inc.freeze_system and not _may_skip_freeze(ctx.me)):
+        inc.freeze_system = True
+        details["freeze_system"] = True
     for k, v in data.items():
         setattr(inc, k, v)
     if body.vendor_notified and not inc.vendor_notified_at:

@@ -43,8 +43,20 @@ def schedule(ends: datetime) -> list[tuple[str, datetime, datetime]]:
     ]
 
 
+# Zapowiedzi („za 30 dni”, „jutro”) liczymy po dniach kalendarzowych: wychodzą przy pierwszym uruchomieniu
+# w dniu, na który przypadają. Liczone co do minuty wychodziłyby dzień później, bo licencja kończy się
+# o 23:59, a zadanie działa rano. Komunikaty o fakcie (koniec, zawieszenie, ograniczenie) dopiero po fakcie.
+ADVANCE = ("before_30", "before_14", "before_7", "before_1", "suspend_7", "restrict_14")
+
+
+def _due_at(kind: str, at: datetime) -> datetime:
+    if kind not in ADVANCE:
+        return at
+    return at.astimezone(WARSAW).replace(hour=0, minute=0, second=0, microsecond=0)
+
+
 def due_kind(ends: datetime, now: datetime) -> tuple[str, datetime] | None:
-    due = [(kind, shown) for kind, at, shown in schedule(ends) if at <= now]
+    due = [(kind, shown) for kind, at, shown in schedule(ends) if _due_at(kind, at) <= now]
     return due[-1] if due else None
 
 
@@ -53,7 +65,9 @@ def run(db: Session, now: datetime | None = None, send=mail.send) -> list[tuple[
     now = now or datetime.now(UTC)
     sent: list[tuple[str, str]] = []
     latest: dict = {}
-    for x in db.scalars(select(License)):
+    # Ta sama licencja co w app/license.py (state_for): tylko rozpoczęte. Licencja z datą startu w przyszłości
+    # nie może wyciszyć ostrzeżeń o bieżącej, która właśnie się kończy.
+    for x in db.scalars(select(License).where(License.starts_at <= now)):
         if x.tenant_id not in latest or x.ends_at > latest[x.tenant_id].ends_at:
             latest[x.tenant_id] = x
     for tenant_id, licence in latest.items():
