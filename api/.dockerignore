@@ -6,3 +6,9 @@ node_modules
 **/__pycache__
 .venv
 dist
+.env
+.env.*
+!.env.example
+*firebase-sa*.json
+*.pem
+*.key

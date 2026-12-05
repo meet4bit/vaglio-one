@@ -7,3 +7,9 @@ node_modules
 .venv
 dist
 .impeccable
+.env
+.env.*
+!.env.example
+*firebase-sa*.json
+*.pem
+*.key

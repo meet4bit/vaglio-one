@@ -2,10 +2,11 @@
 import uuid
 
 from fastapi import APIRouter, Depends, Query, Request
-from pydantic import BaseModel, Field
+from pydantic import Field
 from sqlalchemy import func, select
 
 from app import accounts, authz, catalog
+from app.schemas import BaseModel
 from app.deps import ApiError, Ctx, get_ctx
 from app.ledger import verify_audit_chain, verify_evidence_chain
 from app.models import AuditEvent, EvidenceRecord, Principal, SystemRelation, Tenant, Validation

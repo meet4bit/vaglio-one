@@ -9,10 +9,11 @@ import uuid
 from datetime import datetime
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field
+from pydantic import Field
 from sqlalchemy import select
 
 from app import authz
+from app.schemas import BaseModel
 from app.deps import ApiError, Ctx, get_ctx
 from app.models import AISystem, ExceptionDecision, PolicyException, Validation
 from app.routers.common import ensure, get_locked, get_or_404, iso, next_ref, people_map, person, today

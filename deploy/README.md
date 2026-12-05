@@ -42,7 +42,8 @@ lokalnym hasłem bazy, bez `APP_URL` albo bez kotwic w S3.
    docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env ps
    ```
    Zadanie `migrate` zakłada schemat, polityki RLS i role bazy, a potem się kończy; `api` i `web` startują po nim.
-5. **Reverse proxy i TLS.** Na podstawie `nginx-host.example.conf`: ruch na `127.0.0.1:8080`, nagłówek
+5. **Reverse proxy i TLS.** Na podstawie `nginx-host.example.conf` i `vaglio-proxy.conf` (za CDN ustaw w nim
+   prawdziwy adres klienta, inaczej limity liczą cały brzeg CDN razem): ruch na `127.0.0.1:8080`, nagłówek
    `X-Forwarded-For` z jednym adresem klienta i limity dla `/api/public/`.
 6. **Pierwsza organizacja.** Bez panelu operatora organizację i jej pierwszego administratora zakłada się z wiersza
    poleceń. Administrator dostaje e-mail z linkiem do ustawienia hasła i TOTP, a potem sam zaprasza kolejne osoby:

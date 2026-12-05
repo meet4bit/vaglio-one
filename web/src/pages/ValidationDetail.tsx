@@ -15,7 +15,8 @@ import type { Finding, MetricTemplate, PlanMetric, ValidationDetail as VD } from
 type Tab = 'plan' | 'results' | 'findings'
 
 export default function ValidationDetail() {
-  const { id } = useParams()
+  // Identyfikator z adresu trafia do ścieżek API: kodujemy go, żeby „..%2F” nie zmieniło wywoływanej trasy
+  const id = encodeURIComponent(useParams().id ?? '')
   const { t } = useTranslation()
   const [params] = useSearchParams()
   const [tab, setTab] = useState<Tab>((params.get('tab') as Tab) ?? 'plan')

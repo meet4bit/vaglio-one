@@ -6,9 +6,10 @@ import time
 from collections import defaultdict, deque
 
 from fastapi import APIRouter, BackgroundTasks, Request
-from pydantic import BaseModel, Field
+from pydantic import Field
 
 from app import mail
+from app.schemas import BaseModel
 from app.db import SessionLocal
 from app.deps import ApiError
 

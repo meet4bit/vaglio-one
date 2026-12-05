@@ -7,10 +7,11 @@ import re
 from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field
+from pydantic import Field
 from sqlalchemy import text
 
 from app import accounts, authz, legal
+from app.schemas import BaseModel
 from app.deps import ApiError, Ctx, get_ctx
 from app.models import Tenant
 

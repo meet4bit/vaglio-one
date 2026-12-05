@@ -7,10 +7,11 @@ model wektorów) i powiązania systemów z procesami. Scenariusz wskazuje dotkni
 import uuid
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field
+from pydantic import Field
 from sqlalchemy import delete, select
 
 from app import authz
+from app.schemas import BaseModel
 from app.deps import ApiError, Ctx, get_ctx
 from app.models import AISystem, BusinessProcess, Contract, Principal, ProcessLink, SystemRelation, Tenant, Vendor
 from app.sector import dora_applies

@@ -2,7 +2,16 @@
 import uuid
 from datetime import date
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel as _BaseModel, ConfigDict, Field
+
+# Górne granice dla pól bez własnego limitu: tekst trafia do kolumn Text i JSONB, które same nic nie ograniczają
+MAX_TEXT = 20_000
+MAX_ITEMS = 500
+
+
+class BaseModel(_BaseModel):
+    """Model żądania: każde pole tekstowe ma najwyżej MAX_TEXT znaków, chyba że pole ustawia mniejszy limit."""
+    model_config = ConfigDict(str_max_length=MAX_TEXT)
 
 
 class IntakeIn(BaseModel):

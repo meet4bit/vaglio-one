@@ -13,7 +13,8 @@ import type { BomVersion, Person, SystemDetail as SD, Vendor } from '../lib/type
 type Tab = 'overview' | 'bom' | 'validations' | 'risks' | 'history'
 
 export default function SystemDetail() {
-  const { id } = useParams()
+  // Identyfikator z adresu trafia do ścieżek API: kodujemy go, żeby „..%2F” nie zmieniło wywoływanej trasy
+  const id = encodeURIComponent(useParams().id ?? '')
   const { t } = useTranslation()
   const [tab, setTab] = useState<Tab>('overview')
   // Po wysłaniu zgłoszenia kreator przekazuje `created`, żeby od razu wskazać krok 2

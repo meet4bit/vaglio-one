@@ -266,7 +266,7 @@ _resets: dict[str, list[float]] = {}
 def platform_link(code: str, lang: str, mode: str) -> str:
     from urllib.parse import urlencode
 
-    return f"{settings.platform_origin}/onboarding?{urlencode({'mode': mode, 'oobCode': code, 'lang': lang})}"
+    return f"{settings.platform_origin}/onboarding#{urlencode({'mode': mode, 'oobCode': code, 'lang': lang})}"
 
 
 def _send_platform_reset(email: str, lang: str) -> None:

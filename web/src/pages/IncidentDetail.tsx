@@ -10,7 +10,8 @@ import type { ChecklistItem, Incident, IncidentClass, SystemBrief } from '../lib
 import { ClockBadge, STATUS_TONE } from './Incidents'
 
 export default function IncidentDetail() {
-  const { id } = useParams()
+  // Identyfikator z adresu trafia do ścieżek API: kodujemy go, żeby „..%2F” nie zmieniło wywoływanej trasy
+  const id = encodeURIComponent(useParams().id ?? '')
   const { t } = useTranslation()
   const q = useQuery({ queryKey: ['incident', id], queryFn: () => api.get<Incident>(`/v1/incidents/${id}`), enabled: !!id })
   const { data: me } = useMe()

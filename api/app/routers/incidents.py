@@ -15,10 +15,11 @@ import uuid
 from datetime import UTC, datetime, timedelta
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field
+from pydantic import Field
 from sqlalchemy import select
 
 from app import authz
+from app.schemas import BaseModel
 from app.deps import ApiError, Ctx, get_ctx
 from app.models import AISystem, AuditEvent, Incident, IncidentClassification, Monitor, Principal, Tenant
 from app.routers.common import check_version, ensure, get_or_404, iso, next_ref, people_map, person
@@ -57,7 +58,7 @@ class IncidentPatch(BaseModel):
     status: str | None = Field(default=None, pattern="^(open|investigating|mitigated)$")
     lead_id: uuid.UUID | None = None
     root_cause: str | None = None
-    checklist: list[dict] | None = None
+    checklist: list[dict] | None = Field(default=None, max_length=200)
     vendor_notified: bool | None = None
 
 

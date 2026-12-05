@@ -77,7 +77,7 @@ def get_ctx(request: Request, authorization: str | None = Header(default=None)) 
         raise ApiError(401, "auth_invalid")
     if not ident.tenant_id:
         raise ApiError(403, "no_tenant")
-    if settings.require_mfa and not ident.second_factor and request.url.path not in MFA_EXEMPT:
+    if settings.require_mfa and ident.second_factor != "totp" and request.url.path not in MFA_EXEMPT:
         raise ApiError(403, "mfa_required")
 
     request.state.second_factor = ident.second_factor

@@ -1,5 +1,5 @@
 /**
- * /onboarding?mode=invite|reset&oobCode=…&lang=…  Link z zaproszenia albo z resetu hasła (api/app/accounts.py).
+ * /onboarding#mode=invite|reset&oobCode=…&lang=…  Link z zaproszenia albo z resetu hasła (api/app/accounts.py).
  *
  * 1. Kod z linku → adres konta (gdy wygasł: prośba o nowy link).
  * 2. Nowe hasło i logowanie.
@@ -21,7 +21,8 @@ export default function Onboarding() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   // Kod z linku czytamy raz i usuwamy z paska adresu (historia przeglądarki, nagłówek Referer)
-  const [params] = useState(() => new URLSearchParams(window.location.search))
+  // Parametry są we fragmencie adresu (nie trafiają do logów serwera); starsze linki miały je w zapytaniu
+  const [params] = useState(() => new URLSearchParams(window.location.hash.length > 1 ? window.location.hash.slice(1) : window.location.search))
   const code = params.get('oobCode') ?? ''
   const mode = params.get('mode') === 'reset' ? 'reset' : 'invite'
   const [step, setStep] = useState<Step>('checking')

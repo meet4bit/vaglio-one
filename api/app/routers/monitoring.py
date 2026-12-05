@@ -14,12 +14,13 @@ import uuid
 from datetime import UTC, date, datetime, timedelta
 
 from fastapi import APIRouter, Depends, Header
-from pydantic import BaseModel, Field
+from pydantic import Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import authz, stats
 from app import license as lic
+from app.schemas import BaseModel
 from app.config import settings
 from app.db import tenant_session
 from app.deps import ApiError, Ctx, get_ctx

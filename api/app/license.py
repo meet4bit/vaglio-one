@@ -63,6 +63,9 @@ def state_for(periods: list[tuple[str, datetime, datetime]], now: datetime | Non
     if not started:
         return LicenseState("restricted")
     lic_id, _, ends = max(started, key=lambda p: p[2])
+    # Granice liczymy w UTC: sesja organizacji zwraca daty w jej strefie, a doliczanie miesięcy w czasie lokalnym
+    # przesuwałoby koniec karencji zależnie od wybranej strefy
+    ends = ends.astimezone(timezone.utc)
     grace = add_months(ends, GRACE_MONTHS)
     restricted = add_months(ends, SUSPEND_MONTHS)
     base = dict(license_id=str(lic_id), ends_at=ends, grace_until=grace, restricted_from=restricted)

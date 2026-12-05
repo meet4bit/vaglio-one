@@ -12,7 +12,8 @@ import { EX_STATUS_TONE, ValidityBadge } from './Exceptions'
 const MAX_DAYS = { block_deviation: 90, requirement_deviation: 365 } as const
 
 export default function ExceptionDetail() {
-  const { id } = useParams()
+  // Identyfikator z adresu trafia do ścieżek API: kodujemy go, żeby „..%2F” nie zmieniło wywoływanej trasy
+  const id = encodeURIComponent(useParams().id ?? '')
   const { t } = useTranslation()
   const q = useQuery({ queryKey: ['exception', id], queryFn: () => api.get<PolicyException>(`/v1/exceptions/${id}`), enabled: !!id })
   if (!id) return <><PageHead crumbs={<Link to="/exceptions">{t('nav.exceptions')}</Link>} title={t('exceptions.new')} lead={t('exception.formLead')} /><ExceptionForm /></>

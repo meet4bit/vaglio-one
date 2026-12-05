@@ -3,7 +3,7 @@ import uuid
 from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, Query
-from pydantic import BaseModel, Field
+from pydantic import Field
 from sqlalchemy import or_, select
 
 from app import authz
@@ -12,7 +12,7 @@ from app.classification import IntakeAnswers, classify
 from app.deps import ApiError, Ctx, get_ctx
 from app.models import AISystem, AuditEvent, MetricResult, PlanMetric, Principal, Risk, SystemRelation, Tenant, Validation, Vendor
 from app.routers.common import check_version, ensure, get_or_404, iso, next_ref, people_map, person, require_visible
-from app.schemas import IntakeIn, SystemPatch
+from app.schemas import BaseModel, IntakeIn, SystemPatch
 
 router = APIRouter(prefix="/v1", tags=["systems"])
 

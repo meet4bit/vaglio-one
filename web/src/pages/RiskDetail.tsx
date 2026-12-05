@@ -10,7 +10,8 @@ import { useAction, useCatalog, useMe, usePeople } from '../lib/hooks'
 import type { Control, Risk, SystemBrief } from '../lib/types'
 
 export default function RiskDetail() {
-  const { id } = useParams()
+  // Identyfikator z adresu trafia do ścieżek API: kodujemy go, żeby „..%2F” nie zmieniło wywoływanej trasy
+  const id = encodeURIComponent(useParams().id ?? '')
   const { t } = useTranslation()
   const isNew = !id
   const q = useQuery({ queryKey: ['risk', id], queryFn: () => api.get<Risk>(`/v1/risks/${id}`), enabled: !isNew })

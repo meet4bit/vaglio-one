@@ -13,7 +13,8 @@ const COMPONENTS = ['model', 'prompt', 'data_index', 'embedder', 'tools', 'guard
 const QUESTIONS = ['intended_purpose_changed', 'new_user_group', 'affects_decisions', 'foreseen_in_assessment']
 
 export default function ChangeDetail() {
-  const { id } = useParams()
+  // Identyfikator z adresu trafia do ścieżek API: kodujemy go, żeby „..%2F” nie zmieniło wywoływanej trasy
+  const id = encodeURIComponent(useParams().id ?? '')
   const { t } = useTranslation()
   const q = useQuery({ queryKey: ['change', id], queryFn: () => api.get<SystemChange>(`/v1/changes/${id}`), enabled: !!id })
   if (!id) return <><PageHead crumbs={<Link to="/changes">{t('nav.changes')}</Link>} title={t('changes.new')} lead={t('change.formLead')} /><ChangeForm /></>

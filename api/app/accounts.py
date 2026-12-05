@@ -75,7 +75,9 @@ def normalize_email(email: str) -> str:
 
 
 def onboarding_link(code: str, lang: str, mode: str = "invite") -> str:
-    return f"{settings.app_url}/onboarding?{urlencode({'mode': mode, 'oobCode': code, 'lang': lang})}"
+    # Fragment (#), nie parametry zapytania: przeglądarka nie wysyła fragmentu do serwera, więc jednorazowy kod
+    # nie trafia do logów dostępu serwera WWW ani pośredników
+    return f"{settings.app_url}/onboarding#{urlencode({'mode': mode, 'oobCode': code, 'lang': lang})}"
 
 
 def _fb() -> FirebaseIdentity:
@@ -167,6 +169,8 @@ def create_org(name: str, slug: str, sector: str, admin_email: str, admin_name: 
     if license_until is not None:
         try:
             ends = datetime.fromisoformat(license_until).replace(tzinfo=UTC)
+            if len(license_until.strip()) == 10:  # sama data: licencja obejmuje cały ten dzień, jak w panelu
+                ends = ends.replace(hour=23, minute=59, second=59)
         except ValueError:
             raise AccountError("license_period_invalid") from None
         if ends <= datetime.now(UTC):
